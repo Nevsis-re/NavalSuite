@@ -55,3 +55,6 @@ NavalArt_Data/
 parts.csv
 NaSLauncher.ini
 config/
+*.bak[0-9]*
+*.bak90
+*_backup*.md
