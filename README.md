@@ -8,7 +8,7 @@
 
 - 当前版本：**V1.0-nevsis(34)** ｜ 适配 NavalArt 1.6.1（Build 1926，Unity 2021.3）+ BepInEx 5.4 x64
 - 打赏（自愿，不影响功能）：<https://ifdian.net/a/nevsis>
-- 问题反馈：<https://github.com/nevsis/NavalSuite/issues> ｜ 3837544690@qq.com
+- 问题反馈：<https://github.com/Nevsis-re/NavalSuite/issues> ｜ 3837544690@qq.com
 
 这是一个**共创项目**：源码、构建脚本、打包脚本、文档全在仓库里。欢迎任何人
 提 Issue、提 PR，或 Fork 后创建自己的版本（版本号换成 `V1.1-yourname(1)` 即可）。
