@@ -15,13 +15,13 @@
 
 ## 快速开始
 
-1. 到 [Releases](../../releases) 下载最新的 `NavalSuite_测试包_*.zip`（或 `分装\` 里的独立包）。
+1. 到 [Releases](../../releases/latest) 下载 `NavalSuite_test_package_V*.zip`（一次装全）；想拆开装就下 `split_*.zip`，只要源码下 `NavalSuite_source_V*.zip`。
 2. 解压到任意位置（**不要**解压进游戏目录）。
 3. 双击 `安装.bat`，按提示输入游戏目录；或命令行 `安装.bat "<游戏目录>"`。
 4. 启动游戏，主菜单版本号后出现 `V1.0-nevsis(34)` 即安装成功。
 5. 卸载：双击 `卸载.bat`（默认保留配置表，加 `-PurgeConfig` 连配置一起删）。
 
-安装脚本**不预设盘符、不查 Steam 注册表**，游戏目录一律由使用者填入；安装前后
+> Release 附件用 ASCII 文件名（`NavalSuite_test_package_*`、`split_03_plugin_*` 等），避免 GitHub 把中文替换成点；解压后的内部目录仍是中文名。`n`n安装脚本**不预设盘符、不查 Steam 注册表**，游戏目录一律由使用者填入；安装前后
 `Assembly-CSharp.dll` 的哈希不变，游戏本体不会被改动。
 
 ## 功能一览
