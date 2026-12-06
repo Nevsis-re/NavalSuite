@@ -42,3 +42,16 @@ NavalArt_Data/
 反编译参考/
 参考/
 数据/
+
+# 发行包不进仓库（改放 GitHub Releases）
+发行/dist/**/*.zip
+发行/dist/**/*.7z
+发行/dist/**/*.exe
+*.zip
+
+# 本机用户数据
+*.orig_navalsuite
+*.bak_*
+parts.csv
+NaSLauncher.ini
+config/
