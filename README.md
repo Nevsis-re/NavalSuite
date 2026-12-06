@@ -1,5 +1,7 @@
 # NavalSuite
 
+[![CI](https://github.com/Nevsis-re/NavalSuite/actions/workflows/ci.yml/badge.svg)](https://github.com/Nevsis-re/NavalSuite/actions/workflows/ci.yml)  [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)  [![最新发行](https://img.shields.io/github/v/release/Nevsis-re/NavalSuite?include_prereleases&label=release)](https://github.com/Nevsis-re/NavalSuite/releases/latest)
+
 [English](#english) · **中文**
 
 > NavalArt 单机版的开源增强套件：雷达三波段与信息链 HUD、fa18 数据链 / 空空导弹多目标齐射、
