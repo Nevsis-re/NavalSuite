@@ -1,0 +1,14 @@
+﻿# NaSFoundation mod 清单（可被启动器直接读写，也可手工编辑）
+id = suilt.navalsuite.base
+name = NavalSuite 基础运行库
+version = 1.0
+author = nevsis
+description = 配置表、热键框架、零件索引、兼容层、额外存档钩子、彩色模型/白模加密等公共能力。其它 NavalSuite 组件都依赖它。
+dependencies = 
+optionalDependencies = 
+conflicts = 
+assemblies = suilt.NavalSuite.Core.dll
+autoPatch = 0
+enabled = 1
+workshopId = 
+

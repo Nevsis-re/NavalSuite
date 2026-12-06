@@ -1,0 +1,115 @@
+
+### navalsuite\Modules\Radar\RadarModule.cs  (19 missing, 827 lines)
+--L27 [property] public string Name { get { return "雷达探测距离"; } }
+   prev: public sealed class RadarModule : ISuiteModule | {
+   body: public string Name { get { return "雷达探测距离"; } }
+--L28 [property] public int Order { get { return 60; } }
+   prev: { | public string Name { get { return "雷达探测距离"; } }
+   body: public int Order { get { return 60; } }
+--L30 [field] internal static CfgTable Cfg;
+   prev: public string Name { get { return "雷达探测距离"; } } | public int Order { get { return 60; } }
+   body: { \n public float RangeAA;   // 米，0 = 不限 \n public float RangeAS; \n // m24256：三波段探测距离（米，0 = 跟随 rangeAS） \n public float RangeMeter;   // 米波：只测船体长宽高 \n public float RangeS;       // S 波段：舰船 UI、敌我，不可锁定 \n public float RangeX;       // X 波段 / 可见光：UI + 剪影 + 锁定 + 对方速度 \n }
+--L34 [field] public float RangeAA;   // 米，0 = 不限
+   prev: private struct RadarSpec | {
+--L35 [field] public float RangeAS;
+   prev: { | public float RangeAA;   // 米，0 = 不限
+--L37 [field] public float RangeMeter;   // 米波：只测船体长宽高
+   prev: public float RangeAS; | // m24256：三波段探测距离（米，0 = 跟随 rangeAS）
+--L38 [field] public float RangeS;       // S 波段：舰船 UI、敌我，不可锁定
+   prev: // m24256：三波段探测距离（米，0 = 跟随 rangeAS） | public float RangeMeter;   // 米波：只测船体长宽高
+--L39 [field] public float RangeX;       // X 波段 / 可见光：UI + 剪影 + 锁定 + 对方速度
+   prev: public float RangeMeter;   // 米波：只测船体长宽高 | public float RangeS;       // S 波段：舰船 UI、敌我，不可锁定
+--L81 [field] internal static float AircraftVisionCap = 20000f;
+   prev: private static readonly Dictionary<string, bool> _heliMemo = new Dictionary<string, bool>(System.StringComparer.OrdinalIgnoreCase); | // 飞机提供的视野上限（米）：超过就按这个值收口
+--L83 [field] internal static float BareVision = 10000f;
+   prev: internal static float AircraftVisionCap = 20000f; | // 裸眼视野（米）：没配雷达、也没带飞机的船按这个范围看（0 = 不限制 = 全图可见）
+--L85 [field] internal static float VisualRange = 30000f;
+   prev: internal static float BareVision = 10000f; | // 目视（舰船剪影）可见距离（米）：只决定"看不看得见船体模型"，与雷达 UI 无关；0 = 不限制
+--L87 [field] internal static bool DatalinkCompat = true;
+   prev: internal static float VisualRange = 30000f; | // 数据链兼容（demo 的 PartFleetDatalink / PartMissileLockSystem）
+--L88 [field] internal static bool DatalinkPushContacts = true;
+   prev: // 数据链兼容（demo 的 PartFleetDatalink / PartMissileLockSystem） | internal static bool DatalinkCompat = true;
+--L89 [field] internal static bool WingmanUseDatalink = true;
+   prev: internal static bool DatalinkCompat = true; | internal static bool DatalinkPushContacts = true;
+--L91 [field] internal static bool LimitWeaponRange;
+   prev: internal static bool WingmanUseDatalink = true; | // 是否把视野再当成武器射程上限（默认关：能看到 ≠ 能打到）
+--L97 [method] public void Initialize() {
+   prev: private static readonly HashSet<int> _logged = new HashSet<int>(); | private static readonly HashSet<int> _noSpec = new HashSet<int>();
+   body: { \n Cfg = Tables.Get(Tables.Radars); \n SeedDefaults(); \n Read(); \n Suite.Log.LogInfo("[NavalSuite] 雷达探测: 雷达条目 " + _specs.Count + " 个，机种视野 " + \n _sqVision.Count + " 条（直升机 " + _sqVisionHeli.Count + " 条），飞机视野上限 " + (AircraftVisionCap / 1000f).ToString("0.#") + "km" + \n "，目视剪影距离 " + (VisualRange / 1000f).ToString("0.#") + "km"); \n }
+--L107 [method] public void OnReload() {
+   prev: "，目视剪影距离 " + (VisualRange / 1000f).ToString("0.#") + "km"); | }
+   body: { \n Cfg = Tables.Get(Tables.Radars); \n Read(); \n RestoreOriginals(); \n ReapplyAll(); \n Vision.Invalidate(); \n }
+--L477 [method] public static float SquadronVision(Squadron sq) {
+   prev: return 0f; | }
+   body: { \n if (sq == null) return 0f; \n string key = sq.squadronType.ToString(); \n if (string.IsNullOrEmpty(key)) return 0f; \n  \n // 直升机侦察机（预警/反潜直升机）用单独一套更大的视野 \n float v; \n if (_sqVisionHeli.Count > 0 && _sqVisionHeli.TryGetValue(key, out v) && v > 0f && HasHelicopter(sq)) \n { \n if (AircraftVisionCap > 0f && v > AircraftVisionCap) v = AircraftVisionCap; \n return v; \n } \n  \n if (_sqVision.Count == 0) return 0f;
+--L633 [method] public static void GetRanges(Ship_Manager ship, out float air, out float surface) {
+   prev: return false; | }
+   body: { \n air = _fallback.RangeAA; \n surface = _fallback.RangeAS; \n if (ship == null || _specs.Count == 0) return; \n  \n List<PartAttribute> parts = ship.attributeList; \n if (parts == null) return; \n  \n for (int i = 0; i < parts.Count; i++) \n { \n PartAttribute pa = parts[i]; \n if (pa == null) continue; \n string id = PartIndex.IdStr(pa); \n if (string.IsNullOrEmpty(id)) continue;
+
+### navalsuite\Modules\Radar\Vision.cs  (9 missing, 529 lines)
+--L25 [field] internal static bool Enabled = true;
+   prev: internal static class Vision | {
+--L26 [field] internal static bool AffectsUI = true;
+   prev: { | internal static bool Enabled = true;
+--L27 [field] internal static bool AffectsAI = true;
+   prev: internal static bool Enabled = true; | internal static bool AffectsUI = true;
+--L28 [field] internal static bool AffectsLock = true;
+   prev: internal static bool AffectsUI = true; | internal static bool AffectsAI = true;
+   body: { \n public Vector3 Pos; \n public float Air;      // 米 \n public float Surface;  // 米 \n }
+--L32 [field] public Vector3 Pos;
+   prev: private struct Sensor | {
+--L33 [field] public float Air;      // 米
+   prev: { | public Vector3 Pos;
+--L34 [field] public float Surface;  // 米
+   prev: public Vector3 Pos; | public float Air;      // 米
+--L45 [method] internal static void Invalidate() {
+   prev: private static float _lastTick = -10f; | private static float _lastBeat = -10f;
+   body: { \n _builtAt = -999f; \n _lastTick = -10f; \n _byTeam.Clear(); \n _eyes.Clear(); \n DatalinkBridge.Clear(); \n NativeContacts.Reset(); \n RestoreAllContacts(); \n }
+--L310 [method] internal static Ship_Manager PlayerShip() {
+   prev: private static Ship_Manager _playerCache; | private static float _playerAt = -99f;
+   body: { \n if (_playerCache != null && Time.unscaledTime - _playerAt < 2f) return _playerCache; \n _playerAt = Time.unscaledTime; \n _playerCache = null; \n try \n { \n RunTime_Manager rt = RunTime_Manager.instance; \n if (rt != null && rt.ships != null) \n { \n for (int i = 0; i < rt.ships.Count; i++) \n { \n Ship_Manager s = rt.ships[i]; \n if (s != null && s.IsPlayer) { _playerCache = s; break; } \n }
+
+### navalsuite\Modules\Radar\NativeGatePatch.cs  (8 missing, 240 lines)
+--L30 [method] internal static int PlayerTeam() {
+   prev: get { return GameCompat.HasNativeContacts; } | }
+   body: { \n try \n { \n RunTime_Manager rt = RunTime_Manager.instance; \n if (rt != null) return rt.GetPlayerTeam(); \n } \n catch (Exception) { } \n return -1; \n }
+--L53 [class] internal static class OthershipInfoGatePatch {
+   prev: // ---------------- 头顶信息板（血量/名称/距离） ---------------- | [HarmonyPatch(typeof(UI_OthershipInfo), "LateUpdate")]
+   body: { \n private static readonly FieldInfo ShipField = AccessTools.Field(typeof(UI_OthershipInfo), "shipManager"); \n private static readonly FieldInfo CanvasField = AccessTools.Field(typeof(UI_OthershipInfo), "canvasGroup"); \n  \n private static void Postfix(UI_OthershipInfo __instance) \n { \n if (NativeGate.UseNativeFields) return; \n if (__instance == null) return; \n try \n { \n CspApi.Init(); \n Ship_Manager ship = CspApi.GetShipManager != null \n ? CspApi.GetShipManager(__instance) \n : (ShipField != null ? ShipField.GetValue(__instance) as Ship_Manager : null);
+--L85 [class] internal static class PartHpGatePatch {
+   prev: // ---------------- 零件血条 ---------------- | [HarmonyPatch(typeof(UI_PartHPVisualizer), "LateUpdate")]
+   body: { \n private static readonly FieldInfo MapField = \n AccessTools.Field(typeof(UI_PartHPVisualizer), "partHPLabelMap"); \n  \n private static void Postfix(UI_PartHPVisualizer __instance) \n { \n if (NativeGate.UseNativeFields) return; \n if (__instance == null) return; \n try \n { \n CspApi.Init(); \n IDictionary map = CspApi.GetPartHpMap != null \n ? CspApi.GetPartHpMap(__instance) \n : (MapField != null ? MapField.GetValue(__instance) as IDictionary : null);
+--L118 [class] internal static class RadarDotGatePatch {
+   prev: // ---------------- 雷达小点 ---------------- | [HarmonyPatch(typeof(UI_Radar), "UpdateRadar")]
+   body: { \n // radarDotMap 是 private 字典，只能反射读；但 UI_Radar.RadarDot 本身是 public 嵌套类， \n // 拿到值以后直接用 dot.uiDot，不再是两层 FieldInfo（m21622）。 \n private static readonly FieldInfo MapField = \n AccessTools.Field(typeof(UI_Radar), "radarDotMap"); \n  \n private static void Postfix(UI_Radar __instance) \n { \n if (NativeGate.UseNativeFields) return; \n if (__instance == null) return; \n try \n { \n CspApi.Init(); \n IDictionary map = CspApi.GetRadarDotMap != null
+--L154 [class] internal static class LockShipGatePatch {
+   prev: // ---------------- 锁定 ---------------- | [HarmonyPatch(typeof(Weapon_Camera), "LockShip")]
+   body: { \n private static bool Prefix(Ship_Manager __0) \n { \n if (NativeGate.UseNativeFields) return true; \n try \n { \n if (!Vision.AffectsLock) return true; \n Ship_Manager ship = __0; \n if (ship == null) return true; \n if (ship.team == NativeGate.PlayerTeam()) return true; \n if (!GameCompat.RadarContact(ship)) return false; \n // m24256：只有 X 波段/可见光（BandOf==0）能锁定；S 波段只显示 UI、米波只显示尺寸。 \n if (Vision.BandLockNeedsX && Vision.BandOf(ship) != 0) \n {
+--L180 [class] internal static class LockSquadronGatePatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_Camera), "LockSquadron")]
+   body: { \n private static bool Prefix(Squadron __0) \n { \n if (NativeGate.UseNativeFields) return true; \n try \n { \n if (!Vision.AffectsLock) return true; \n Squadron sq = __0; \n if (sq == null) return true; \n ISquadronOwner owner = sq.owner; \n int playerTeam = NativeGate.PlayerTeam(); \n if (owner != null && owner.Team == playerTeam) return true; \n if (owner != null && Vision.IsPosSpotted(playerTeam, owner.Position, true)) return true; \n }
+--L201 [class] internal static class TickLockGatePatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_Camera), "TickLockTarget")]
+   body: { \n private static void Postfix(Weapon_Camera __instance) \n { \n if (NativeGate.UseNativeFields) return; \n if (__instance == null) return; \n try \n { \n // m21622：lockShip 在原版里是 public 字段，直接读，不再反射 \n Ship_Manager locked = __instance.lockShip; \n if (locked == null) return; \n if (locked.team == NativeGate.PlayerTeam()) return; \n if (!GameCompat.RadarContact(locked)) { __instance.UnlockShip(); return; } \n // m24256：目标已经飘出 X 波段（只剩 S/米波可见）时自动解锁。 \n if (Vision.BandLockNeedsX && Vision.BandOf(locked) != 0) __instance.UnlockShip();
+--L224 [class] internal static class AiTargetGatePatch {
+   prev: // ---------------- AI 选目标 ---------------- | [HarmonyPatch(typeof(Enemy_Manager), "BestTargetFrom")]
+   body: { \n private static void Postfix(Enemy_Manager __instance, ref Ship_Manager __result) \n { \n if (NativeGate.UseNativeFields) return; \n try \n { \n if (!Vision.AffectsAI) return; \n if (__result == null) return; \n int team = NativeGate.PlayerTeam(); \n if (__result.team == team) return; \n if (!GameCompat.RadarContact(__result)) __result = null; \n } \n catch (Exception) { } \n }
+
+### navalsuite\Modules\Radar\DatalinkBridge.cs  (4 missing, 373 lines)
+--L50 [property] internal static bool Available {
+   prev: private static float _lastRefresh = -10f; | private static float _lastLog = -10f;
+   body: { \n get { return Resolve() && _present; } \n }
+--L55 [property] internal static bool Enabled {
+   prev: get { return Resolve() && _present; } | }
+   body: { \n // 信息链的前置条件：玩家舰上要有火控雷达（m15817，判定见 Core\FireControlRadar.cs） \n get { return Available && RadarModule.DatalinkCompat && Vision.Enabled && NavalSuite.FireControlRadar.PlayerReady; } \n }
+--L316 [method] internal static bool IsSharedShip(int team, Ship_Manager ship) {
+   prev: } | }
+   body: { \n if (ship == null || !Enabled) return false; \n RunTime_Manager rt = RunTime_Manager.instance; \n if (rt == null || team != rt.GetPlayerTeam()) return false; \n if (ship.team == team) return false; \n return _sharedShips.Contains(ship); \n }
+--L325 [method] internal static bool IsSharedAir(Squadron squadron) {
+   prev: return _sharedShips.Contains(ship); | }
+   body: { \n if (squadron == null || !Enabled) return false; \n return _sharedAir.Contains(squadron); \n }
+
+### navalsuite\Modules\Radar\AircraftVision.cs  (1 missing, 177 lines)
+--L93 [class] internal static class AttackerVisionPatch {
+   prev: [HarmonyPatch(typeof(SquadronAIHelper), "TickDefaultAttackerAI", | new Type[] { typeof(Squadron), typeof(Ship_Manager) })]
+   body: { \n private static void Prefix(Squadron squadron, ref Ship_Manager attackTarget) \n { \n if (attackTarget == null || !Active()) return; \n try \n { \n if (!Vision.IsPosSpotted(squadron.team, attackTarget.GetWorldCubeCenter(), false)) attackTarget = null; \n } \n catch { } \n } \n }

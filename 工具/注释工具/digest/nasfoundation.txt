@@ -1,0 +1,561 @@
+
+### nasfoundation\src\Framework.cs  (110 missing, 917 lines)
+--L26 [field] public string Id = "";
+   prev: public sealed class NaSModInfo | {
+--L27 [field] public string Name = "";
+   prev: { | public string Id = "";
+--L28 [field] public string Version = "0.0.0";
+   prev: public string Id = ""; | public string Name = "";
+--L29 [field] public string Author = "";
+   prev: public string Name = ""; | public string Version = "0.0.0";
+--L30 [field] public string Description = "";
+   prev: public string Version = "0.0.0"; | public string Author = "";
+--L31 [field] public string Folder = "";
+   prev: public string Author = ""; | public string Description = "";
+--L32 [field] public string ManifestPath = "";
+   prev: public string Description = ""; | public string Folder = "";
+--L33 [field] public string WorkshopId = "";
+   prev: public string Folder = ""; | public string ManifestPath = "";
+--L34 [field] public string EntryType = "";
+   prev: public string ManifestPath = ""; | public string WorkshopId = "";
+--L35 [field] public bool Enabled = true;
+   prev: public string WorkshopId = ""; | public string EntryType = "";
+--L36 [field] public bool AutoPatch = true;
+   prev: public string EntryType = ""; | public bool Enabled = true;
+--L37 [field] public bool IsLoaded;
+   prev: public bool Enabled = true; | public bool AutoPatch = true;
+--L38 [field] public bool IsSkipped;
+   prev: public bool AutoPatch = true; | public bool IsLoaded;
+--L40 [field] public List<string> Dependencies = new List<string>();
+   prev: public bool IsLoaded; | public bool IsSkipped;
+--L41 [field] public List<string> OptionalDependencies = new List<string>();
+   prev: public bool IsSkipped; | public List<string> Dependencies = new List<string>();
+--L42 [field] public List<string> Conflicts = new List<string>();
+   prev: public List<string> Dependencies = new List<string>(); | public List<string> OptionalDependencies = new List<string>();
+--L43 [field] public List<string> LoadAfter = new List<string>();
+   prev: public List<string> OptionalDependencies = new List<string>(); | public List<string> Conflicts = new List<string>();
+--L44 [field] public List<string> Assemblies = new List<string>();
+   prev: public List<string> Conflicts = new List<string>(); | public List<string> LoadAfter = new List<string>();
+--L46 [field] public readonly List<Type> PluginTypes = new List<Type>();
+   prev: public List<string> LoadAfter = new List<string>(); | public List<string> Assemblies = new List<string>();
+--L47 [field] public readonly List<Assembly> LoadedAssemblies = new List<Assembly>();
+   prev: public List<string> Assemblies = new List<string>(); | public readonly List<Type> PluginTypes = new List<Type>();
+--L48 [field] public readonly List<string> PatchTargets = new List<string>();
+   prev: public readonly List<Type> PluginTypes = new List<Type>(); | public readonly List<Assembly> LoadedAssemblies = new List<Assembly>();
+--L49 [field] public readonly List<string> Errors = new List<string>();
+   prev: public readonly List<Assembly> LoadedAssemblies = new List<Assembly>(); | public readonly List<string> PatchTargets = new List<string>();
+   body: public string Label { get { return string.IsNullOrEmpty(Name) ? Id : Name; } }
+--L50 [field] public readonly List<string> Warnings = new List<string>();
+   prev: public readonly List<string> PatchTargets = new List<string>(); | public readonly List<string> Errors = new List<string>();
+   body: public string Label { get { return string.IsNullOrEmpty(Name) ? Id : Name; } }
+--L52 [property] public string Label { get { return string.IsNullOrEmpty(Name) ? Id : Name; } }
+   prev: public readonly List<string> Errors = new List<string>(); | public readonly List<string> Warnings = new List<string>();
+   body: public string Label { get { return string.IsNullOrEmpty(Name) ? Id : Name; } }
+--L53 [property] public string VersionText { get { return string.IsNullOrEmpty(Version) ? "?" : Version; } }
+   prev: public readonly List<string> Warnings = new List<string>(); | public string Label { get { return string.IsNullOrEmpty(Name) ? Id : Name; } }
+   body: public string VersionText { get { return string.IsNullOrEmpty(Version) ? "?" : Version; } }
+--L56 [class] internal static class ModManifest {
+   prev: public string VersionText { get { return string.IsNullOrEmpty(Version) ? "?" : Version; } } | }
+   body: { \n internal static readonly string FileName = "mod.info"; \n  \n internal static bool TryParse(string path, NaSModInfo info, out string error) \n { \n error = null; \n try \n { \n if (!File.Exists(path)) { error = "缺少 " + FileName; return false; } \n info.ManifestPath = path; \n string[] lines = File.ReadAllLines(path); \n for (int i = 0; i < lines.Length; i++) \n { \n string line = lines[i].Trim(); \n if (line.Length == 0 || line[0] == '#' || line[0] == ';') continue; \n int eq = line.IndexOf('='); \n if (eq <= 0) continue; \n string key = line.Substring(0, eq).Trim().ToLowerInvariant(); \n string val = line.Substring(eq + 1).Trim(); \n if (val.Length >= 2 && val[0] == '"' && val[val.Length - 1] == '"') \n val = val.Substring(1, val.Length - 2); \n switch (key) \n { \n case "id": info.Id = val; break; \n case "name": info.Name = val; break;
+--L58 [field] internal static readonly string FileName = "mod.info";
+   prev: internal static class ModManifest | {
+   body: { \n error = null; \n try \n { \n if (!File.Exists(path)) { error = "缺少 " + FileName; return false; } \n info.ManifestPath = path; \n string[] lines = File.ReadAllLines(path); \n for (int i = 0; i < lines.Length; i++) \n { \n string line = lines[i].Trim(); \n if (line.Length == 0 || line[0] == '#' || line[0] == ';') continue; \n int eq = line.IndexOf('='); \n if (eq <= 0) continue; \n string key = line.Substring(0, eq).Trim().ToLowerInvariant(); \n string val = line.Substring(eq + 1).Trim(); \n if (val.Length >= 2 && val[0] == '"' && val[val.Length - 1] == '"') \n val = val.Substring(1, val.Length - 2); \n switch (key) \n { \n case "id": info.Id = val; break; \n case "name": info.Name = val; break; \n case "version": info.Version = val; break; \n case "author": info.Author = val; break; \n case "description": info.Description = val; break; \n case "workshopid": info.WorkshopId = val; break;
+--L60 [method] internal static bool TryParse(string path, NaSModInfo info, out string error) {
+   prev: { | internal static readonly string FileName = "mod.info";
+   body: { \n error = null; \n try \n { \n if (!File.Exists(path)) { error = "缺少 " + FileName; return false; } \n info.ManifestPath = path; \n string[] lines = File.ReadAllLines(path); \n for (int i = 0; i < lines.Length; i++) \n { \n string line = lines[i].Trim(); \n if (line.Length == 0 || line[0] == '#' || line[0] == ';') continue; \n int eq = line.IndexOf('='); \n if (eq <= 0) continue; \n string key = line.Substring(0, eq).Trim().ToLowerInvariant(); \n string val = line.Substring(eq + 1).Trim(); \n if (val.Length >= 2 && val[0] == '"' && val[val.Length - 1] == '"') \n val = val.Substring(1, val.Length - 2); \n switch (key) \n { \n case "id": info.Id = val; break; \n case "name": info.Name = val; break; \n case "version": info.Version = val; break; \n case "author": info.Author = val; break; \n case "description": info.Description = val; break; \n case "workshopid": info.WorkshopId = val; break;
+--L121 [method] internal static void WriteEnabled(string manifestPath, bool enabled) {
+   prev: return list; | }
+   body: { \n string[] lines = File.ReadAllLines(manifestPath); \n bool wrote = false; \n for (int i = 0; i < lines.Length; i++) \n { \n int eq = lines[i].IndexOf('='); \n if (eq <= 0) continue; \n if (lines[i].Substring(0, eq).Trim().Equals("enabled", StringComparison.OrdinalIgnoreCase)) \n { \n lines[i] = "enabled = " + (enabled ? "1" : "0"); \n wrote = true; \n break; \n } \n } \n if (!wrote) \n { \n var list = new List<string>(lines); \n list.Add("enabled = " + (enabled ? "1" : "0")); \n lines = list.ToArray(); \n } \n File.WriteAllLines(manifestPath, lines); \n }
+--L162 [method] public static void Register(string service, object impl, string modId) {
+   prev: private static readonly Dictionary<string, string> Owners = | new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+   body: { \n if (string.IsNullOrEmpty(service)) throw new ArgumentException("service"); \n object old; \n if (Map.TryGetValue(service, out old) && old != null && !ReferenceEquals(old, impl)) \n { \n string owner; \n Owners.TryGetValue(service, out owner); \n NaSApi.LogWarning("[NaSFoundation] 服务 " + service + " 被 " + (modId ?? "?") + \n " 覆盖（原提供者 " + (owner ?? "?") + "），按后加载者生效。"); \n } \n Map[service] = impl; \n Owners[service] = modId ?? "?"; \n }
+--L177 [method] public static object Get(string service) {
+   prev: Owners[service] = modId ?? "?"; | }
+   body: { \n object v; \n return (!string.IsNullOrEmpty(service) && Map.TryGetValue(service, out v)) ? v : null; \n }
+--L183 [method] public static T Get<T>(string service) where T : class {
+   prev: return (!string.IsNullOrEmpty(service) && Map.TryGetValue(service, out v)) ? v : null; | }
+   body: { \n return Get(service) as T; \n }
+--L188 [method] public static bool Has(string service) {
+   prev: return Get(service) as T; | }
+   body: { \n return Get(service) != null; \n }
+--L193 [property] public static IReadOnlyList<string> Names {
+   prev: return Get(service) != null; | }
+   body: { \n get { return Map.Keys.ToList(); } \n }
+--L198 [method] internal static void Clear() {
+   prev: get { return Map.Keys.ToList(); } | }
+   body: { \n Map.Clear(); \n Owners.Clear(); \n }
+--L209 [class] public static class NaSEvents {
+   prev: // 3. 事件总线 & mod 上下文 | // ------------------------------------------------------------------
+   body: { \n private static readonly Dictionary<string, List<Action<object>>> Handlers = \n new Dictionary<string, List<Action<object>>>(StringComparer.OrdinalIgnoreCase); \n  \n public static void Subscribe(string evt, Action<object> handler, string modId) \n { \n if (string.IsNullOrEmpty(evt) || handler == null) return; \n List<Action<object>> list; \n if (!Handlers.TryGetValue(evt, out list)) \n { \n list = new List<Action<object>>(); \n Handlers[evt] = list; \n } \n list.Add(handler); \n } \n  \n public static void Publish(string evt, object arg) \n { \n List<Action<object>> list; \n if (!Handlers.TryGetValue(evt, out list)) return; \n for (int i = 0; i < list.Count; i++) \n { \n try { list[i](arg); } \n catch (Exception ex) { NaSApi.LogWarning("[NaSFoundation] 事件 " + evt + " 处理失败: " + ex.Message); } \n }
+--L214 [method] public static void Subscribe(string evt, Action<object> handler, string modId) {
+   prev: private static readonly Dictionary<string, List<Action<object>>> Handlers = | new Dictionary<string, List<Action<object>>>(StringComparer.OrdinalIgnoreCase);
+   body: { \n if (string.IsNullOrEmpty(evt) || handler == null) return; \n List<Action<object>> list; \n if (!Handlers.TryGetValue(evt, out list)) \n { \n list = new List<Action<object>>(); \n Handlers[evt] = list; \n } \n list.Add(handler); \n }
+--L226 [method] public static void Publish(string evt, object arg) {
+   prev: list.Add(handler); | }
+   body: { \n List<Action<object>> list; \n if (!Handlers.TryGetValue(evt, out list)) return; \n for (int i = 0; i < list.Count; i++) \n { \n try { list[i](arg); } \n catch (Exception ex) { NaSApi.LogWarning("[NaSFoundation] 事件 " + evt + " 处理失败: " + ex.Message); } \n } \n }
+--L237 [method] internal static void Clear() {
+   prev: } | }
+   body: { \n Handlers.Clear(); \n }
+--L246 [property] public NaSModInfo Info { get; internal set; }
+   prev: public abstract class NaSMod | {
+   body: public NaSModInfo Info { get; internal set; }
+--L247 [property] public NaSModContext Context { get; internal set; }
+   prev: { | public NaSModInfo Info { get; internal set; }
+   body: public NaSModContext Context { get; internal set; }
+--L248 [method] public virtual void OnLoad() { }
+   prev: public NaSModInfo Info { get; internal set; } | public NaSModContext Context { get; internal set; }
+   body: public virtual void OnLoad() { }
+--L249 [method] public virtual void OnUpdate() { }
+   prev: public NaSModContext Context { get; internal set; } | public virtual void OnLoad() { }
+   body: public virtual void OnUpdate() { }
+--L250 [method] public virtual void OnGui() { }
+   prev: public virtual void OnLoad() { } | public virtual void OnUpdate() { }
+   body: public virtual void OnGui() { }
+--L251 [method] public virtual void OnLateUpdate() { }
+   prev: public virtual void OnUpdate() { } | public virtual void OnGui() { }
+   body: public virtual void OnLateUpdate() { }
+--L252 [method] public virtual void OnUnload() { }
+   prev: public virtual void OnGui() { } | public virtual void OnLateUpdate() { }
+   body: public virtual void OnUnload() { }
+--L263 [property] public NaSModInfo Info { get; internal set; }
+   prev: private readonly List<Action> _late = new List<Action>(); | private readonly List<string> _names = new List<string>();
+   body: public NaSModInfo Info { get; internal set; }
+--L264 [property] public ManualLogSource Log { get; internal set; }
+   prev: private readonly List<string> _names = new List<string>(); | public NaSModInfo Info { get; internal set; }
+   body: public ManualLogSource Log { get; internal set; }
+--L265 [property] public Harmony Harmony { get; internal set; }
+   prev: public NaSModInfo Info { get; internal set; } | public ManualLogSource Log { get; internal set; }
+   body: public Harmony Harmony { get; internal set; }
+--L266 [property] public string ModDir { get; internal set; }
+   prev: public ManualLogSource Log { get; internal set; } | public Harmony Harmony { get; internal set; }
+   body: public string ModDir { get; internal set; }
+--L267 [property] public ConfigFile Config { get; internal set; }
+   prev: public Harmony Harmony { get; internal set; } | public string ModDir { get; internal set; }
+   body: public ConfigFile Config { get; internal set; }
+--L269 [method] public void LogInfo(string message) { if (Log != null) Log.LogInfo(message); }
+   prev: public string ModDir { get; internal set; } | public ConfigFile Config { get; internal set; }
+   body: public void LogInfo(string message) { if (Log != null) Log.LogInfo(message); }
+--L270 [method] public void LogWarning(string message) { if (Log != null) Log.LogWarning(message); }
+   prev: public ConfigFile Config { get; internal set; } | public void LogInfo(string message) { if (Log != null) Log.LogInfo(message); }
+   body: public void LogWarning(string message) { if (Log != null) Log.LogWarning(message); }
+--L271 [method] public void LogError(string message) { if (Log != null) Log.LogError(message); }
+   prev: public void LogInfo(string message) { if (Log != null) Log.LogInfo(message); } | public void LogWarning(string message) { if (Log != null) Log.LogWarning(message); }
+   body: public void LogError(string message) { if (Log != null) Log.LogError(message); }
+--L273 [method] public void EveryFrame(Action action, string name) { if (action != null) { _update.Add(action); _names.Add(name ?? "update"); } }
+   prev: public void LogWarning(string message) { if (Log != null) Log.LogWarning(message); } | public void LogError(string message) { if (Log != null) Log.LogError(message); }
+   body: public void EveryFrame(Action action, string name) { if (action != null) { _update.Add(action); _names.Add(name ?? "update"); } }
+--L274 [method] public void EveryGui(Action action, string name) { if (action != null) { _gui.Add(action); _names.Add(name ?? "gui"); } }
+   prev: public void LogError(string message) { if (Log != null) Log.LogError(message); } | public void EveryFrame(Action action, string name) { if (action != null) { _update.Add(action); _names.Add(name ?? "update"); } }
+   body: public void EveryGui(Action action, string name) { if (action != null) { _gui.Add(action); _names.Add(name ?? "gui"); } }
+--L275 [method] public void EveryLateFrame(Action action, string name) { if (action != null) { _late.Add(action); _names.Add(name ?? "late"); } }
+   prev: public void EveryFrame(Action action, string name) { if (action != null) { _update.Add(action); _names.Add(name ?? "update"); } } | public void EveryGui(Action action, string name) { if (action != null) { _gui.Add(action); _names.Add(name ?? "gui"); } }
+   body: public void EveryLateFrame(Action action, string name) { if (action != null) { _late.Add(action); _names.Add(name ?? "late"); } }
+--L277 [method] public void RegisterService(string service, object impl) { NaSServices.Register(service, impl, Info != null ? Info.Id : "?"); }
+   prev: public void EveryGui(Action action, string name) { if (action != null) { _gui.Add(action); _names.Add(name ?? "gui"); } } | public void EveryLateFrame(Action action, string name) { if (action != null) { _late.Add(action); _names.Add(name ?? "late"); } }
+   body: public void RegisterService(string service, object impl) { NaSServices.Register(service, impl, Info != null ? Info.Id : "?"); }
+--L278 [method] public T GetService<T>(string service) where T : class { return NaSServices.Get<T>(service); }
+   prev: public void EveryLateFrame(Action action, string name) { if (action != null) { _late.Add(action); _names.Add(name ?? "late"); } } | public void RegisterService(string service, object impl) { NaSServices.Register(service, impl, Info != null ? Info.Id : "?"); }
+   body: public T GetService<T>(string service) where T : class { return NaSServices.Get<T>(service); }
+--L279 [method] public bool HasService(string service) { return NaSServices.Has(service); }
+   prev: public void RegisterService(string service, object impl) { NaSServices.Register(service, impl, Info != null ? Info.Id : "?"); } | public T GetService<T>(string service) where T : class { return NaSServices.Get<T>(service); }
+   body: public bool HasService(string service) { return NaSServices.Has(service); }
+--L280 [method] public void Subscribe(string evt, Action<object> handler) { NaSEvents.Subscribe(evt, handler, Info != null ? Info.Id : "?"); }
+   prev: public T GetService<T>(string service) where T : class { return NaSServices.Get<T>(service); } | public bool HasService(string service) { return NaSServices.Has(service); }
+   body: public void Subscribe(string evt, Action<object> handler) { NaSEvents.Subscribe(evt, handler, Info != null ? Info.Id : "?"); }
+--L282 [method] internal void FireUpdate() { for (int i = 0; i < _update.Count; i++) { try { _update[i](); } catch (Exception ex) { NaSApi.LogException(_names[i], ex); } } }
+   prev: public bool HasService(string service) { return NaSServices.Has(service); } | public void Subscribe(string evt, Action<object> handler) { NaSEvents.Subscribe(evt, handler, Info != null ? Info.Id : "?"); }
+   body: internal void FireUpdate() { for (int i = 0; i < _update.Count; i++) { try { _update[i](); } catch (Exception ex) { NaSApi.LogException(_names[i], ex); } } }
+--L283 [method] internal void FireGui() { for (int i = 0; i < _gui.Count; i++) { try { _gui[i](); } catch (Exception ex) { NaSApi.LogException(_names[i], ex); } } }
+   prev: public void Subscribe(string evt, Action<object> handler) { NaSEvents.Subscribe(evt, handler, Info != null ? Info.Id : "?"); } | internal void FireUpdate() { for (int i = 0; i < _update.Count; i++) { try { _update[i](); } catch (Exception ex) { NaSApi.LogException(_names[i], ex); } } }
+   body: internal void FireGui() { for (int i = 0; i < _gui.Count; i++) { try { _gui[i](); } catch (Exception ex) { NaSApi.LogException(_names[i], ex); } } }
+--L284 [method] internal void FireLate() { for (int i = 0; i < _late.Count; i++) { try { _late[i](); } catch (Exception ex) { NaSApi.LogException(_names[i], ex); } } }
+   prev: internal void FireUpdate() { for (int i = 0; i < _update.Count; i++) { try { _update[i](); } catch (Exception ex) { NaSApi.LogException(_names[i], ex); } } } | internal void FireGui() { for (int i = 0; i < _gui.Count; i++) { try { _gui[i](); } catch (Exception ex) { NaSApi.LogException(_names[i], ex); } } }
+   body: internal void FireLate() { for (int i = 0; i < _late.Count; i++) { try { _late[i](); } catch (Exception ex) { NaSApi.LogException(_names[i], ex); } } }
+--L291 [class] public static class NaSApi {
+   prev: // 4. 公共 API（mod 开发者只用这里） | // ------------------------------------------------------------------
+   body: { \n internal static ManualLogSource Logger; \n internal static ConfigFile RootConfig; \n internal static readonly List<NaSModInfo> ModList = new List<NaSModInfo>(); \n internal static readonly List<NaSMod> ScriptMods = new List<NaSMod>(); \n internal static readonly List<NaSModContext> ScriptContexts = new List<NaSModContext>(); \n private static readonly Dictionary<string, int> ExceptionCounts = new Dictionary<string, int>(); \n  \n public static string FrameworkVersion { get { return "1.1.0"; } } \n public static string GameRoot { get; internal set; } \n public static string ModsDir { get; internal set; } \n public static string ConfigDir { get; internal set; } \n /// <summary>开发库目录（BepInEx/NaSDev）：引用库、模板工程与引用清单由 NaSLauncher 生成。</summary> \n public static string DevDir { get { return Path.Combine(GameRoot ?? Paths.GameRootPath, "BepInEx", "NaSDev"); } } \n /// <summary>启动器安装的引用库目录（BepInEx/NaSDev/refs）。</summary> \n public static string DevRefsDir { get { return Path.Combine(DevDir, "refs"); } } \n public static string Version { get { return FrameworkVersion; } } \n  \n public static IReadOnlyList<NaSModInfo> Mods { get { return ModList; } } \n  \n public static void LogInfo(string message) { if (Logger != null) Logger.LogInfo(message); } \n public static void LogWarning(string message) { if (Logger != null) Logger.LogWarning(message); } \n public static void LogError(string message) { if (Logger != null) Logger.LogError(message); } \n public static void LogDebug(string message) { if (Logger != null) Logger.LogDebug(message); } \n 
+--L293 [field] internal static ManualLogSource Logger;
+   prev: public static class NaSApi | {
+--L294 [field] internal static ConfigFile RootConfig;
+   prev: { | internal static ManualLogSource Logger;
+--L295 [field] internal static readonly List<NaSModInfo> ModList = new List<NaSModInfo>();
+   prev: internal static ManualLogSource Logger; | internal static ConfigFile RootConfig;
+--L296 [field] internal static readonly List<NaSMod> ScriptMods = new List<NaSMod>();
+   prev: internal static ConfigFile RootConfig; | internal static readonly List<NaSModInfo> ModList = new List<NaSModInfo>();
+--L297 [field] internal static readonly List<NaSModContext> ScriptContexts = new List<NaSModContext>();
+   prev: internal static readonly List<NaSModInfo> ModList = new List<NaSModInfo>(); | internal static readonly List<NaSMod> ScriptMods = new List<NaSMod>();
+   body: public static string FrameworkVersion { get { return "1.1.0"; } }
+--L300 [property] public static string FrameworkVersion { get { return "1.1.0"; } }
+   prev: internal static readonly List<NaSModContext> ScriptContexts = new List<NaSModContext>(); | private static readonly Dictionary<string, int> ExceptionCounts = new Dictionary<string, int>();
+   body: public static string FrameworkVersion { get { return "1.1.0"; } }
+--L301 [property] public static string GameRoot { get; internal set; }
+   prev: private static readonly Dictionary<string, int> ExceptionCounts = new Dictionary<string, int>(); | public static string FrameworkVersion { get { return "1.1.0"; } }
+   body: public static string GameRoot { get; internal set; }
+--L302 [property] public static string ModsDir { get; internal set; }
+   prev: public static string FrameworkVersion { get { return "1.1.0"; } } | public static string GameRoot { get; internal set; }
+   body: public static string ModsDir { get; internal set; }
+--L303 [property] public static string ConfigDir { get; internal set; }
+   prev: public static string GameRoot { get; internal set; } | public static string ModsDir { get; internal set; }
+   body: public static string ConfigDir { get; internal set; }
+--L308 [property] public static string Version { get { return FrameworkVersion; } }
+   prev: /// <summary>启动器安装的引用库目录（BepInEx/NaSDev/refs）。</summary> | public static string DevRefsDir { get { return Path.Combine(DevDir, "refs"); } }
+   body: public static string Version { get { return FrameworkVersion; } }
+--L310 [property] public static IReadOnlyList<NaSModInfo> Mods { get { return ModList; } }
+   prev: public static string DevRefsDir { get { return Path.Combine(DevDir, "refs"); } } | public static string Version { get { return FrameworkVersion; } }
+   body: public static IReadOnlyList<NaSModInfo> Mods { get { return ModList; } }
+--L312 [method] public static void LogInfo(string message) { if (Logger != null) Logger.LogInfo(message); }
+   prev: public static IReadOnlyList<NaSModInfo> Mods { get { return ModList; } }
+   body: public static void LogInfo(string message) { if (Logger != null) Logger.LogInfo(message); }
+--L313 [method] public static void LogWarning(string message) { if (Logger != null) Logger.LogWarning(message); }
+   prev: public static IReadOnlyList<NaSModInfo> Mods { get { return ModList; } } | public static void LogInfo(string message) { if (Logger != null) Logger.LogInfo(message); }
+   body: public static void LogWarning(string message) { if (Logger != null) Logger.LogWarning(message); }
+--L314 [method] public static void LogError(string message) { if (Logger != null) Logger.LogError(message); }
+   prev: public static void LogInfo(string message) { if (Logger != null) Logger.LogInfo(message); } | public static void LogWarning(string message) { if (Logger != null) Logger.LogWarning(message); }
+   body: public static void LogError(string message) { if (Logger != null) Logger.LogError(message); }
+--L315 [method] public static void LogDebug(string message) { if (Logger != null) Logger.LogDebug(message); }
+   prev: public static void LogWarning(string message) { if (Logger != null) Logger.LogWarning(message); } | public static void LogError(string message) { if (Logger != null) Logger.LogError(message); }
+   body: public static void LogDebug(string message) { if (Logger != null) Logger.LogDebug(message); }
+--L317 [method] public static void LogException(string where, Exception ex) {
+   prev: public static void LogError(string message) { if (Logger != null) Logger.LogError(message); } | public static void LogDebug(string message) { if (Logger != null) Logger.LogDebug(message); }
+   body: { \n int n; \n ExceptionCounts.TryGetValue(where, out n); \n ExceptionCounts[where] = n + 1; \n if (n < 2 && Logger != null) Logger.LogWarning("[NaSFoundation] " + where + " 异常: " + ex); \n else if (Logger != null) Logger.LogDebug("[NaSFoundation] " + where + " 异常: " + ex.Message); \n }
+--L326 [method] public static ConfigEntry<T> Bind<T>(string modId, string section, string key, T defaultValue, string description) {
+   prev: else if (Logger != null) Logger.LogDebug("[NaSFoundation] " + where + " 异常: " + ex.Message); | }
+   body: { \n ConfigFile cfg = GetConfig(modId); \n if (cfg == null) throw new InvalidOperationException("NaSFoundation 尚未初始化"); \n if (string.IsNullOrEmpty(description)) description = key; \n return cfg.Bind(section ?? "general", key, defaultValue, description); \n }
+--L334 [method] public static ConfigFile GetConfig(string modId) {
+   prev: return cfg.Bind(section ?? "general", key, defaultValue, description); | }
+   body: { \n if (RootConfig == null) return null; \n if (string.IsNullOrEmpty(modId) || modId == "NaSFoundation") return RootConfig; \n ConfigFile cfg; \n if (!ModConfigs.TryGetValue(modId, out cfg)) \n { \n string dir = Path.Combine(ConfigDir ?? Paths.ConfigPath, "NaSFoundation"); \n if (!Directory.Exists(dir)) Directory.CreateDirectory(dir); \n cfg = new ConfigFile(Path.Combine(dir, modId + ".cfg"), true); \n ModConfigs[modId] = cfg; \n } \n return cfg; \n }
+--L351 [method] public static Harmony Harmony(string modId) { return new Harmony("nas." + (modId ?? "mod")); }
+   prev: private static readonly Dictionary<string, ConfigFile> ModConfigs = new Dictionary<string, ConfigFile>(StringComparer.OrdinalIgnoreCase);
+   body: public static Harmony Harmony(string modId) { return new Harmony("nas." + (modId ?? "mod")); }
+--L353 [method] public static bool IsEnabled(string modId) {
+   prev: public static Harmony Harmony(string modId) { return new Harmony("nas." + (modId ?? "mod")); }
+   body: { \n for (int i = 0; i < ModList.Count; i++) \n if (string.Equals(ModList[i].Id, modId, StringComparison.OrdinalIgnoreCase)) return ModList[i].IsLoaded; \n return false; \n }
+--L360 [method] public static NaSModInfo GetMod(string modId) {
+   prev: return false; | }
+   body: { \n for (int i = 0; i < ModList.Count; i++) \n if (string.Equals(ModList[i].Id, modId, StringComparison.OrdinalIgnoreCase)) return ModList[i]; \n return null; \n }
+--L368 [method] public static Type FindType(string fullName) {
+   prev: } | // ---------- 反射小工具（“开放尽可能多的 API”） ----------
+   body: { \n if (string.IsNullOrEmpty(fullName)) return null; \n Assembly[] asms = AppDomain.CurrentDomain.GetAssemblies(); \n for (int i = 0; i < asms.Length; i++) \n { \n try { Type t = asms[i].GetType(fullName, false); if (t != null) return t; } \n catch (Exception) { } \n } \n return null; \n }
+--L380 [method] public static MethodInfo FindMethod(Type type, string name, int argCount) {
+   prev: return null; | }
+   body: { \n if (type == null) return null; \n MethodInfo[] methods = type.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static); \n for (int i = 0; i < methods.Length; i++) \n if (methods[i].Name == name && (argCount < 0 || methods[i].GetParameters().Length == argCount)) return methods[i]; \n return null; \n }
+--L389 [method] public static object CallStatic(Type type, string name, params object[] args) {
+   prev: return null; | }
+   body: { \n MethodInfo m = FindMethod(type, name, args == null ? -1 : args.Length); \n if (m == null) return null; \n return m.Invoke(null, args); \n }
+--L396 [method] public static void SetField(object target, string name, object value, BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance) {
+   prev: return m.Invoke(null, args); | }
+   body: { \n if (target == null) return; \n FieldInfo f = target.GetType().GetField(name, flags); \n if (f != null) f.SetValue(target, value); \n }
+--L403 [method] public static object GetField(object target, string name, BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance) {
+   prev: if (f != null) f.SetValue(target, value); | }
+   body: { \n if (target == null) return null; \n FieldInfo f = target.GetType().GetField(name, flags); \n return f == null ? null : f.GetValue(target); \n }
+--L411 [class] public sealed class GameModCheck {
+   prev: } | // ---------- 游戏 mod 目录检查（文件夹名 vs .namod 名） ----------
+   body: { \n public string FolderPath = ""; \n public string FolderName = ""; \n public string NamodPath = ""; \n public string NamodName = ""; \n public bool Ok = true; \n public string Message = ""; \n }
+--L413 [field] public string FolderPath = "";
+   prev: public sealed class GameModCheck | {
+--L414 [field] public string FolderName = "";
+   prev: { | public string FolderPath = "";
+--L415 [field] public string NamodPath = "";
+   prev: public string FolderPath = ""; | public string FolderName = "";
+--L416 [field] public string NamodName = "";
+   prev: public string FolderName = ""; | public string NamodPath = "";
+--L417 [field] public bool Ok = true;
+   prev: public string NamodPath = ""; | public string NamodName = "";
+--L418 [field] public string Message = "";
+   prev: public string NamodName = ""; | public bool Ok = true;
+--L421 [method] public static List<GameModCheck> ValidateGameModFolders() {
+   prev: public string Message = ""; | }
+   body: { \n var list = new List<GameModCheck>(); \n string root = Path.Combine(GameRoot ?? "", "NavalArt_Data", "Mods"); \n if (!Directory.Exists(root)) return list; \n foreach (string dir in Directory.GetDirectories(root)) \n { \n var check = new GameModCheck { FolderPath = dir, FolderName = Path.GetFileName(dir) }; \n string[] namods = Directory.GetFiles(dir, "*.namod", SearchOption.TopDirectoryOnly); \n if (namods.Length == 0) \n { \n check.Ok = false; \n check.Message = "目录里没有 .namod 文件"; \n } \n else if (namods.Length > 1) \n { \n check.Ok = false; \n check.NamodPath = namods[0]; \n check.NamodName = Path.GetFileNameWithoutExtension(namods[0]); \n check.Message = "目录里有多个 .namod（游戏只认一个）"; \n } \n else \n { \n check.NamodPath = namods[0]; \n check.NamodName = Path.GetFileNameWithoutExtension(namods[0]); \n if (!string.Equals(check.NamodName, check.FolderName, StringComparison.OrdinalIgnoreCase))
+--L458 [method] internal static void Reset() {
+   prev: return list; | }
+   body: { \n ModList.Clear(); \n ScriptMods.Clear(); \n ScriptContexts.Clear(); \n NaSServices.Clear(); \n NaSEvents.Clear(); \n ExceptionCounts.Clear(); \n ModConfigs.Clear(); \n }
+--L474 [class] internal sealed class ModLoader {
+   prev: // 5. 装载器 | // ------------------------------------------------------------------
+   body: { \n private const string LogTag = "[NaSFoundation] "; \n private readonly Dictionary<string, Assembly> _byName = new Dictionary<string, Assembly>(StringComparer.OrdinalIgnoreCase); \n private readonly List<NaSModInfo> _all = new List<NaSModInfo>(); \n private readonly Dictionary<string, NaSModInfo> _byId = new Dictionary<string, NaSModInfo>(StringComparer.OrdinalIgnoreCase); \n  \n internal IReadOnlyList<NaSModInfo> All { get { return _all; } } \n  \n internal void Scan() \n { \n _all.Clear(); \n _byId.Clear(); \n NaSApi.ModsDir = Path.Combine(NaSApi.GameRoot ?? Paths.GameRootPath, "BepInEx", "NaSMods"); \n if (!Directory.Exists(NaSApi.ModsDir)) \n { \n try { Directory.CreateDirectory(NaSApi.ModsDir); } catch (Exception) { } \n NaSApi.LogInfo(LogTag + "已创建 mod 目录 " + NaSApi.ModsDir); \n } \n  \n string[] dirs = Directory.GetDirectories(NaSApi.ModsDir); \n Array.Sort(dirs, StringComparer.OrdinalIgnoreCase); \n foreach (string dir in dirs) \n { \n string manifest = Path.Combine(dir, ModManifest.FileName); \n if (!File.Exists(manifest))
+--L481 [property] internal IReadOnlyList<NaSModInfo> All { get { return _all; } }
+   prev: private readonly List<NaSModInfo> _all = new List<NaSModInfo>(); | private readonly Dictionary<string, NaSModInfo> _byId = new Dictionary<string, NaSModInfo>(StringComparer.OrdinalIgnoreCase);
+   body: internal IReadOnlyList<NaSModInfo> All { get { return _all; } }
+--L483 [method] internal void Scan() {
+   prev: internal IReadOnlyList<NaSModInfo> All { get { return _all; } }
+   body: { \n _all.Clear(); \n _byId.Clear(); \n NaSApi.ModsDir = Path.Combine(NaSApi.GameRoot ?? Paths.GameRootPath, "BepInEx", "NaSMods"); \n if (!Directory.Exists(NaSApi.ModsDir)) \n { \n try { Directory.CreateDirectory(NaSApi.ModsDir); } catch (Exception) { } \n NaSApi.LogInfo(LogTag + "已创建 mod 目录 " + NaSApi.ModsDir); \n } \n  \n string[] dirs = Directory.GetDirectories(NaSApi.ModsDir); \n Array.Sort(dirs, StringComparer.OrdinalIgnoreCase); \n foreach (string dir in dirs) \n { \n string manifest = Path.Combine(dir, ModManifest.FileName); \n if (!File.Exists(manifest)) \n { \n string legacy = Path.Combine(dir, "mod.json"); \n if (File.Exists(legacy)) \n NaSApi.LogWarning(LogTag + "跳过 " + Path.GetFileName(dir) + "：只支持 mod.info（不支持 mod.json）"); \n continue; \n } \n var info = new NaSModInfo { Folder = dir }; \n string err; \n if (!ModManifest.TryParse(manifest, info, out err))
+--L526 [method] internal void LoadAll() {
+   prev: NaSApi.LogInfo(LogTag + "扫描到 " + _all.Count + " 个 mod（目录 " + NaSApi.ModsDir + "）"); | }
+   body: { \n BuildOrder(); \n HookResolver(); \n foreach (NaSModInfo info in _all) \n { \n if (!info.Enabled) { info.IsSkipped = true; NaSApi.LogInfo(LogTag + "已禁用：" + info.Label + "（" + info.Id + "）"); continue; } \n if (HasBlockingProblem(info)) continue; \n LoadOne(info); \n } \n // 两阶段：插件 Awake 已跑完，再调用脚本式 mod 的 OnLoad 与 all.loaded \n for (int i = 0; i < NaSApi.ScriptMods.Count; i++) \n { \n try { NaSApi.ScriptMods[i].OnLoad(); } \n catch (Exception ex) { NaSApi.LogException("NaSMod.OnLoad " + (NaSApi.ScriptMods[i].Info != null ? NaSApi.ScriptMods[i].Info.Id : "?"), ex); } \n } \n NaSEvents.Publish("all.loaded", null); \n ReportSummary(); \n }
+--L734 [method] internal void PatchAssembly(NaSModContext ctx, Assembly asm, NaSModInfo info) {
+   prev: info.IsLoaded = true; | }
+   body: { \n Type[] types; \n try { types = asm.GetTypes(); } \n catch (ReflectionTypeLoadException ex) { types = ex.Types.Where(t => t != null).ToArray(); } \n catch (Exception) { return; } \n int classes = 0, methods = 0; \n foreach (Type t in types) \n { \n try \n { \n object[] attrs = t.GetCustomAttributes(typeof(HarmonyPatch), false); \n if (attrs.Length == 0) continue; \n string target = DescribeTarget(attrs[0] as HarmonyPatch); \n if (!string.IsNullOrEmpty(target)) \n { \n info.PatchTargets.Add(target); \n int n; \n string key = target; \n if (!PatchIndex.TryGetValue(key, out n)) n = 0; \n PatchIndex[key] = n + 1; \n } \n ctx.Harmony.CreateClassProcessor(t).Patch(); \n classes++; \n methods += CountPatchedMethods(t); \n }
+--L793 [field] internal static readonly Dictionary<string, int> PatchIndex = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+   prev: catch (Exception) { return ""; } | }
+   body: { \n AppDomain.CurrentDomain.AssemblyResolve += Resolve; \n }
+--L844 [class] public sealed class NaSFoundationPlugin : BaseUnityPlugin {
+   prev: // ------------------------------------------------------------------ | [BepInPlugin(Guid, "NaSFoundation", Version)]
+   body: { \n public const string Guid = "nas.foundation"; \n public const string Version = "1.2.0"; \n  \n private ModLoader _loader; \n private bool _warned; \n  \n private void Awake() \n { \n NaSApi.Logger = Logger; \n NaSApi.GameRoot = Paths.GameRootPath; \n NaSApi.ConfigDir = Paths.ConfigPath; \n NaSApi.RootConfig = Config; \n NaSApi.Reset(); \n  \n Logger.LogInfo("[NaSFoundation] NaSFoundation " + Version + \n " 已启动：mod 目录 BepInEx\\NaSMods，每个 mod 独立装载、独立补丁、可单独禁用。"); \n  \n try \n { \n _loader = new ModLoader(); \n _loader.Scan(); \n _loader.LoadAll(); \n } \n catch (Exception ex)
+--L846 [field] public const string Guid = "nas.foundation";
+   prev: public sealed class NaSFoundationPlugin : BaseUnityPlugin | {
+--L847 [field] public const string Version = "1.2.0";
+   prev: { | public const string Guid = "nas.foundation";
+--L909 [method] internal static GameObject GetOrCreateHost() {
+   prev: { | private static GameObject _go;
+   body: { \n if (_go != null) return _go; \n _go = new GameObject("NaSFoundation.Host"); \n UnityEngine.Object.DontDestroyOnLoad(_go); \n return _go; \n }
+
+### nasfoundation\launcher\NaSLauncher.cs  (38 missing, 2383 lines)
+--L17 [class] internal sealed class LauncherConfig {
+   prev: namespace NaSLauncher | {
+   body: { \n public string GameDir = ""; \n public string WorkshopAppId = "842780"; \n public string BepInExUrl = "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip"; \n  \n public static LauncherConfig Load(string path) \n { \n LauncherConfig cfg = new LauncherConfig(); \n try \n { \n if (File.Exists(path)) \n { \n foreach (string line in File.ReadAllLines(path, Encoding.UTF8)) \n { \n string t = line.Trim(); \n if (t.Length == 0 || t.StartsWith("#") || t.StartsWith(";")) continue; \n int eq = t.IndexOf('='); \n if (eq <= 0) continue; \n string k = t.Substring(0, eq).Trim(); \n string v = t.Substring(eq + 1).Trim(); \n if (k.Equals("GameDir", StringComparison.OrdinalIgnoreCase)) cfg.GameDir = v; \n else if (k.Equals("WorkshopAppId", StringComparison.OrdinalIgnoreCase)) cfg.WorkshopAppId = v; \n else if (k.Equals("BepInExUrl", StringComparison.OrdinalIgnoreCase)) cfg.BepInExUrl = v; \n } \n }
+--L19 [field] public string GameDir = "";
+   prev: internal sealed class LauncherConfig | {
+--L20 [field] public string WorkshopAppId = "842780";
+   prev: { | public string GameDir = "";
+--L21 [property] public string BepInExUrl = "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip";  public static LauncherConfig Load(string path) {
+   prev: public string GameDir = ""; | public string WorkshopAppId = "842780";
+   body: { \n LauncherConfig cfg = new LauncherConfig(); \n try \n { \n if (File.Exists(path)) \n { \n foreach (string line in File.ReadAllLines(path, Encoding.UTF8)) \n { \n string t = line.Trim(); \n if (t.Length == 0 || t.StartsWith("#") || t.StartsWith(";")) continue; \n int eq = t.IndexOf('='); \n if (eq <= 0) continue; \n string k = t.Substring(0, eq).Trim(); \n string v = t.Substring(eq + 1).Trim(); \n if (k.Equals("GameDir", StringComparison.OrdinalIgnoreCase)) cfg.GameDir = v; \n else if (k.Equals("WorkshopAppId", StringComparison.OrdinalIgnoreCase)) cfg.WorkshopAppId = v; \n else if (k.Equals("BepInExUrl", StringComparison.OrdinalIgnoreCase)) cfg.BepInExUrl = v; \n } \n } \n } \n catch { } \n return cfg; \n }
+--L48 [method] public void Save(string path) {
+   prev: return cfg; | }
+   body: { \n try \n { \n StringBuilder sb = new StringBuilder(); \n sb.AppendLine("# NaSLauncher 配置"); \n sb.AppendLine("GameDir = " + GameDir); \n sb.AppendLine("WorkshopAppId = " + WorkshopAppId); \n sb.AppendLine("BepInExUrl = " + BepInExUrl); \n File.WriteAllText(path, sb.ToString(), new UTF8Encoding(true)); \n } \n catch { } \n }
+--L63 [class] internal sealed class ModRow {
+   prev: } | }
+   body: { \n public string Kind;      // "NASMOD" 或 "PLUGIN" \n public string DirName;   // 文件夹名或 dll 文件名 \n public string Id; \n public string Name; \n public string Version; \n public string Author; \n public bool Enabled; \n public string Source; \n }
+--L65 [field] public string Kind;      // "NASMOD" 或 "PLUGIN"
+   prev: internal sealed class ModRow | {
+--L66 [field] public string DirName;   // 文件夹名或 dll 文件名
+   prev: { | public string Kind;      // "NASMOD" 或 "PLUGIN"
+--L67 [field] public string Id;
+   prev: public string Kind;      // "NASMOD" 或 "PLUGIN" | public string DirName;   // 文件夹名或 dll 文件名
+--L68 [field] public string Name;
+   prev: public string DirName;   // 文件夹名或 dll 文件名 | public string Id;
+--L69 [field] public string Version;
+   prev: public string Id; | public string Name;
+--L70 [field] public string Author;
+   prev: public string Name; | public string Version;
+--L71 [field] public bool Enabled;
+   prev: public string Version; | public string Author;
+--L72 [field] public string Source;
+   prev: public string Author; | public bool Enabled;
+--L75 [class] internal sealed class DevLib {
+   prev: public string Source; | }
+   body: { \n public string Name; \n public string Category; \n public bool Recommended; \n public string RelPath; \n public string Source; \n public long Size; \n public string Version; \n public bool Available; \n public bool Installed; \n }
+--L77 [field] public string Name;
+   prev: internal sealed class DevLib | {
+--L78 [field] public string Category;
+   prev: { | public string Name;
+--L79 [field] public bool Recommended;
+   prev: public string Name; | public string Category;
+--L80 [field] public string RelPath;
+   prev: public string Category; | public bool Recommended;
+--L81 [field] public string Source;
+   prev: public bool Recommended; | public string RelPath;
+--L82 [field] public long Size;
+   prev: public string RelPath; | public string Source;
+--L83 [field] public string Version;
+   prev: public string Source; | public long Size;
+--L84 [field] public bool Available;
+   prev: public long Size; | public string Version;
+--L85 [field] public bool Installed;
+   prev: public string Version; | public bool Available;
+   body: { \n // 启动器版本：命名规则与插件/mod 相同 —— V<版本号>-<作者>(<该作者第几次修改>)。 \n // 启动器独立计数，与 NaSFoundation 框架版本、各 mod 版本互不牵连。 \n internal const string LauncherVersion = "V1.0-nevsis(10)"; \n  \n private readonly string _exeDir; \n private readonly string _configPath; \n private LauncherConfig _cfg; \n  \n private TextBox _gameBox; \n private TabControl _tabs; \n private ListView _modList; \n private ListView _gameModList; \n private ListView _workshopList; \n private TextBox _log; \n private Label _status; \n private Label _bepLabel; \n private Label _acsLabel; \n private TextBox _appIdBox; \n private TextBox _urlBox; \n private ListView _devList; \n private Label _devStatus; \n private readonly List<DevLib> _devLibs = new List<DevLib>(); \n  \n public MainForm()
+--L87 [class] internal sealed class MainForm : Form {
+   prev: public bool Installed; | }
+   body: { \n // 启动器版本：命名规则与插件/mod 相同 —— V<版本号>-<作者>(<该作者第几次修改>)。 \n // 启动器独立计数，与 NaSFoundation 框架版本、各 mod 版本互不牵连。 \n internal const string LauncherVersion = "V1.0-nevsis(10)"; \n  \n private readonly string _exeDir; \n private readonly string _configPath; \n private LauncherConfig _cfg; \n  \n private TextBox _gameBox; \n private TabControl _tabs; \n private ListView _modList; \n private ListView _gameModList; \n private ListView _workshopList; \n private TextBox _log; \n private Label _status; \n private Label _bepLabel; \n private Label _acsLabel; \n private TextBox _appIdBox; \n private TextBox _urlBox; \n private ListView _devList; \n private Label _devStatus; \n private readonly List<DevLib> _devLibs = new List<DevLib>(); \n  \n public MainForm()
+--L91 [field] internal const string LauncherVersion = "V1.0-nevsis(10)";
+   prev: // 启动器版本：命名规则与插件/mod 相同 —— V<版本号>-<作者>(<该作者第几次修改>)。 | // 启动器独立计数，与 NaSFoundation 框架版本、各 mod 版本互不牵连。
+--L112 [method] public MainForm() {
+   prev: private Label _devStatus; | private readonly List<DevLib> _devLibs = new List<DevLib>();
+   body: { \n AppDomain.CurrentDomain.AssemblyResolve += ResolveCecil; \n _exeDir = Path.GetDirectoryName(Application.ExecutablePath); \n _configPath = Path.Combine(_exeDir, "NaSLauncher.ini"); \n _cfg = LauncherConfig.Load(_configPath); \n if (_cfg.GameDir.Length == 0) _cfg.GameDir = DetectGameDir(); \n  \n Text = "NaS 启动器 " + LauncherVersion + " · NaSFoundation"; \n StartPosition = FormStartPosition.CenterScreen; \n MinimumSize = new Size(760, 560); \n Size = new Size(980, 700); \n Font = new Font("Microsoft YaHei UI", 9f); \n  \n BuildUi(); \n RefreshAll(); \n }
+--L444 [field] public string Key;
+   prev: private sealed class ToolRow | {
+--L445 [field] public string Name;
+   prev: { | public string Key;
+--L446 [field] public string Path;
+   prev: public string Key; | public string Name;
+--L447 [field] public string Use;
+   prev: public string Name; | public string Path;
+--L448 [field] public string Kind;   // exe / url
+   prev: public string Path; | public string Use;
+--L449 [field] public string Args;
+   prev: public string Use; | public string Kind;   // exe / url
+--L1020 [field] public string Key;
+   prev: private sealed class EngineFlag | {
+--L1021 [field] public string Text;
+   prev: { | public string Key;
+--L1022 [field] public CheckBox Box;
+   prev: public string Key; | public string Text;
+--L2316 [method] internal static Assembly ResolveCecil(object sender, ResolveEventArgs args) {
+   prev: } | // 启动器随包带 Mono.Cecil（放 exe 同目录）；没有就退回游戏 BepInEx\core 里的那份。
+   body: { \n try \n { \n if (args == null || args.Name == null) return null; \n if (args.Name.IndexOf("Mono.Cecil", StringComparison.OrdinalIgnoreCase) < 0) return null; \n string simple = args.Name.Split(',')[0].Trim(); \n string exeDir = Path.GetDirectoryName(Application.ExecutablePath); \n string[] cands = new string[] \n { \n Path.Combine(exeDir, simple + ".dll"), \n Path.Combine(exeDir, "Mono.Cecil.dll"), \n Path.Combine(exeDir, @"BepInEx\core\" + simple + ".dll"), \n @"<游戏目录>\BepInEx\core\" + simple + ".dll" \n }; \n foreach (string c in cands) \n { \n if (File.Exists(c)) return Assembly.LoadFrom(c); \n } \n } \n catch { } \n return null; \n }
+--L2341 [class] internal static class Program {
+   prev: } | }
+   body: { \n [STAThread] \n private static int Main(string[] args) \n { \n AppDomain.CurrentDomain.AssemblyResolve += MainForm.ResolveCecil; \n if (args != null && args.Length > 0 && args[0].ToLowerInvariant().StartsWith("csp-")) \n { \n return CspTab.RunCli(args); \n } \n if (args != null && args.Length > 0 && args[0].ToLowerInvariant().StartsWith("reshade-")) \n { \n return ReShadeCli(args); \n } \n Application.EnableVisualStyles(); \n Application.SetCompatibleTextRenderingDefault(false); \n Application.Run(new MainForm()); \n return 0; \n } \n  \n /// <summary>光影（ReShade）的命令行入口，便于脚本验证： \n /// reshade-status &lt;gameDir&gt; / reshade-write &lt;gameDir&gt; / reshade-uninstall &lt;gameDir&gt; \n /// / reshade-install &lt;gameDir&gt; [setupExe]</summary> \n private static int ReShadeCli(string[] args) \n { \n string cmd = args[0].ToLowerInvariant();
+
+### nasfoundation\launcher\CspPatcher.cs  (33 missing, 788 lines)
+--L20 [enum] internal enum CspState {
+   prev: //    于是「改游戏」的部分全部留在启动器包里，插件只 Register 回调或直接调 Api，不再自己打补丁。 | // 改之前一定备份（.nasorig），随时可一键还原。
+   body: { \n Missing, \n Original, \n Patched, \n Unknown \n }
+--L28 [class] internal sealed class CspResult {
+   prev: Unknown | }
+   body: { \n public bool Ok; \n public string Error = ""; \n public int Types; \n public int Fields; \n public int Methods; \n public int Properties; \n public int Events; \n public string HashBefore = ""; \n public string HashAfter = ""; \n public long SizeBefore; \n public long SizeAfter; \n public int Level; \n public int HookMethods; \n public int HookEntries; \n }
+--L30 [field] public bool Ok;
+   prev: internal sealed class CspResult | {
+--L31 [field] public string Error = "";
+   prev: { | public bool Ok;
+--L32 [field] public int Types;
+   prev: public bool Ok; | public string Error = "";
+--L33 [field] public int Fields;
+   prev: public string Error = ""; | public int Types;
+--L34 [field] public int Methods;
+   prev: public int Types; | public int Fields;
+--L35 [field] public int Properties;
+   prev: public int Fields; | public int Methods;
+--L36 [field] public int Events;
+   prev: public int Methods; | public int Properties;
+--L37 [field] public string HashBefore = "";
+   prev: public int Properties; | public int Events;
+--L38 [field] public string HashAfter = "";
+   prev: public int Events; | public string HashBefore = "";
+--L39 [field] public long SizeBefore;
+   prev: public string HashBefore = ""; | public string HashAfter = "";
+--L40 [field] public long SizeAfter;
+   prev: public string HashAfter = ""; | public long SizeBefore;
+--L41 [field] public int Level;
+   prev: public long SizeBefore; | public long SizeAfter;
+--L42 [field] public int HookMethods;
+   prev: public long SizeAfter; | public int Level;
+--L43 [field] public int HookEntries;
+   prev: public int Level; | public int HookMethods;
+--L46 [class] internal static class Csp {
+   prev: public int HookEntries; | }
+   body: { \n internal const string ManagedRel = @"NavalArt_Data\Managed\Assembly-CSharp.dll"; \n internal const string OriginalHash = "D132FD6FE292509718F8DA9DF0C0BAB79098570D4D63FC90711296EC36B9E3CA"; \n internal const long OriginalSize = 4980736; \n  \n internal static string DllPath(string gameDir) \n { \n return Path.Combine(gameDir, ManagedRel); \n } \n  \n internal static string BackupPath(string gameDir) \n { \n return DllPath(gameDir) + ".nasorig"; \n } \n  \n internal static string RecordDir(string gameDir) \n { \n return Path.Combine(gameDir, @"BepInEx\config\NaSFoundation"); \n } \n  \n internal static string RecordPath(string gameDir) \n { \n return Path.Combine(RecordDir(gameDir), "csp_patch.txt"); \n } \n 
+--L48 [field] internal const string ManagedRel = @"NavalArt_Data\Managed\Assembly-CSharp.dll";
+   prev: internal static class Csp | {
+--L49 [field] internal const string OriginalHash = "D132FD6FE292509718F8DA9DF0C0BAB79098570D4D63FC90711296EC36B9E3CA";
+   prev: { | internal const string ManagedRel = @"NavalArt_Data\Managed\Assembly-CSharp.dll";
+--L50 [field] internal const long OriginalSize = 4980736;
+   prev: internal const string ManagedRel = @"NavalArt_Data\Managed\Assembly-CSharp.dll"; | internal const string OriginalHash = "D132FD6FE292509718F8DA9DF0C0BAB79098570D4D63FC90711296EC36B9E3CA";
+   body: { \n return Path.Combine(gameDir, ManagedRel); \n }
+--L52 [method] internal static string DllPath(string gameDir) {
+   prev: internal const string OriginalHash = "D132FD6FE292509718F8DA9DF0C0BAB79098570D4D63FC90711296EC36B9E3CA"; | internal const long OriginalSize = 4980736;
+   body: { \n return Path.Combine(gameDir, ManagedRel); \n }
+--L57 [method] internal static string BackupPath(string gameDir) {
+   prev: return Path.Combine(gameDir, ManagedRel); | }
+   body: { \n return DllPath(gameDir) + ".nasorig"; \n }
+--L62 [method] internal static string RecordDir(string gameDir) {
+   prev: return DllPath(gameDir) + ".nasorig"; | }
+   body: { \n return Path.Combine(gameDir, @"BepInEx\config\NaSFoundation"); \n }
+--L67 [method] internal static string RecordPath(string gameDir) {
+   prev: return Path.Combine(gameDir, @"BepInEx\config\NaSFoundation"); | }
+   body: { \n return Path.Combine(RecordDir(gameDir), "csp_patch.txt"); \n }
+--L72 [method] internal static string Sha256(string path) {
+   prev: return Path.Combine(RecordDir(gameDir), "csp_patch.txt"); | }
+   body: { \n if (!File.Exists(path)) return ""; \n using (FileStream fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) \n { \n using (SHA256 sha = SHA256.Create()) \n { \n byte[] h = sha.ComputeHash(fs); \n StringBuilder sb = new StringBuilder(h.Length * 2); \n for (int i = 0; i < h.Length; i++) sb.Append(h[i].ToString("X2")); \n return sb.ToString(); \n } \n } \n }
+--L87 [method] internal static bool GameRunning() {
+   prev: } | }
+   body: { \n try \n { \n Process[] ps = Process.GetProcessesByName("NavalArt"); \n return ps != null && ps.Length > 0; \n } \n catch { return false; } \n }
+--L97 [method] internal static CspState Status(string gameDir, out string detail) {
+   prev: catch { return false; } | }
+   body: { \n detail = ""; \n string dll = DllPath(gameDir); \n if (!File.Exists(dll)) \n { \n detail = "找不到 " + dll; \n return CspState.Missing; \n } \n string h = Sha256(dll); \n long size = new FileInfo(dll).Length; \n detail = "当前 SHA256 " + h + "（" + size.ToString("N0") + " 字节）"; \n string bak = BackupPath(gameDir); \n if (File.Exists(bak)) \n { \n string hb = Sha256(bak); \n detail = detail + "\r\n备份 SHA256 " + hb + "（" + new FileInfo(bak).Length.ToString("N0") + " 字节）"; \n if (File.Exists(RecordPath(gameDir))) \n { \n detail = detail + "\r\n补丁记录：" + RecordPath(gameDir); \n } \n if (string.Equals(h, hb, StringComparison.OrdinalIgnoreCase)) return CspState.Original; \n return CspState.Patched; \n } \n if (string.Equals(h, OriginalHash, StringComparison.OrdinalIgnoreCase) && size == OriginalSize) \n {
+--L362 [method] internal static CspResult Apply(string gameDir, int level, Action<string> log) {
+   prev: return hooked; | }
+   body: { \n CspResult r = new CspResult(); \n r.Level = level; \n string dll = DllPath(gameDir); \n if (!File.Exists(dll)) { r.Error = "找不到游戏程序集：" + dll; return r; } \n if (GameRunning()) { r.Error = "游戏正在运行，请先完全退出 NavalArt.exe 再改程序集。"; return r; } \n if (level < 1) level = 1; \n if (level > 3) level = 3; \n string bak = BackupPath(gameDir); \n try \n { \n r.HashBefore = Sha256(dll); \n r.SizeBefore = new FileInfo(dll).Length; \n if (!File.Exists(bak)) \n { \n File.Copy(dll, bak, true); \n if (log != null) log("已备份原版程序集：" + bak + "（" + r.SizeBefore.ToString("N0") + " 字节）"); \n } \n else \n { \n if (log != null) log("已存在备份：" + bak + "（保留，不覆盖）"); \n } \n  \n string tmp = dll + ".nasnew"; \n if (File.Exists(tmp)) File.Delete(tmp);
+--L525 [method] internal static bool Restore(string gameDir, Action<string> log) {
+   prev: catch { } | }
+   body: { \n string dll = DllPath(gameDir); \n string bak = BackupPath(gameDir); \n if (GameRunning()) \n { \n if (log != null) log("游戏正在运行，请先退出再还原。"); \n return false; \n } \n if (!File.Exists(bak)) \n { \n if (log != null) log("没有备份可还原：" + bak); \n return false; \n } \n try \n { \n File.Copy(bak, dll, true); \n string h = Sha256(dll); \n if (log != null) log("已还原原版程序集，SHA256 " + h + (string.Equals(h, OriginalHash, StringComparison.OrdinalIgnoreCase) ? "（与原版一致）" : "（与内置原版哈希不同，请确认游戏版本）")); \n try \n { \n string rec = RecordPath(gameDir); \n if (File.Exists(rec)) \n { \n File.AppendAllText(rec, "还原时间: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "，SHA256 " + h + Environment.NewLine, new UTF8Encoding(true)); \n }
+--L562 [method] internal static string DescribeState(CspState s) {
+   prev: } | }
+   body: { \n if (s == CspState.Original) return "原版（未修改）"; \n if (s == CspState.Patched) return "已开放接口（有备份）"; \n if (s == CspState.Missing) return "找不到程序集"; \n return "未知状态（无备份，可能是别的版本或别的补丁）"; \n }
+--L572 [class] internal static class CspTab {
+   prev: } | // 启动器页签：程序集接口
+   body: { \n internal static TabPage Build(Func<string> gameDir, Action<string> log) \n { \n TabPage page = new TabPage("程序集接口"); \n page.AutoScroll = true; \n  \n Label head = new Label(); \n head.SetBounds(12, 10, 980, 24); \n head.Font = new Font(head.Font, FontStyle.Bold); \n head.Text = "游戏程序集接口开放：把原版 private / internal 的类型与成员改成 public，插件可直接调用（不重编译游戏、不改逻辑）"; \n page.Controls.Add(head); \n  \n Label path = new Label(); \n path.SetBounds(12, 34, 980, 20); \n path.ForeColor = Color.DimGray; \n path.Text = "目标：" + Csp.ManagedRel + "（改前自动备份为 Assembly-CSharp.dll.nasorig）"; \n page.Controls.Add(path); \n  \n Label st = new Label(); \n st.SetBounds(12, 58, 980, 40); \n st.Text = "状态：未检测"; \n page.Controls.Add(st); \n  \n Label lvl = new Label(); \n lvl.SetBounds(12, 104, 90, 20);
+--L574 [method] internal static TabPage Build(Func<string> gameDir, Action<string> log) {
+   prev: internal static class CspTab | {
+   body: { \n TabPage page = new TabPage("程序集接口"); \n page.AutoScroll = true; \n  \n Label head = new Label(); \n head.SetBounds(12, 10, 980, 24); \n head.Font = new Font(head.Font, FontStyle.Bold); \n head.Text = "游戏程序集接口开放：把原版 private / internal 的类型与成员改成 public，插件可直接调用（不重编译游戏、不改逻辑）"; \n page.Controls.Add(head); \n  \n Label path = new Label(); \n path.SetBounds(12, 34, 980, 20); \n path.ForeColor = Color.DimGray; \n path.Text = "目标：" + Csp.ManagedRel + "（改前自动备份为 Assembly-CSharp.dll.nasorig）"; \n page.Controls.Add(path); \n  \n Label st = new Label(); \n st.SetBounds(12, 58, 980, 40); \n st.Text = "状态：未检测"; \n page.Controls.Add(st); \n  \n Label lvl = new Label(); \n lvl.SetBounds(12, 104, 90, 20); \n lvl.Text = "开放等级"; \n page.Controls.Add(lvl);
+--L736 [method] internal static int RunCli(string[] args) {
+   prev: } | // 命令行入口：给自动测试与 install.ps1 用
+   body: { \n string cmd = args[0].ToLowerInvariant(); \n string gameDir = args.Length > 1 ? args[1] : ""; \n int level = 2; \n if (args.Length > 2) \n { \n int tmp; \n if (int.TryParse(args[2], out tmp)) level = tmp; \n } \n Console.WriteLine("[csp] " + cmd + " " + gameDir); \n int code = 1; \n try \n { \n if (cmd == "csp-status") \n { \n string detail; \n CspState s = Csp.Status(gameDir, out detail); \n Console.WriteLine("state=" + Csp.DescribeState(s)); \n Console.WriteLine(detail); \n code = 0; \n } \n else if (cmd == "csp-patch") \n { \n CspResult r = Csp.Apply(gameDir, level, delegate (string m) { Console.WriteLine(m); }); \n if (r.Ok)
+
+### nasfoundation\ui\VanillaUi.cs  (19 missing, 321 lines)
+--L19 [property] internal static bool Ready { get; private set; }
+   prev: private const string LogTag = "[原版UI] "; | private const string PanelProtoName = "Image_BuildTools";
+   body: internal static bool Ready { get; private set; }
+--L20 [field] internal static Action<string> LogHook;
+   prev: private const string PanelProtoName = "Image_BuildTools"; | internal static bool Ready { get; private set; }
+   body: internal static Transform Canvas { get; private set; }
+--L21 [property] internal static Transform Canvas { get; private set; }
+   prev: internal static bool Ready { get; private set; } | internal static Action<string> LogHook;
+   body: internal static Transform Canvas { get; private set; }
+--L33 [method] internal static void Init() {
+   prev: // ------------------------------------------------------------------ 初始化
+   body: { \n Ready = false; \n Canvas = null; \n try \n { \n UI_ModifyPanel panel = UI_ModifyPanel.Instance; \n Builder_Camera bc = Builder_Camera.instance; \n if (panel == null || bc == null || bc.multiSelectWindow == null || bc.parent == null) return; \n  \n Canvas = bc.multiSelectWindow.parent;      // HideGroup1（和原版工具栏同一层） \n _panelProto = bc.multiSelectWindow.gameObject; \n _textProto = panel.Image_text; \n _buttonProto = panel.Image_Button; \n _toggleProto = panel.Image_Toggle; \n _closeProto = FindDeep(bc.multiSelectWindow, "Button_Close"); \n  \n InputField inputTpl = bc.multiSelectWindow.GetComponentInChildren<InputField>(true); \n if (inputTpl != null) _inputProto = inputTpl.gameObject; \n  \n Ready = _panelProto != null && _textProto != null && _buttonProto != null && Canvas != null; \n if (Ready) \n Info("原版 UI 组件库就绪：面板=" + _panelProto.name + " 按钮=" + _buttonProto.name + \n " 文本=" + _textProto.name + " 开关=" + (_toggleProto != null ? _toggleProto.name : "无") + \n " 输入框=" + (_inputProto != null ? _inputProto.name : "无")); \n }
+--L67 [class] internal sealed class Panel {
+   prev: // ------------------------------------------------------------------ 面板
+   body: { \n internal GameObject Root; \n internal RectTransform Rect; \n internal Transform Body; \n internal Text Title; \n internal Action OnClosed; \n internal readonly List<GameObject> Widgets = new List<GameObject>(); \n  \n internal void SetVisible(bool on) \n { \n if (Root != null && Root.activeSelf != on) Root.SetActive(on); \n } \n  \n internal bool Visible { get { return Root != null && Root.activeSelf; } } \n }
+--L69 [field] internal GameObject Root;
+   prev: internal sealed class Panel | {
+--L70 [field] internal RectTransform Rect;
+   prev: { | internal GameObject Root;
+--L71 [field] internal Transform Body;
+   prev: internal GameObject Root; | internal RectTransform Rect;
+--L72 [field] internal Text Title;
+   prev: internal RectTransform Rect; | internal Transform Body;
+--L73 [field] internal Action OnClosed;
+   prev: internal Transform Body; | internal Text Title;
+--L74 [field] internal readonly List<GameObject> Widgets = new List<GameObject>();
+   prev: internal Text Title; | internal Action OnClosed;
+   body: { \n if (Root != null && Root.activeSelf != on) Root.SetActive(on); \n }
+--L76 [method] internal void SetVisible(bool on) {
+   prev: internal Action OnClosed; | internal readonly List<GameObject> Widgets = new List<GameObject>();
+   body: { \n if (Root != null && Root.activeSelf != on) Root.SetActive(on); \n }
+--L81 [property] internal bool Visible { get { return Root != null && Root.activeSelf; } }
+   prev: if (Root != null && Root.activeSelf != on) Root.SetActive(on); | }
+   body: internal bool Visible { get { return Root != null && Root.activeSelf; } }
+--L133 [method] internal static void Close(Panel p) {
+   prev: } | }
+   body: { \n if (p == null) return; \n if (p.Root != null) UnityEngine.Object.Destroy(p.Root); \n p.Root = null; \n if (p.OnClosed != null) p.OnClosed(); \n }
+--L143 [method] internal static Text Label(Panel p, float x, float y, float w, float h, string text, int size = 13, TextAnchor anchor = TextAnchor.MiddleLeft, Color? color = null) {
+   prev: // ------------------------------------------------------------------ 控件
+   body: { \n if (p == null || _textProto == null) return null; \n GameObject go = UnityEngine.Object.Instantiate(_textProto); \n go.name = "L_" + Short(text); \n go.transform.SetParent(p.Body, false); \n go.SetActive(true); \n DestroyAutoTranslation(go); \n Text t = go.GetComponent<Text>(); \n if (t != null) \n { \n t.text = text; \n t.fontSize = size; \n t.alignment = anchor; \n t.raycastTarget = false; \n t.horizontalOverflow = HorizontalWrapMode.Overflow; \n t.verticalOverflow = VerticalWrapMode.Overflow; \n if (color.HasValue) t.color = color.Value; \n } \n Place(go.GetComponent<RectTransform>(), x, y, w, h); \n p.Widgets.Add(go); \n return t; \n }
+--L167 [method] internal static Button Button(Panel p, float x, float y, float w, float h, string label, Action onClick) {
+   prev: return t; | }
+   body: { \n if (p == null || _buttonProto == null) return null; \n GameObject go = UnityEngine.Object.Instantiate(_buttonProto); \n go.name = "B_" + Short(label); \n go.transform.SetParent(p.Body, false); \n go.SetActive(true); \n DestroyAutoTranslation(go); \n Text t = go.GetComponentInChildren<Text>(true); \n if (t != null) \n { \n t.text = label; \n t.fontSize = 13; \n t.alignment = TextAnchor.MiddleCenter; \n } \n Button b = go.GetComponent<Button>(); \n if (b != null) \n { \n b.onClick.RemoveAllListeners(); \n if (onClick != null) b.onClick.AddListener(delegate { try { onClick(); } catch (Exception ex) { Warn("按钮回调异常: " + ex.Message); } }); \n } \n SetTip(go, label); \n Place(go.GetComponent<RectTransform>(), x, y, w, h); \n p.Widgets.Add(go); \n return b; \n }
+--L194 [method] internal static Toggle Toggle(Panel p, float x, float y, float w, float h, string label, bool value, Action<bool> onChange) {
+   prev: return b; | }
+   body: { \n if (p == null || _toggleProto == null) return null; \n GameObject go = UnityEngine.Object.Instantiate(_toggleProto); \n go.name = "T_" + Short(label); \n go.transform.SetParent(p.Body, false); \n go.SetActive(true); \n DestroyAutoTranslation(go); \n Text t = go.GetComponentInChildren<Text>(true); \n if (t != null) { t.text = label; t.fontSize = 12; } \n Toggle tg = go.GetComponentInChildren<Toggle>(true); \n if (tg != null) \n { \n tg.onValueChanged.RemoveAllListeners(); \n tg.SetIsOnWithoutNotify(value); \n if (onChange != null) tg.onValueChanged.AddListener(delegate (bool on) { try { onChange(on); } catch (Exception ex) { Warn("开关回调异常: " + ex.Message); } }); \n } \n SetTip(go, label); \n Place(go.GetComponent<RectTransform>(), x, y, w, h); \n p.Widgets.Add(go); \n return tg; \n }
+--L217 [method] internal static InputField Input(Panel p, float x, float y, float w, float h, string value, Action<string> onChange) {
+   prev: return tg; | }
+   body: { \n if (p == null || _inputProto == null) return null; \n GameObject go = UnityEngine.Object.Instantiate(_inputProto); \n go.name = "I_" + value; \n go.transform.SetParent(p.Body, false); \n go.SetActive(true); \n DestroyAutoTranslation(go); \n InputField f = go.GetComponentInChildren<InputField>(true); \n if (f != null) \n { \n f.onValueChanged.RemoveAllListeners(); \n f.SetTextWithoutNotify(value ?? ""); \n if (onChange != null) f.onValueChanged.AddListener(delegate (string v) { try { onChange(v); } catch (Exception ex) { Warn("输入回调异常: " + ex.Message); } }); \n } \n Place(go.GetComponent<RectTransform>(), x, y, w, h); \n p.Widgets.Add(go); \n return f; \n }
+--L250 [method] internal static Transform FindDeep(Transform root, string name) {
+   prev: // ------------------------------------------------------------------ 工具
+   body: { \n if (root == null) return null; \n if (root.name == name) return root; \n for (int i = 0; i < root.childCount; i++) \n { \n Transform r = FindDeep(root.GetChild(i), name); \n if (r != null) return r; \n } \n return null; \n }
+
+### nasfoundation\launcher\ReShadeSetup.cs  (11 missing, 520 lines)
+--L19 [field] internal const string DllName = "dxgi.dll";
+   prev: internal static class ReShadeSetup | {
+--L20 [field] internal const string IniName = "ReShade.ini";
+   prev: { | internal const string DllName = "dxgi.dll";
+--L21 [field] internal const string PresetName = "ReShadePreset.ini";
+   prev: internal const string DllName = "dxgi.dll"; | internal const string IniName = "ReShade.ini";
+--L22 [field] internal const string ShaderDirRel = @"reshade-shaders\Shaders";
+   prev: internal const string IniName = "ReShade.ini"; | internal const string PresetName = "ReShadePreset.ini";
+--L23 [field] internal const string ShaderName = "NavalSuite.fx";
+   prev: internal const string PresetName = "ReShadePreset.ini"; | internal const string ShaderDirRel = @"reshade-shaders\Shaders";
+--L146 [method] internal static string DllPath(string gameDir) { return Path.Combine(gameDir, DllName); }
+   prev: Sharpen=0.200000 | ";
+   body: internal static string DllPath(string gameDir) { return Path.Combine(gameDir, DllName); }
+--L147 [method] internal static string IniPath(string gameDir) { return Path.Combine(gameDir, IniName); }
+   prev: "; | internal static string DllPath(string gameDir) { return Path.Combine(gameDir, DllName); }
+   body: internal static string IniPath(string gameDir) { return Path.Combine(gameDir, IniName); }
+--L148 [method] internal static string PresetPath(string gameDir) { return Path.Combine(gameDir, PresetName); }
+   prev: internal static string DllPath(string gameDir) { return Path.Combine(gameDir, DllName); } | internal static string IniPath(string gameDir) { return Path.Combine(gameDir, IniName); }
+   body: internal static string PresetPath(string gameDir) { return Path.Combine(gameDir, PresetName); }
+--L149 [method] internal static string ShaderDir(string gameDir) { return Path.Combine(gameDir, ShaderDirRel); }
+   prev: internal static string IniPath(string gameDir) { return Path.Combine(gameDir, IniName); } | internal static string PresetPath(string gameDir) { return Path.Combine(gameDir, PresetName); }
+   body: internal static string ShaderDir(string gameDir) { return Path.Combine(gameDir, ShaderDirRel); }
+--L150 [method] internal static string ShaderPath(string gameDir) { return Path.Combine(ShaderDir(gameDir), ShaderName); }
+   prev: internal static string PresetPath(string gameDir) { return Path.Combine(gameDir, PresetName); } | internal static string ShaderDir(string gameDir) { return Path.Combine(gameDir, ShaderDirRel); }
+   body: internal static string ShaderPath(string gameDir) { return Path.Combine(ShaderDir(gameDir), ShaderName); }
+--L356 [method] internal static TabPage Build(Func<string> gameDir, Action<string> log) {
+   prev: internal static class ReShadeTab | {
+   body: { \n var page = new TabPage("光影（ReShade）"); \n page.Padding = new Padding(8); \n page.BackColor = Color.FromArgb(24, 26, 30); \n page.ForeColor = Color.Gainsboro; \n  \n var top = new TableLayoutPanel(); \n top.Dock = DockStyle.Top; \n top.ColumnCount = 4; \n top.RowCount = 3; \n top.Height = 108; \n top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 92)); \n top.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100)); \n top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 92)); \n top.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 92)); \n  \n var lblStatus = new Label(); \n lblStatus.AutoSize = false; \n lblStatus.Dock = DockStyle.Fill; \n lblStatus.TextAlign = ContentAlignment.MiddleLeft; \n lblStatus.ForeColor = Color.FromArgb(255, 190, 120); \n  \n var txtSetup = new TextBox(); \n txtSetup.Dock = DockStyle.Fill; \n txtSetup.Text = "";
+
+### nasfoundation\ui\VanillaSkin.cs  (1 missing, 95 lines)
+--L20 [property] internal static GUISkin Skin {
+   prev: private static Texture2D _texActive; | private static Texture2D _texField;
+   body: { \n get \n { \n if (_skin != null) return _skin; \n try \n { \n _texWindow = Solid(new Color(0.075f, 0.085f, 0.10f, 0.98f)); \n _texButton = Solid(new Color(0.16f, 0.18f, 0.21f, 1f)); \n _texHover = Solid(new Color(0.24f, 0.27f, 0.31f, 1f)); \n _texActive = Solid(new Color(0.85f, 0.55f, 0.12f, 1f)); \n _texField = Solid(new Color(0.11f, 0.12f, 0.14f, 1f)); \n  \n GUISkin s = (GUISkin)UnityEngine.Object.Instantiate(GUI.skin); \n Font f = FindFont(); \n if (f != null) s.font = f; \n  \n s.window.normal.background = _texWindow; \n s.window.normal.textColor = new Color(0.95f, 0.95f, 0.95f); \n s.window.onNormal.background = _texWindow; \n s.window.border = new RectOffset(0, 0, 0, 0); \n s.window.padding = new RectOffset(10, 10, 24, 10); \n  \n Style(s.box, _texWindow, Color.white); \n Style(s.button, _texButton, new Color(0.93f, 0.94f, 0.96f)); \n s.button.hover.background = _texHover;

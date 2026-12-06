@@ -1,0 +1,14 @@
+﻿# NavalSuite localization lines (appended to NavalArt_Data/Localization/parts.csv if missing)
+n2992,倒角模具,Cavity Mold
+n2993,维修机库
+n2994,维修机库
+n2995,补给吊机A
+n2996,补给吊机B
+n2997,补给吊机C
+n2998,维修A
+n2999,维修B
+n3000,维修C
+n3001,北美 RA-5C “民团团员” 侦察机（1000kt B-43 战术核弹 *1）,North American RA-5C “Vigilante” (1000kt B-43 NUKE *1)
+n3002,佩特利亚可夫 Pe-8 重型轰炸机（5000kg FAB-5000 穿甲航弹*1）,Petlyakov Pe-8 Heavy Bomber（5000kg FAB-5000 AP *1）
+n3003,麦道 F-4C “鬼怪II” 舰载战斗机,McDonnell Douglas F-4C 'Phantom II'
+n3004,克隆鱼雷机（877）

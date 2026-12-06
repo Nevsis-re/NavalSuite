@@ -1,0 +1,14 @@
+﻿# NaSFoundation mod 清单（可被启动器直接读写，也可手工编辑）
+id = suilt.navalsuite
+name = NavalSuite 主入口
+version = 1.0
+author = nevsis
+description = BepInEx 插件入口：初始化配置表、汇总各组件 Tick 与面板、统一打补丁（组件本身不重复打补丁）。
+dependencies = suilt.navalsuite.base, suilt.navalsuite.radar, suilt.navalsuite.weapons, suilt.navalsuite.air, suilt.navalsuite.builder, suilt.navalsuite.perf, suilt.navalsuite.tactics
+optionalDependencies = suilt.rgblight
+conflicts = 
+assemblies = suilt.NavalSuite.dll
+autoPatch = 0
+enabled = 1
+workshopId = 
+

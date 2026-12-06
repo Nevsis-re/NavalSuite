@@ -1,0 +1,198 @@
+﻿@@ navalsuite\_legacy\NavalWeaponOverrides\WeaponOverrideManager.cs
+按 GameObject 名称匹配并应用武器数值覆盖。
+单条武器覆盖配置，未设置的字段保持 null。
+导弹最大速度。
+导弹巡航速度。
+导弹加速度。
+导弹最大射程。
+导弹最大过载。
+拦截率。
+伤害。
+爆炸半径。
+助推分离时间。
+开始机动时间。
+最小射程。
+发射动画时长，负值表示不旋转。
+发射动画偏航角。
+发射动画俯仰角。
+发射动画翻滚角。
+炮弹速度。
+最大射程。
+高爆伤害。
+穿甲伤害。
+水平散布。
+垂直散布。
+装填时间。
+炮塔旋转速度。
+俯仰范围。
+防空散布。
+防空伤害。
+口径。
+是否所有覆盖字段都未设置。
+覆盖表文件名。
+配置文件的完整路径。
+读取覆盖表，文件不存在时写出模板。
+按精确名称或最长子串匹配覆盖项。
+@@ navalsuite\_legacy\NavalWingmanCommander\WingmanManager.cs
+单个僚机的运行时数据。
+僚机舰船。
+相对玩家的方位角。
+编队距离。
+是否启用该僚机。
+保护僚机字段的锁。
+最近一次下达的编队位置。
+是否已到达编队点。
+管理僚机集合、编队与状态同步。
+玩家舰船。
+当前所有僚机。
+是否让僚机跟随编队点。
+是否同步防空状态。
+是否同步武器开关。
+判断舰船是否为僚机。
+取舰船对应的僚机数据。
+每帧刷新玩家舰、重扫僚机并派发编队计算。
+把玩家目标、编队点与状态同步到僚机。
+@@ navalsuite\_legacy\NavalMissileTweaks\SalvoManager.cs
+按舰船跟踪齐射轮次，限制同时进行的轮次数。
+一轮齐射，记录所属导弹与创建时间。
+本轮导弹的网络 ID。
+轮次创建时间。
+单舰的齐射记录。
+进行中的轮次。
+累计发射轮数。
+返回舰船的稳定标识串。
+返回发射器所属舰船的标识。
+取发射器所属舰进行中的轮次数。
+按配置的火控雷达部件统计可用轮次上限。
+判断当前是否允许开始新一轮齐射。
+开始一轮齐射并清掉上一轮的空记录。
+结束齐射，当前仅作预留钩子。
+若最后一轮没有导弹则丢弃并回退计数。
+把发射的导弹记入当前轮次，缺失时建立隐式轮次。
+导弹命中或落水后从轮次移除，清空则删除轮次。
+@@ navalsuite\_legacy\NavalMissileTweaks\Plugin.cs
+Naval Missile Tweaks 插件入口，注册配置与 Harmony 补丁。
+插件日志。
+是否启用动态拦截率。
+速度惩罚基数配置。
+拦截率下限。
+防空扫描间隔秒数。
+是否启用齐射。
+是否限制同时齐射轮次。
+已废弃的轮次上限配置，仅为兼容保留。
+火控雷达部件 ID 列表，逗号分隔。
+额外防空通道数，当前未启用。
+@@ navalsuite\_legacy\NavalArtPlus\Patches\UGUISetterCache.cs
+缓存 float setter 的上次值。
+缓存 bool setter 的上次值。
+缓存 Color setter 的上次值。
+缓存 Sprite setter 的上次值。
+跳过 Slider.value 的重复赋值。
+跳过 Image.fillAmount 的重复赋值。
+跳过 Graphic.color 的重复赋值。
+跳过 Toggle.isOn 的重复赋值。
+跳过 Scrollbar.value 的重复赋值。
+跳过 Image.sprite 的重复赋值。
+@@ navalsuite\_legacy\NavalWingmanCommander\Plugin.cs
+Naval Wingman Commander 插件入口。
+插件日志。
+识别僚机部件的 ID 列表。
+开关指挥面板的按键。
+默认编队距离，单位米。
+默认编队方位角。
+是否用后台线程计算编队。
+重扫僚机的帧间隔。
+@@ navalsuite\tests\CfgTableTests.cs
+测试用日志替身，按 Quiet 决定是否输出。
+是否静默日志。
+输出警告信息。
+空实现，测试中忽略普通日志。
+输出错误信息。
+测试用的 Suite 静态入口替身。
+测试日志实例。
+CfgTable 的独立测试入口。
+@@ navalsuite\_legacy\NavalArtPlus\Patches\AircraftRtsPatch.cs
+反射访问 Aircraft_Rts 私有动画字段的工具。
+thisAnimator 字段的反射句柄。
+取动画组件，缺失时从子物体查找并回填。
+折叠前确保动画组件存在。
+设置引擎矢量前确保动画组件存在。
+设置减速板前确保动画组件存在。
+修正 Update 后出现 NaN 或 Infinity 的俯仰值。
+@@ navalsuite\_legacy\NavalArtPlus\Patches\ModManagerPatch.cs
+克隆原版飞机并改写部件表，注入自定义机型。
+原版部件缓存完成后的注入补丁，只执行一次。
+覆盖后的炸弹显示名。
+覆盖后的弹种。
+覆盖后的伤害。
+覆盖后的穿深。
+单次挂载数量。
+@@ navalsuite\_legacy\NavalWeaponOverrides\Patches\DiagnosePatch.cs
+ASM 发射器 Awake 后输出对象路径。
+ASM 初始化后输出对象路径。
+炮塔 Awake 后输出对象路径。
+炮塔初始化后输出对象路径。
+诊断日志工具。
+输出对象名称与最多八层父级路径。
+@@ navalsuite\_legacy\NavalWingmanCommander\FormationWorker.cs
+待计算僚机。
+玩家位置。
+玩家朝向。
+启动后台编队计算线程。
+停止并等待后台线程退出。
+提交一批僚机的编队计算请求。
+@@ navalsuite\tools\TableGen.cs
+生成并检查配置表，打印各表行数。
+输出普通日志。
+输出警告日志。
+输出错误日志。
+生成器使用的日志实例。
+@@ navalsuite\_legacy\NavalWeaponOverrides\Patches\ASMLauncherOverridePatch.cs
+ASM 发射器 Awake 后应用覆盖。
+把匹配到的覆盖值写入发射器。
+初始化后再次应用覆盖。
+@@ navalsuite\_legacy\NavalWeaponOverrides\Patches\TurretOverridePatch.cs
+炮塔 Awake 后应用覆盖。
+把匹配到的覆盖值写入炮塔。
+炮塔初始化后再次应用覆盖。
+@@ navalsuite\_legacy\NavalArtPlus\Plugin.cs
+NavalArt Plus 插件入口，加载后打全部补丁。
+插件日志。
+@@ navalsuite\_legacy\NavalWeaponOverrides\Plugin.cs
+Naval Weapon Overrides 插件入口，加载配置并打补丁。
+插件日志。
+@@ navalsuite\_legacy\NavalWingmanCommander\Patches\WingmanSquadSortiePatch.cs
+拦截僚机自主起飞，并同步玩家中队起飞。
+是否处于同步起飞流程。
+@@ navalsuite\_legacy\NavalArtPlus\Patches\ArmorVsProjectileSolverPatch.cs
+在爆炸结算中按自定义规则调整范围。
+@@ navalsuite\_legacy\NavalArtPlus\Patches\SquadronFormationPatch.cs
+修复编队位置查询对缺失队形的处理。
+@@ navalsuite\_legacy\NavalArtPlus\Patches\SquadronPatch.cs
+改写中队容量计算，去掉原版编队容量钳制。
+@@ navalsuite\_legacy\NavalArtPlus\Patches\SquadronPerkTablePatch.cs
+重写中队特长表，调整数值并追加自定义特长。
+@@ navalsuite\_legacy\NavalArtPlus\Patches\WaveSpectrumPatch.cs
+GPU 支持时把波浪频谱切到 GPU 模式。
+@@ navalsuite\_legacy\NavalMissileTweaks\Patches\AntiFlyObjectFrequencyPatch.cs
+按配置改写防空扫描循环的间隔。
+@@ navalsuite\_legacy\NavalMissileTweaks\Patches\DynamicInterceptionRatePatch.cs
+按目标速度动态降低导弹拦截率。
+@@ navalsuite\_legacy\NavalMissileTweaks\Patches\MissileButtonHidePatch.cs
+发射管仍有备弹时阻止隐藏导弹按钮。
+@@ navalsuite\_legacy\NavalMissileTweaks\Patches\MissileDestroyedPatch.cs
+导弹落水后通知齐射管理器结算。
+@@ navalsuite\_legacy\NavalMissileTweaks\Patches\MissileLaunchTrackerPatch.cs
+记录发射并处理齐射级联。
+@@ navalsuite\_legacy\NavalMissileTweaks\Patches\MissilePanelMergePatch.cs
+合并同一发射器的导弹按钮，隐藏重复项。
+@@ navalsuite\_legacy\NavalMissileTweaks\Patches\TubeLaunchClientSalvoPatch.cs
+客户端发射时接管齐射流程并限制轮次。
+@@ navalsuite\_legacy\NavalWingmanCommander\CommandUI.cs
+僚机指挥面板的按键开关与绘制。
+@@ navalsuite\_legacy\NavalWingmanCommander\Patches\WingmanAITargetOverridePatch.cs
+让僚机炮塔跟随玩家锁定的目标。
+@@ navalsuite\_legacy\NavalWingmanCommander\Patches\WingmanSquadronCommandPatch.cs
+僚机航母只保留战斗机拦截逻辑。
+@@ navalsuite\_legacy\NavalWingmanCommander\WingmanTicker.cs
+每帧驱动僚机管理与状态同步。

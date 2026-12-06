@@ -1,0 +1,174 @@
+
+### navalsuite\Modules\Wingman\WingmanModule.cs  (38 missing, 355 lines)
+--L19 [property] public string Name { get { return "僚机指挥"; } }
+   prev: public sealed class WingmanModule : ISuiteModule | {
+   body: public string Name { get { return "僚机指挥"; } }
+--L20 [property] public int Order { get { return 30; } }
+   prev: { | public string Name { get { return "僚机指挥"; } }
+   body: public int Order { get { return 30; } }
+--L22 [field] internal static CfgTable Ai;
+   prev: public string Name { get { return "僚机指挥"; } } | public int Order { get { return 30; } }
+--L23 [field] internal static CfgTable Aircraft;
+   prev: public int Order { get { return 30; } } | internal static CfgTable Ai;
+--L26 [field] internal static string[] WingmanPartIds = new string[0];
+   prev: internal static CfgTable Aircraft; | // ---- ai.txt 的 global.* 读出来的运行时值 ----
+--L27 [field] internal static float DefaultDistance = 800f;
+   prev: // ---- ai.txt 的 global.* 读出来的运行时值 ---- | internal static string[] WingmanPartIds = new string[0];
+--L28 [field] internal static float DefaultBearing = -45f;
+   prev: internal static string[] WingmanPartIds = new string[0]; | internal static float DefaultDistance = 800f;
+--L29 [field] internal static KeyCode PanelKey = KeyCode.F9;
+   prev: internal static float DefaultDistance = 800f; | internal static float DefaultBearing = -45f;
+--L30 [field] internal static bool UseBackgroundThreading;
+   prev: internal static float DefaultBearing = -45f; | internal static KeyCode PanelKey = KeyCode.F9;
+--L31 [field] internal static int RescanIntervalFrames = 120;
+   prev: internal static KeyCode PanelKey = KeyCode.F9; | internal static bool UseBackgroundThreading;
+--L32 [field] internal static float ArrivedRadius = 200f;
+   prev: internal static bool UseBackgroundThreading; | internal static int RescanIntervalFrames = 120;
+--L33 [field] internal static float ThrottleFullDistance = 1500f;
+   prev: internal static int RescanIntervalFrames = 120; | internal static float ArrivedRadius = 200f;
+--L34 [field] internal static float ThrottleCruiseDistance = 500f;
+   prev: internal static float ArrivedRadius = 200f; | internal static float ThrottleFullDistance = 1500f;
+--L35 [field] internal static float ThrottleStopDistance = 150f;
+   prev: internal static float ThrottleFullDistance = 1500f; | internal static float ThrottleCruiseDistance = 500f;
+--L36 [field] internal static float ThrottleCruise = 0.15f;
+   prev: internal static float ThrottleCruiseDistance = 500f; | internal static float ThrottleStopDistance = 150f;
+--L37 [field] internal static float ThrottleSlewSeconds = 1.5f;
+   prev: internal static float ThrottleStopDistance = 150f; | internal static float ThrottleCruise = 0.15f;
+--L38 [field] internal static float SquadronAttackRange = 3500f;
+   prev: internal static float ThrottleCruise = 0.15f; | internal static float ThrottleSlewSeconds = 1.5f;
+--L39 [field] internal static float SquadronApproachStandoff = 3000f;
+   prev: internal static float ThrottleSlewSeconds = 1.5f; | internal static float SquadronAttackRange = 3500f;
+--L40 [field] internal static float SquadronFormationSpacing = 150f;
+   prev: internal static float SquadronAttackRange = 3500f; | internal static float SquadronApproachStandoff = 3000f;
+--L41 [field] internal static float FormationHeight = 0.5f;
+   prev: internal static float SquadronApproachStandoff = 3000f; | internal static float SquadronFormationSpacing = 150f;
+--L42 [field] internal static int BackgroundThreadSleepMs = 15;
+   prev: internal static float SquadronFormationSpacing = 150f; | internal static float FormationHeight = 0.5f;
+--L51 [field] internal string Name;
+   prev: internal sealed class WingGroup | {
+--L52 [field] internal string[] PartIds = new string[0];
+   prev: { | internal string Name;
+--L53 [field] internal bool TakeAim = true;
+   prev: internal string Name; | internal string[] PartIds = new string[0];
+--L54 [field] internal bool TakeMissile = true;
+   prev: internal string[] PartIds = new string[0]; | internal bool TakeAim = true;
+--L55 [field] internal bool FollowFighter = true;
+   prev: internal bool TakeAim = true; | internal bool TakeMissile = true;
+--L56 [field] internal bool FollowBomber = true;
+   prev: internal bool TakeMissile = true; | internal bool FollowFighter = true;
+--L57 [field] internal bool FollowTorpedo = true;
+   prev: internal bool FollowFighter = true; | internal bool FollowBomber = true;
+--L58 [field] internal bool FollowDiveBomber = true;
+   prev: internal bool FollowBomber = true; | internal bool FollowTorpedo = true;
+--L59 [field] internal bool FollowRecon = true;
+   prev: internal bool FollowTorpedo = true; | internal bool FollowDiveBomber = true;
+   body: { \n switch (type) \n { \n case Aircraft_Rts.AircraftType.Fighter: return FollowFighter; \n case Aircraft_Rts.AircraftType.Bomber: return FollowBomber; \n case Aircraft_Rts.AircraftType.TorpedoBomber: return FollowTorpedo; \n case Aircraft_Rts.AircraftType.DiveBomber: return FollowDiveBomber; \n case Aircraft_Rts.AircraftType.Reconnaissance: return FollowRecon; \n default: return true; \n } \n }
+--L61 [method] internal bool CanFollow(Aircraft_Rts.AircraftType type) {
+   prev: internal bool FollowDiveBomber = true; | internal bool FollowRecon = true;
+   body: { \n switch (type) \n { \n case Aircraft_Rts.AircraftType.Fighter: return FollowFighter; \n case Aircraft_Rts.AircraftType.Bomber: return FollowBomber; \n case Aircraft_Rts.AircraftType.TorpedoBomber: return FollowTorpedo; \n case Aircraft_Rts.AircraftType.DiveBomber: return FollowDiveBomber; \n case Aircraft_Rts.AircraftType.Reconnaissance: return FollowRecon; \n default: return true; \n } \n }
+--L75 [field] internal static readonly List<WingGroup> Groups = new List<WingGroup>();
+   prev: } | }
+--L119 [method] internal static bool CanTakeAim(Ship_Manager ship) {
+   prev: return found; | }
+   body: { \n WingGroup g = GroupFor(ship); \n return g == null || g.TakeAim; \n }
+--L125 [method] internal static bool CanTakeMissile(Ship_Manager ship) {
+   prev: return g == null || g.TakeAim; | }
+   body: { \n WingGroup g = GroupFor(ship); \n return g == null || g.TakeMissile; \n }
+--L131 [method] internal static bool CanFollow(Ship_Manager ship, Aircraft_Rts.AircraftType type) {
+   prev: return g == null || g.TakeMissile; | }
+   body: { \n WingGroup g = GroupFor(ship); \n return g == null || g.CanFollow(type); \n }
+--L137 [method] internal static void ClearGroupCache() {
+   prev: return g == null || g.CanFollow(type); | }
+   body: { \n _groupCache.Clear(); \n _groupMiss.Clear(); \n }
+--L143 [method] public void Initialize() {
+   prev: _groupMiss.Clear(); | }
+   body: { \n Ai = Tables.Get(Tables.Ai); \n Aircraft = Tables.Get(Tables.Aircraft); \n  \n try \n { \n if (SeedDefaults()) Ai.Save(); \n } \n catch (Exception ex) \n { \n if (Suite.Log != null) Suite.Log.LogWarning("[NavalSuite] 僚机默认配置写入失败: " + ex.Message); \n } \n  \n Read();
+--L170 [method] public void OnReload() {
+   prev: } | }
+   body: { \n Ai = Tables.Get(Tables.Ai); \n Aircraft = Tables.Get(Tables.Aircraft); \n SeedDefaults();      // F5 重读后只补内存里的缺省项，不改用户文件 \n Read(); \n FormationWorker.ApplyThreadSetting(); \n }
+
+### navalsuite\Modules\Wingman\WingmanManager.cs  (13 missing, 521 lines)
+--L11 [field] public Ship_Manager Ship;
+   prev: public sealed class WingmanData | {
+--L12 [field] public float BearingDeg;
+   prev: { | public Ship_Manager Ship;
+--L13 [field] public float Distance;
+   prev: public Ship_Manager Ship; | public float BearingDeg;
+--L14 [field] public bool Enabled = true;
+   prev: public float BearingDeg; | public float Distance;
+--L17 [field] public Vector3 LastCommandedPos;
+   prev: /// <summary>后台线程与主线程共享 LastCommandedPos 时的锁。</summary> | public readonly object Lock = new object();
+--L18 [field] public bool Arrived;
+   prev: public readonly object Lock = new object(); | public Vector3 LastCommandedPos;
+--L29 [field] public static Ship_Manager PlayerShip;
+   prev: public static class WingmanManager | {
+--L31 [field] public static readonly List<WingmanData> Wingmen = new List<WingmanData>();
+   prev: { | public static Ship_Manager PlayerShip;
+--L36 [field] public static bool SyncAAState = true;
+   prev: /// <summary>编队跟随总开关（面板里可以临时关掉，F5 后回到 ai.txt 的值）。</summary> | public static bool FormationFollow = true;
+--L37 [field] public static bool SyncWeaponSwitches = true;
+   prev: public static bool FormationFollow = true; | public static bool SyncAAState = true;
+--L53 [method] public static bool IsWingman(Ship_Manager ship) {
+   prev: if (host.GetComponent<WingmanCommandUI>() == null) host.AddComponent<WingmanCommandUI>(); | }
+   body: { \n if (ship == null) return false; \n return ByShip.ContainsKey(ship); \n }
+--L59 [method] public static WingmanData GetWingman(Ship_Manager ship) {
+   prev: return ByShip.ContainsKey(ship); | }
+   body: { \n if (ship == null) return null; \n WingmanData w; \n return ByShip.TryGetValue(ship, out w) ? w : null; \n }
+--L66 [property] public static bool HasWingmen { get { return Wingmen.Count > 0; } }
+   prev: return ByShip.TryGetValue(ship, out w) ? w : null; | }
+   body: public static bool HasWingmen { get { return Wingmen.Count > 0; } }
+
+### navalsuite\Modules\Tactics\TacticalControl.cs  (7 missing, 653 lines)
+--L21 [property] public string Name { get { return "战术视角 F1~F4 接管友舰"; } }
+   prev: public sealed class TacticalControl : ISuiteModule | {
+   body: public string Name { get { return "战术视角 F1~F4 接管友舰"; } }
+--L22 [property] public int Order { get { return 85; } }
+   prev: { | public string Name { get { return "战术视角 F1~F4 接管友舰"; } }
+   body: public int Order { get { return 85; } }
+--L35 [method] public void Initialize() {
+   prev: private static int _lastIconFrame = int.MinValue; | private static bool _loadLogged;
+   body: { \n // 兜底：如果游戏侧 DLL 不是最新（Game.cs 默认值仍是 10），插件也把中队上限抬到 20。 \n if (Game.MaximumSquadronCount < 20) Game.MaximumSquadronCount = 20; \n if (!_loadLogged) \n { \n _loadLogged = true; \n if (Suite.Log != null) \n Suite.Log.LogInfo("[战术] 已加载：战术视角按 F1~F4 接管友舰（最多 4 艘），数字键 1~0 控制该舰中队，再按同一 F 键交还玩家舰"); \n } \n }
+--L47 [method] public void OnReload() {
+   prev: } | }
+   body: { \n ClearAll(true); \n }
+--L64 [method] internal static bool IsAllyShipPublic(Ship_Manager ship) {
+   prev: return ship != null && ship == _active; | }
+   body: { \n return IsAllyShip(ship); \n }
+--L69 [method] internal static void SelectAllyShip(Ship_Manager ship) {
+   prev: return IsAllyShip(ship); | }
+   body: { \n if (!IsAllyShip(ship)) return; \n int slot = IndexOf(ship); \n if (slot < 0) slot = FirstFreeSlot(); \n if (slot >= 0) Slots[slot] = ship; \n Activate(ship, slot); \n }
+--L78 [method] public static void Tick() {
+   prev: Activate(ship, slot); | }
+   body: { \n Camera_Tactics camera = Camera_Tactics.Instance; \n if (camera == null) \n { \n if (_active != null) ClearAll(false); \n return; \n } \n if (!camera.rtsEnabled) return; \n  \n try { EnsureSubscribed(); } \n catch (Exception ex) { Warn("订阅 RTS 单位注册失败: " + ex.Message); } \n  \n for (int i = 0; i < 4; i++) \n {
+
+### navalsuite\Modules\Wingman\FormationWorker.cs  (7 missing, 134 lines)
+--L16 [field] public WingmanData Wingman;
+   prev: private struct Job | {
+--L17 [field] public Vector3 PlayerPos;
+   prev: { | public WingmanData Wingman;
+--L18 [field] public float PlayerYaw;
+   prev: public WingmanData Wingman; | public Vector3 PlayerPos;
+--L26 [property] public static bool IsRunning { get { return _worker != null; } }
+   prev: private static readonly object InLock = new object(); | private static readonly List<Job> Pending = new List<Job>(64);
+   body: public static bool IsRunning { get { return _worker != null; } }
+--L28 [method] public static void ApplyThreadSetting() {
+   prev: public static bool IsRunning { get { return _worker != null; } }
+   body: { \n if (WingmanModule.UseBackgroundThreading) Start(); \n else Stop(); \n }
+--L34 [method] public static void Start() {
+   prev: else Stop(); | }
+   body: { \n if (_worker != null) return; \n  \n _running = true; \n _worker = new Thread(Loop); \n _worker.IsBackground = true; \n _worker.Name = "WingmanFormationWorker"; \n _worker.Priority = System.Threading.ThreadPriority.BelowNormal; \n _worker.Start(); \n  \n if (Suite.Log != null) Suite.Log.LogInfo("[NavalSuite] 僚机编队计算线程已启动"); \n }
+--L48 [method] public static void Stop() {
+   prev: if (Suite.Log != null) Suite.Log.LogInfo("[NavalSuite] 僚机编队计算线程已启动"); | }
+   body: { \n Thread t = _worker; \n if (t == null) return; \n  \n _running = false; \n try \n { \n if (!t.Join(500)) \n { \n if (Suite.Log != null) Suite.Log.LogWarning("[NavalSuite] 僚机编队线程未在 500ms 内退出（已放弃，下次重开）"); \n } \n } \n catch (Exception ex) \n {
+
+### navalsuite\Modules\Tactics\RtsSquadronUi.cs  (2 missing, 537 lines)
+--L421 [method] internal static void Info(string text) {
+   prev: PlayerShipUnitField.SetValue(panel, unit); | }
+   body: { \n if (Suite.Log != null) Suite.Log.LogInfo("[RTS 中队扩容] " + text); \n }
+--L426 [method] internal static void Warn(string text) {
+   prev: if (Suite.Log != null) Suite.Log.LogInfo("[RTS 中队扩容] " + text); | }
+   body: { \n if (Suite.Log != null) Suite.Log.LogWarning("[RTS 中队扩容] " + text); \n }
+
+### navalsuite\Modules\Wingman\WingmanPatches.cs  (1 missing, 374 lines)
+--L305 [field] public static bool IsSyncLaunch;
+   prev: internal static class WingmanSquadSortiePatch | {

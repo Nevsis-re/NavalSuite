@@ -1,0 +1,185 @@
+
+### navalsuite\Modules\Perf\RenderPerf.cs  (18 missing, 441 lines)
+--L25 [field] internal static bool ShareMaterials;
+   prev: internal static class RenderPerf | {
+--L26 [field] internal static bool EnableInstancing = true;
+   prev: { | internal static bool ShareMaterials;
+--L27 [field] internal static bool OnlyInBuilder = true;
+   prev: internal static bool ShareMaterials; | internal static bool EnableInstancing = true;
+--L34 [method] internal static void Clear() {
+   prev: private static float _lastTick = -10f; | private static int _applyCount;
+   body: { \n _cache.Clear(); \n _lastPartCount = -1; \n _lastTick = -10f; \n _applyCount = 0; \n }
+--L45 [method] internal static bool InBuilder() {
+   prev: private static float _nextBuilderCheck; | private static bool _builderCached;
+   body: { \n // 船厂就在 Dock 场景里，先看场景名（零分配）；场景名读不到时才退回全场景查找 \n if (Time.unscaledTime < _nextBuilderCheck) return _builderCached; \n _nextBuilderCheck = Time.unscaledTime + 1f; \n try \n { \n string scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name; \n if (!string.IsNullOrEmpty(scene)) \n { \n _builderCached = scene == "Dock"; \n return _builderCached; \n } \n } \n catch { }
+--L70 [field] internal static bool RenderersOff;
+   prev: // 用法：在船坞里依次按 F7 / F6 / F4，每次等 2~3 秒再按 F12 看帧时间。 | // 哪个开关一关帧时间立刻暴跌，瓶颈就在那一项上。
+--L71 [field] internal static bool CollidersOff;
+   prev: // 哪个开关一关帧时间立刻暴跌，瓶颈就在那一项上。 | internal static bool RenderersOff;
+   body: { \n PartAttribute[] parts = UnityEngine.Object.FindObjectsOfType<PartAttribute>(); \n var seen = new HashSet<int>(); \n for (int i = 0; i < parts.Length; i++) \n { \n if (parts[i] == null) continue; \n T[] comps = parts[i].GetComponentsInChildren<T>(true); \n for (int c = 0; c < comps.Length; c++) \n { \n if (comps[c] == null) continue; \n if (seen.Add(comps[c].GetInstanceID())) outList.Add(comps[c]); \n } \n } \n }
+--L89 [method] internal static void ToggleRenderers() {
+   prev: } | }
+   body: { \n RenderersOff = !RenderersOff; \n var list = new List<MeshRenderer>(16000); \n CollectPartComponents<MeshRenderer>(list); \n for (int i = 0; i < list.Count; i++) \n { \n if (list[i] != null) list[i].enabled = !RenderersOff; \n } \n Suite.ResetFrameStats(); \n Suite.Log.LogInfo("[Perf] 零件渲染器 " + (RenderersOff ? "已全部关闭" : "已恢复") \n + "（" + list.Count + " 个）；等 2 秒后按 F12 看帧时间变化"); \n }
+--L103 [method] internal static void ToggleColliders() {
+   prev: + "（" + list.Count + " 个）；等 2 秒后按 F12 看帧时间变化"); | }
+   body: { \n CollidersOff = !CollidersOff; \n var list = new List<Collider>(16000); \n CollectPartComponents<Collider>(list); \n for (int i = 0; i < list.Count; i++) \n { \n if (list[i] != null) list[i].enabled = !CollidersOff; \n } \n Suite.ResetFrameStats(); \n Suite.Log.LogInfo("[Perf] 零件碰撞体 " + (CollidersOff ? "已全部关闭（物理宽相不再处理它们）" : "已恢复") \n + "（" + list.Count + " 个）；等 2 秒后按 F12 看帧时间变化"); \n }
+--L117 [method] internal static void ToggleShadows() {
+   prev: + "（" + list.Count + " 个）；等 2 秒后按 F12 看帧时间变化"); | }
+   body: { \n bool nowOff = QualitySettings.shadows == ShadowQuality.Disable; \n QualitySettings.shadows = nowOff ? ShadowQuality.All : ShadowQuality.Disable; \n Suite.ResetFrameStats(); \n Suite.Log.LogInfo("[Perf] 实时阴影 " + (nowOff ? "已恢复" : "已关闭") \n + "（当前=QualitySettings.shadows " + QualitySettings.shadows + "）；等 2 秒后按 F12 看帧时间变化"); \n }
+--L131 [field] internal static bool DockShadowOff = true;
+   prev: // 也就是说光阴影一项就吃掉 67ms。影子在船坞里只是观感，不影响任何数据， | // 进船坞自动关掉、离开自动恢复。
+--L136 [method] internal static void TickDockMode() {
+   prev: private static bool _dockModeApplied; | private static ShadowQuality _savedShadows;
+   body: { \n bool inDock; \n try { inDock = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "Dock"; } \n catch { return; } \n  \n if (inDock && !_dockModeApplied) \n { \n _dockModeApplied = true; \n _savedShadows = QualitySettings.shadows; \n if (DockShadowOff) \n { \n QualitySettings.shadows = ShadowQuality.Disable; \n Suite.ResetFrameStats(); \n Suite.Log.LogInfo("[Perf] 进入船坞：已自动关闭实时阴影（实测省 67ms/帧）；"
+--L162 [method] internal static void Dump()  {
+   prev: } | }
+   body: { \n PartAttribute[] parts = UnityEngine.Object.FindObjectsOfType<PartAttribute>(); \n var materials = new HashSet<int>(); \n var meshes = new HashSet<int>(); \n var pairs = new HashSet<long>(); \n int renderers = 0; \n int enabledRenderers = 0; \n int emptyRenderers = 0; \n int smallEnough = 0;      // 顶点数 <= 300，动态合批的体型门槛 \n long totalVerts = 0; \n var byMesh = new Dictionary<int, int>(); \n var vertsByMesh = new Dictionary<int, int>(); \n  \n for (int i = 0; i < parts.Length; i++)
+--L372 [class] internal sealed class PerfModule : ISuiteModule {
+   prev: } | }
+   body: { \n public string Name { get { return "渲染优化"; } } \n public int Order { get { return 70; } } \n  \n public void Initialize() \n { \n try \n { \n CfgTable world = Tables.Get(Tables.World); \n world.SetDefault("global", "perfShareMaterials", "0", \n "1=船坞里让同色零件共用材质（原版每个零件都自带一份材质克隆，几千零件就是几千次 Draw Call）"); \n world.SetDefault("global", "perfInstancing", "1", \n "1=给共享材质打开 GPU Instancing（着色器支持时由 GPU 合批）"); \n world.SetDefault("global", "perfOnlyInBuilder", "1",
+--L374 [property] public string Name { get { return "渲染优化"; } }
+   prev: internal sealed class PerfModule : ISuiteModule | {
+   body: public string Name { get { return "渲染优化"; } }
+--L375 [property] public int Order { get { return 70; } }
+   prev: { | public string Name { get { return "渲染优化"; } }
+   body: public int Order { get { return 70; } }
+--L377 [method] public void Initialize() {
+   prev: public string Name { get { return "渲染优化"; } } | public int Order { get { return 70; } }
+   body: { \n try \n { \n CfgTable world = Tables.Get(Tables.World); \n world.SetDefault("global", "perfShareMaterials", "0", \n "1=船坞里让同色零件共用材质（原版每个零件都自带一份材质克隆，几千零件就是几千次 Draw Call）"); \n world.SetDefault("global", "perfInstancing", "1", \n "1=给共享材质打开 GPU Instancing（着色器支持时由 GPU 合批）"); \n world.SetDefault("global", "perfOnlyInBuilder", "1", \n "1=只在船坞里替换材质（战斗里替换会影响受击闪白等逻辑）"); \n world.SetDefault("global", "perfDockShadowOff", "1", \n "1=进船坞自动关实时阴影、离开自动恢复（实测 141ms/帧 → 74.5ms/帧）"); \n world.SetDefault("global", "dockMergeMinParts", "4000", \n "船坞合批（8m 格 × 材质合成大网格）的触发门槛：零件数低于这个值不合批，因为小船合批更慢；0=永远合");
+--L414 [method] public void OnReload() {
+   prev: + "（F12 统计，F8 立即重建）"); | }
+   body: { \n RenderPerf.Clear(); \n Read(); \n }
+
+### navalsuite\Modules\Perf\BuilderPerf.cs  (16 missing, 304 lines)
+--L29 [field] internal static bool Enabled = true;
+   prev: internal static class BuilderPerf | {
+--L30 [field] internal static bool CoalesceRefresh = true;
+   prev: { | internal static bool Enabled = true;
+--L31 [field] internal static bool CacheShipConfig = true;
+   prev: internal static bool Enabled = true; | internal static bool CoalesceRefresh = true;
+--L32 [field] internal static bool CacheShipData = true;
+   prev: internal static bool CoalesceRefresh = true; | internal static bool CacheShipConfig = true;
+--L41 [field] internal long Calls;
+   prev: private struct Stat | {
+--L42 [field] internal double TotalMs;
+   prev: { | internal long Calls;
+--L43 [field] internal double MaxMs;
+   prev: internal long Calls; | internal double TotalMs;
+--L56 [method] internal static void Reset() {
+   prev: private static float _cachedAt = -10f; | private static long _cacheHits;
+   body: { \n _stats.Clear(); \n _shipConfig = null; \n _pendingRefresh = false; \n _lastRefreshAt = -10f; \n _cachedData = null; \n _cachedOwner = null; \n _cachedAt = -10f; \n _cacheHits = 0L; \n }
+--L79 [method] internal static void Dump() {
+   prev: _stats[name] = s; | }
+   body: { \n if (_stats.Count == 0) \n { \n Suite.Log.LogInfo("[Perf] 还没有计时数据（要先在船坞里操作一下）"); \n return; \n } \n  \n var list = new List<KeyValuePair<string, Stat>>(_stats); \n list.Sort(delegate (KeyValuePair<string, Stat> a, KeyValuePair<string, Stat> b) \n { \n return b.Value.TotalMs.CompareTo(a.Value.TotalMs); \n }); \n  \n Suite.Log.LogInfo("[Perf] === 船坞计时（按累计耗时排序）===");
+--L135 [class] internal static class CalculateShipDataPatch {
+   prev: // ── ① 计时 ──────────────────────────────────────────────────────────── | [HarmonyPatch(typeof(Data_Manager), "CalculateShipData")]
+   body: { \n private static void Prefix(out long __state) \n { \n __state = Enabled ? Stopwatch.GetTimestamp() : 0L; \n } \n  \n private static void Postfix(long __state) \n { \n if (__state != 0L) Record("Data_Manager.CalculateShipData", Stopwatch.GetTimestamp() - __state); \n } \n }
+--L176 [class] internal static class RefreshInfoPatch {
+   prev: } | [HarmonyPatch(typeof(UI_InfoPanel), "RefreshInfo")]
+   body: { \n private static void Prefix(out long __state) \n { \n __state = Enabled && !_inRefresh ? Stopwatch.GetTimestamp() : 0L; \n } \n  \n private static void Postfix(long __state) \n { \n if (__state != 0L) Record("UI_InfoPanel.RefreshInfo", Stopwatch.GetTimestamp() - __state); \n } \n }
+--L190 [class] internal static class AutoSavePatch {
+   prev: } | [HarmonyPatch(typeof(Builder_Camera), "AutoSaveUpdate")]
+   body: { \n private static void Prefix(out long __state) \n { \n __state = Enabled ? Stopwatch.GetTimestamp() : 0L; \n } \n  \n private static void Postfix(long __state) \n { \n if (__state != 0L) Record("Builder_Camera.AutoSaveUpdate(每帧)", Stopwatch.GetTimestamp() - __state); \n } \n }
+--L204 [class] internal static class BuilderUpdatePatch {
+   prev: } | [HarmonyPatch(typeof(Builder_Camera), "BuilderUpdate")]
+   body: { \n private static void Prefix(out long __state) \n { \n __state = Enabled ? Stopwatch.GetTimestamp() : 0L; \n } \n  \n private static void Postfix(long __state) \n { \n if (__state != 0L) Record("Builder_Camera.BuilderUpdate(每帧)", Stopwatch.GetTimestamp() - __state); \n } \n }
+--L218 [class] internal static class InitializeShipPatch {
+   prev: } | [HarmonyPatch(typeof(Ship_Manager), "InitializeShip")]
+   body: { \n private static void Prefix(out long __state) \n { \n __state = Enabled ? Stopwatch.GetTimestamp() : 0L; \n } \n  \n private static void Postfix(long __state) \n { \n if (__state != 0L) Record("Ship_Manager.InitializeShip", Stopwatch.GetTimestamp() - __state); \n } \n }
+--L234 [class] internal static class ShipConfigCachePatch {
+   prev: // ── ② 缓存 ShipConfig ───────────────────────────────────────────────── | [HarmonyPatch(typeof(ShipConfig), "LoadFromResources")]
+   body: { \n private static bool Prefix(ref ShipConfig __result) \n { \n if (!Enabled || !CacheShipConfig) return true; \n if (_shipConfig == null) \n { \n long t0 = Stopwatch.GetTimestamp(); \n _shipConfig = Game.LoadConfig<ShipConfig>("ShipConfig"); \n Record("ShipConfig.Load(首次)", Stopwatch.GetTimestamp() - t0); \n __result = _shipConfig; \n return false; \n } \n __result = _shipConfig; \n return false;
+--L255 [class] internal static class RefreshInfoCoalescePatch {
+   prev: // ── ③ RefreshInfo 合帧 ──────────────────────────────────────────────── | [HarmonyPatch(typeof(UI_InfoPanel), "RefreshInfo")]
+   body: { \n private static bool Prefix() \n { \n if (!Enabled || !CoalesceRefresh) return true; \n if (!InDock()) return true; \n if (_inRefresh) return true; \n  \n float now = Time.unscaledTime; \n if (now - _lastRefreshAt < 0.1f) \n { \n // 这一帧附近已经算过一次了，先记下"待补"，真正的重算留到帧末 \n _pendingRefresh = true; \n Record("UI_InfoPanel.RefreshInfo(被合帧)", 0L); \n return false;
+
+### navalsuite\Modules\Perf\RenderCadence.cs  (7 missing, 130 lines)
+--L24 [field] internal static int ReflectionEvery = 2;
+   prev: internal static class RenderCadence | {
+--L25 [field] internal static int SkyEvery = 2;
+   prev: { | internal static int ReflectionEvery = 2;
+--L52 [method] internal static bool AllowReflection() {
+   prev: } | }
+   body: { \n if (ReflectionEvery <= 1) return true; \n int f = Time.frameCount; \n _reflectionCalls++; \n if (f - _lastReflectionFrame < ReflectionEvery) \n { \n _reflectionSkipped++; \n return false; \n } \n _lastReflectionFrame = f; \n return true; \n }
+--L66 [method] internal static bool AllowSky() {
+   prev: return true; | }
+   body: { \n if (SkyEvery <= 1) return true; \n int f = Time.frameCount; \n if (f - _lastSkyFrame < SkyEvery) \n { \n _skySkipped++; \n return false; \n } \n _lastSkyFrame = f; \n return true; \n }
+--L94 [method] internal static string Describe() {
+   prev: _skySkipped = 0; | }
+   body: { \n if (ReflectionEvery <= 1 && SkyEvery <= 1) return "关"; \n return "反射 1/" + ReflectionEvery + " 帧 · 天空 1/" + SkyEvery + " 帧"; \n }
+--L107 [method] internal static bool Prefix() {
+   prev: { | [HarmonyPrefix]
+   body: { \n try { return RenderCadence.AllowReflection(); } \n catch (System.Exception) { return true; } \n }
+--L120 [method] internal static bool Prefix(TOD_Sky __instance) {
+   prev: { | [HarmonyPrefix]
+   body: { \n try \n { \n if (__instance == null || !__instance.Initialized) return true; \n return RenderCadence.AllowSky(); \n } \n catch (System.Exception) { return true; } \n }
+
+### navalsuite\Modules\Perf\RenderQualityBoost.cs  (7 missing, 454 lines)
+--L24 [field] internal const string LogTag = "[画质] ";
+   prev: internal static class RenderQualityBoost | {
+--L28 [field] internal static bool Enabled = true;
+   prev: private const string PrefOn = "NavalSuite.RenderBoost"; | private const string PrefMode = "NavalSuite.RenderMode";
+--L59 [property] internal static int Tier { get { return _lastTier; } }
+   prev: private static float _snapStreamBudget; | private static int _snapMaxQueued;
+   body: internal static int Tier { get { return _lastTier; } }
+--L61 [method] internal static void Tick() {
+   prev: internal static int Tier { get { return _lastTier; } }
+   body: { \n try \n { \n if (!_loaded) Load(); \n if (Time.unscaledTime < _nextCheck) return; \n _nextCheck = Time.unscaledTime + 1f; \n  \n string scene = ""; \n try { scene = SceneManager.GetActiveScene().name; } catch { } \n int tier = WantedTier(); \n bool sceneChanged = scene != _lastScene; \n bool tierChanged = tier != _lastTier; \n  \n if (!sceneChanged && !tierChanged && _applied > 0)
+--L105 [method] internal static void Toggle() {
+   prev: if (Mode != 0 && Mode != 2 && Mode != 3) Mode = 0; | }
+   body: { \n Enabled = !Enabled; \n PlayerPrefs.SetInt(PrefOn, Enabled ? 1 : 0); \n PlayerPrefs.Save(); \n _lastTier = -1; \n _applied = 0; \n Log(Enabled \n ? "画质增强已开启：高画质档位会提高阴影距离/分辨率、像素灯、MSAA、各向异性过滤、LOD 与海洋/天空精度。" \n : "画质增强已关闭：把阴影/抗锯齿/各向异性等设置还原成原版的值。"); \n Tick(); \n }
+--L118 [method] internal static void SetMode(int mode) {
+   prev: Tick(); | }
+   body: { \n Mode = (mode == 2 || mode == 3) ? mode : 0; \n PlayerPrefs.SetInt(PrefMode, Mode); \n PlayerPrefs.Save(); \n _lastTier = -1; \n _applied = 0; \n Tick(); \n }
+--L128 [method] internal static string Describe() {
+   prev: Tick(); | }
+   body: { \n if (!Enabled) return "关"; \n int t = _lastTier; \n return t >= 3 ? "极高" : t == 2 ? "高" : "跟随"; \n }
+
+### navalsuite\Modules\Perf\ShipCombiner.cs  (4 missing, 256 lines)
+--L32 [property] internal static bool Active { get { return _active; } }
+   prev: private static bool _active; | private static float _nextCountCheck;
+   body: internal static bool Active { get { return _active; } }
+--L58 [method] internal static void Toggle() {
+   prev: } | }
+   body: { \n if (_active) Restore(); \n else Build(); \n }
+--L64 [method] internal static void Restore() {
+   prev: else Build(); | }
+   body: { \n for (int i = 0; i < _chunks.Count; i++) \n { \n if (_chunks[i] != null) UnityEngine.Object.Destroy(_chunks[i]); \n } \n _chunks.Clear(); \n  \n for (int i = 0; i < _hidden.Count; i++) \n { \n if (_hidden[i] != null) _hidden[i].enabled = true; \n } \n _hidden.Clear(); \n  \n if (_active && Suite.Log != null) Suite.Log.LogInfo("[Perf] 已取消网格合并，零件渲染器全部恢复");
+--L83 [method] internal static void Build() {
+   prev: _root = null; | }
+   body: { \n Restore(); \n  \n Data_Manager dm = UnityEngine.Object.FindObjectOfType<Data_Manager>(); \n _root = dm != null ? dm.ship : null; \n if (_root == null) \n { \n Suite.Log.LogWarning("[Perf] 找不到船根节点（Data_Manager.ship），可能不在船坞里"); \n return; \n } \n  \n // 先做材质共享，否则 12418 个零件就是 12418 份材质，合并没有意义。 \n // 这里临时打开开关，避免用户把 perfShareMaterials 设成 0 时退化成 \n // 「每个零件各建一个合并体」的最坏情况。
+
+### navalsuite\Modules\Perf\FrameProfiler.cs  (3 missing, 209 lines)
+--L27 [field] internal static bool Enabled = true;
+   prev: internal static class FrameProfiler | {
+--L49 [property] internal static bool Installed { get { return _installed != 0; } }
+   prev: private static float _nextReport; | private static bool _inFrame;
+   body: internal static bool Installed { get { return _installed != 0; } }
+--L51 [method] internal static void Install() {
+   prev: internal static bool Installed { get { return _installed != 0; } }
+   body: { \n if (_installed != 0) return; \n try \n { \n PlayerLoopSystem loop = PlayerLoop.GetCurrentPlayerLoop(); \n loop.subSystemList = BuildRoot(loop.subSystemList); \n PlayerLoop.SetPlayerLoop(loop); \n _installed = 1; \n if (Suite.Log != null) \n { \n Suite.Log.LogInfo("[帧分解] 已接入 PlayerLoop 采样（Fixed / Update / LateUpdate / 渲染 分段计时）。"); \n } \n } \n catch (Exception ex)
+
+### navalsuite\Modules\Perf\GpuInstancing.cs  (3 missing, 106 lines)
+--L26 [property] internal static bool Enabled {
+   prev: private static int _enabledMats; | private static int _failedMats;
+   body: { \n get { return FeatureGate.On("perf.gpuInstancing"); } \n }
+--L31 [property] internal static int EnabledMaterials { get { return _enabledMats; } }
+   prev: get { return FeatureGate.On("perf.gpuInstancing"); } | }
+   body: internal static int EnabledMaterials { get { return _enabledMats; } }
+--L33 [method] internal static void Tick() {
+   prev: internal static int EnabledMaterials { get { return _enabledMats; } }
+   body: { \n if (!Enabled) return; \n if (Time.unscaledTime < _nextScan) return; \n _nextScan = Time.unscaledTime + ScanInterval; \n  \n int scene = 0; \n try { scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex; } catch { } \n if (scene != _lastScene) { _lastScene = scene; _loggedThisScene = false; _enabledMats = 0; _failedMats = 0; } \n  \n Renderer[] all; \n try { all = UnityEngine.Object.FindObjectsOfType<Renderer>(); } \n catch (Exception e) { Warn("扫描渲染器失败：" + e.Message); return; } \n if (all == null || all.Length == 0) return; \n 
+
+### navalsuite\Modules\Perf\PhysicsTuning.cs  (3 missing, 209 lines)
+--L26 [field] internal const string LogTag = "[物理] ";
+   prev: internal static class PhysicsTuning | {
+--L27 [field] internal static bool Enabled = true;
+   prev: { | internal const string LogTag = "[物理] ";
+--L64 [method] internal static void Tick() {
+   prev: _buoySamples = 0; | }
+   body: { \n if (!Enabled) return; \n try \n { \n if (!_loaded) Load(); \n if (Time.unscaledTime < _nextCheck) return; \n _nextCheck = Time.unscaledTime + 1f; \n  \n bool battle = NightDimmer.InBattle(); \n bool want = !_battleOnly || battle; \n  \n if (want && NeedsApply()) Apply(battle); \n else if (!want && _applied) Restore(); \n 
+
+### navalsuite\Modules\Perf\CameraFollowLogPatch.cs  (1 missing, 57 lines)
+--L32 [method] internal static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) {
+   prev: private static int _removed; | [HarmonyTranspiler]
+   body: { \n List<CodeInstruction> list = new List<CodeInstruction>(instructions); \n for (int i = 0; i < list.Count; i++) \n { \n CodeInstruction ci = list[i]; \n if (ci.opcode != OpCodes.Call && ci.opcode != OpCodes.Callvirt) continue; \n MethodInfo mi = ci.operand as MethodInfo; \n if (mi == null || mi.DeclaringType != typeof(UnityEngine.Debug) || mi.Name != "Log") continue; \n  \n // IL：... ldfld deltaMousePos; box Vector3; call Debug.Log(object) \n // 只把 call 就地改成 pop（把已压栈的 object 丢掉），不删除、不挪动指令： \n // v1.0 第一版直接 RemoveRange(box+call) 会触发 \n //   HarmonyException: IL Compile Error —— 因为被删的指令是分支目标。 \n ci.opcode = OpCodes.Pop;

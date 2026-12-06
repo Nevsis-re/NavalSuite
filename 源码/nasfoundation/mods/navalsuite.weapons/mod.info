@@ -1,0 +1,14 @@
+﻿# NaSFoundation mod 清单（可被启动器直接读写，也可手工编辑）
+id = suilt.navalsuite.weapons
+name = NavalSuite 舰炮与导弹
+version = 1.0
+author = nevsis
+description = 舰炮/导弹数值覆盖、齐射轮次、弹药量与补给。
+dependencies = suilt.navalsuite.base
+optionalDependencies = 
+conflicts = 
+assemblies = suilt.NavalSuite.Weapons.dll
+autoPatch = 0
+enabled = 1
+workshopId = 
+

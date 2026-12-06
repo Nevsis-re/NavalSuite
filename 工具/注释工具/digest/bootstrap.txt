@@ -1,0 +1,65 @@
+
+### navalsuite\Bootstrap\AutoPilot.cs  (9 missing, 388 lines)
+--L43 [property] internal static string ConfigDir {
+   prev: { | private const string LogTag = "[自动测试] ";
+   body: { \n get \n { \n try \n { \n string root = Directory.GetParent(Application.dataPath).FullName; \n return Path.Combine(root, Path.Combine("BepInEx", Path.Combine("config", "NavalSuite"))); \n } \n catch { return null; } \n } \n }
+--L56 [property] internal static string CommandFile { get { string d = ConfigDir; return d == null ? null : Path.Combine(d, "ui_auto.txt"); } }
+   prev: } | }
+   body: internal static string CommandFile { get { string d = ConfigDir; return d == null ? null : Path.Combine(d, "ui_auto.txt"); } }
+--L57 [property] internal static string OutputFile { get { string d = ConfigDir; return d == null ? null : Path.Combine(d, "ui_auto_out.txt"); } }
+   prev: } | internal static string CommandFile { get { string d = ConfigDir; return d == null ? null : Path.Combine(d, "ui_auto.txt"); } }
+   body: internal static string OutputFile { get { string d = ConfigDir; return d == null ? null : Path.Combine(d, "ui_auto_out.txt"); } }
+--L58 [property] internal static string DoneFile { get { string d = ConfigDir; return d == null ? null : Path.Combine(d, "ui_auto_done.txt"); } }
+   prev: internal static string CommandFile { get { string d = ConfigDir; return d == null ? null : Path.Combine(d, "ui_auto.txt"); } } | internal static string OutputFile { get { string d = ConfigDir; return d == null ? null : Path.Combine(d, "ui_auto_out.txt"); } }
+   body: internal static string DoneFile { get { string d = ConfigDir; return d == null ? null : Path.Combine(d, "ui_auto_done.txt"); } }
+--L73 [field] internal string Raw;
+   prev: private sealed class Step | {
+--L74 [field] internal string Verb;
+   prev: { | internal string Raw;
+--L75 [field] internal string[] Args;
+   prev: internal string Raw; | internal string Verb;
+--L76 [field] internal float Delay;
+   prev: internal string Verb; | internal string[] Args;
+--L79 [method] internal static void Tick() {
+   prev: internal float Delay; | }
+   body: { \n try \n { \n if (Time.unscaledTime < _nextPoll) return; \n _nextPoll = Time.unscaledTime + 0.5f; \n Poll(); \n if (_busy) Pump(); \n } \n catch (Exception ex) \n { \n if (!_warned) \n { \n _warned = true; \n Log("自动测试通道异常: " + ex.Message);
+
+### navalsuite\Bootstrap\PanelDrag.cs  (5 missing, 96 lines)
+--L15 [field] internal RectTransform Target;
+   prev: internal sealed class PanelDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler | {
+--L16 [field] internal Action<Vector2> OnMoved;
+   prev: { | internal RectTransform Target;
+--L28 [method] public void OnBeginDrag(PointerEventData eventData) {
+   prev: return e.pressEventCamera != null ? e.pressEventCamera : canvas.worldCamera; | }
+   body: { \n try \n { \n if (Target == null) Target = transform as RectTransform; \n if (Target == null || Target.parent == null) return; \n _startAnchored = Target.anchoredPosition; \n if (!RectTransformUtility.ScreenPointToLocalPointInRectangle( \n Target.parent as RectTransform, eventData.position, Cam(eventData), out _startLocal)) \n { \n _startLocal = Vector2.zero; \n } \n } \n catch (Exception) { } \n }
+--L44 [method] public void OnDrag(PointerEventData eventData) {
+   prev: catch (Exception) { } | }
+   body: { \n try \n { \n if (Target == null || Target.parent == null) return; \n Vector2 local; \n if (!RectTransformUtility.ScreenPointToLocalPointInRectangle( \n Target.parent as RectTransform, eventData.position, Cam(eventData), out local)) return; \n  \n Vector2 pos = _startAnchored + (local - _startLocal); \n Target.anchoredPosition = Clamp(pos); \n } \n catch (Exception) { } \n }
+--L59 [method] public void OnEndDrag(PointerEventData eventData) {
+   prev: catch (Exception) { } | }
+   body: { \n try \n { \n if (Target != null && OnMoved != null) OnMoved(Target.anchoredPosition); \n } \n catch (Exception) { } \n }
+
+### navalsuite\Bootstrap\DockToolPanel.cs  (4 missing, 675 lines)
+--L49 [method] internal static void Tick() {
+   prev: private static string _lastSig;
+   body: { \n try \n { \n Builder_Camera bc = Builder_Camera.instance; \n bool inDock = bc != null && bc.parent != null; \n  \n if (!inDock) \n { \n DestroyAll(); \n return; \n } \n  \n if (Input.GetKeyDown(KeyCode.F6) || InjectedKeys.Tap(KeyCode.F6)) Toggle(); \n 
+--L468 [method] internal static bool ModalOpen() {
+   prev: + " 航空器=" + BaseOpened(UI_AircraftPanel.Instance); | }
+   body: { \n try \n { \n if (DockModal.Open()) return true; \n  \n } \n catch (Exception) { } \n return false; \n }
+--L577 [method] internal static void RefreshCountLabel() {
+   prev: return Modules.Builder.BuilderMultiSelect.ShowSelectionCount ? "已选数" : "已选关"; | }
+   body: { \n if (_countLabel != null) _countLabel.text = CountText(); \n }
+--L593 [method] internal static void RefreshQualityLabel() {
+   prev: catch { return "画质"; } | }
+   body: { \n if (_qualityLabel != null) _qualityLabel.text = QualityText(); \n }
+
+### navalsuite\Bootstrap\UiProbe.cs  (3 missing, 280 lines)
+--L21 [property] internal static bool On { get; private set; }
+   prev: { | private const string LogTag = "[UI探针] ";
+   body: internal static bool On { get; private set; }
+--L31 [method] internal static void Tick() {
+   prev: private static GUIStyle _style; | private static Texture2D _bg;
+   body: { \n // 测试便捷键：Ctrl+F11 开关原版编队/机库面板 \n if ((Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(KeyCode.F11)) || InjectedKeys.Tap(KeyCode.F11)) \n { \n try { UI_SquadronPanel.Instance.ToggleSquadronPanel(); } \n catch (Exception ex) { if (Suite.Log != null) Suite.Log.LogError(LogTag + "打开编队面板失败: " + ex); } \n return; \n } \n  \n // 测试便捷键：Ctrl+F9 把当前场景的整个 UI 层级写进 ui_tree.txt（带文字与窗口坐标） \n if ((Input.GetKey(KeyCode.LeftControl) && Input.GetKeyDown(KeyCode.F9)) || InjectedKeys.Tap(KeyCode.F9)) \n { \n try { WriteTree(); } \n catch (Exception ex) { if (Suite.Log != null) Suite.Log.LogWarning(LogTag + "写 UI 层级失败: " + ex.Message); }
+--L79 [method] internal static void DrawGui() {
+   prev: catch (Exception ex) { if (Suite.Log != null) Suite.Log.LogWarning(LogTag + "写按钮位置失败: " + ex.Message); } | }
+   body: { \n if (!On) return; \n try \n { \n if (_style == null) \n { \n _style = new GUIStyle(GUI.skin.label); \n _style.fontSize = 12; \n _style.richText = false; \n _style.wordWrap = false; \n } \n if (_bg == null) _bg = Texture2D.whiteTexture; \n  \n _mouseX = Mathf.RoundToInt(Input.mousePosition.x);

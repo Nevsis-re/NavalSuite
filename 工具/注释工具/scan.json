@@ -1,0 +1,1046 @@
+[
+ {
+  "file": "nasfoundation\\launcher\\CspPatcher.cs",
+  "path": "<项目根>\\源码\\nasfoundation\\launcher\\CspPatcher.cs",
+  "lines": 821,
+  "missing": []
+ },
+ {
+  "file": "nasfoundation\\launcher\\NaSLauncher.cs",
+  "path": "<项目根>\\源码\\nasfoundation\\launcher\\NaSLauncher.cs",
+  "lines": 2422,
+  "missing": []
+ },
+ {
+  "file": "nasfoundation\\launcher\\ReShadeSetup.cs",
+  "path": "<项目根>\\源码\\nasfoundation\\launcher\\ReShadeSetup.cs",
+  "lines": 531,
+  "missing": []
+ },
+ {
+  "file": "nasfoundation\\src\\Framework.cs",
+  "path": "<项目根>\\源码\\nasfoundation\\src\\Framework.cs",
+  "lines": 1027,
+  "missing": []
+ },
+ {
+  "file": "nasfoundation\\ui\\VanillaSkin.cs",
+  "path": "<项目根>\\源码\\nasfoundation\\ui\\VanillaSkin.cs",
+  "lines": 96,
+  "missing": []
+ },
+ {
+  "file": "nasfoundation\\ui\\VanillaUi.cs",
+  "path": "<项目根>\\源码\\nasfoundation\\ui\\VanillaUi.cs",
+  "lines": 340,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Bootstrap\\AutoPilot.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Bootstrap\\AutoPilot.cs",
+  "lines": 397,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Bootstrap\\DockToolPanel.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Bootstrap\\DockToolPanel.cs",
+  "lines": 679,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Bootstrap\\PanelDrag.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Bootstrap\\PanelDrag.cs",
+  "lines": 101,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Bootstrap\\Plugin.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Bootstrap\\Plugin.cs",
+  "lines": 409,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Bootstrap\\UiProbe.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Bootstrap\\UiProbe.cs",
+  "lines": 283,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\AssemblyInfo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\AssemblyInfo.cs",
+  "lines": 9,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\AsyncWork.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\AsyncWork.cs",
+  "lines": 174,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\CfgTable.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\CfgTable.cs",
+  "lines": 379,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\CommLinks.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\CommLinks.cs",
+  "lines": 267,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\CspApi.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\CspApi.cs",
+  "lines": 112,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\CspHooks.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\CspHooks.cs",
+  "lines": 142,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\DockModal.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\DockModal.cs",
+  "lines": 30,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\ExtraSaveHooks.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\ExtraSaveHooks.cs",
+  "lines": 62,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\Fa18Bridge.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\Fa18Bridge.cs",
+  "lines": 41,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\FeatureGate.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\FeatureGate.cs",
+  "lines": 266,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\FieldRef.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\FieldRef.cs",
+  "lines": 117,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\FireControlRadar.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\FireControlRadar.cs",
+  "lines": 252,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\GameCompat.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\GameCompat.cs",
+  "lines": 507,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\ISuiteModule.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\ISuiteModule.cs",
+  "lines": 21,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\InjectedKeys.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\InjectedKeys.cs",
+  "lines": 36,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\ModelCrypto.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\ModelCrypto.cs",
+  "lines": 349,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\NativeClick.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\NativeClick.cs",
+  "lines": 66,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\NightDimmer.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\NightDimmer.cs",
+  "lines": 304,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\ParallelWork.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\ParallelWork.cs",
+  "lines": 108,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\PartIndex.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\PartIndex.cs",
+  "lines": 332,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\PartSourceRegistry.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\PartSourceRegistry.cs",
+  "lines": 30,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\PerfGuard.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\PerfGuard.cs",
+  "lines": 193,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\Suite.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\Suite.cs",
+  "lines": 342,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\SuiteGateAttribute.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\SuiteGateAttribute.cs",
+  "lines": 22,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\Tables.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\Tables.cs",
+  "lines": 718,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\VanillaPartCache.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\VanillaPartCache.cs",
+  "lines": 41,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\VanillaSkin.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\VanillaSkin.cs",
+  "lines": 96,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Core\\VanillaUi.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Core\\VanillaUi.cs",
+  "lines": 412,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AamSalvo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AamSalvo.cs",
+  "lines": 208,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AirAttackRuntime.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AirAttackRuntime.cs",
+  "lines": 372,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AirMountPatches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AirMountPatches.cs",
+  "lines": 178,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AirPlusModule.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AirPlusModule.cs",
+  "lines": 492,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AircraftActivate.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AircraftActivate.cs",
+  "lines": 56,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AircraftCloneService.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AircraftCloneService.cs",
+  "lines": 557,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AircraftDiag.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AircraftDiag.cs",
+  "lines": 373,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AircraftModelImport.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AircraftModelImport.cs",
+  "lines": 1957,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AircraftRtsPatches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AircraftRtsPatches.cs",
+  "lines": 89,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AircraftTypeConfig.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AircraftTypeConfig.cs",
+  "lines": 373,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AmmoCatalog.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AmmoCatalog.cs",
+  "lines": 1021,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AmmoLoadoutMenu.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AmmoLoadoutMenu.cs",
+  "lines": 253,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\ArmorEditPatches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\ArmorEditPatches.cs",
+  "lines": 128,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AssemblyInfo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AssemblyInfo.cs",
+  "lines": 3,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\AttackSquadron.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\AttackSquadron.cs",
+  "lines": 132,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\CloneIconPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\CloneIconPatch.cs",
+  "lines": 189,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\CloneUiCompat.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\CloneUiCompat.cs",
+  "lines": 49,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\DemoAmmoCatalog.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\DemoAmmoCatalog.cs",
+  "lines": 471,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\DockLoadoutEditor.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\DockLoadoutEditor.cs",
+  "lines": 852,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\ExplosionPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\ExplosionPatch.cs",
+  "lines": 104,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\ExtraSave.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\ExtraSave.cs",
+  "lines": 663,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\Fa18Adapter.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\Fa18Adapter.cs",
+  "lines": 1985,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\Fa18EwHudPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\Fa18EwHudPatch.cs",
+  "lines": 62,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\Fa18Tuning.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\Fa18Tuning.cs",
+  "lines": 250,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\Fa18VisionBridge.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\Fa18VisionBridge.cs",
+  "lines": 27,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\HangarPreview.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\HangarPreview.cs",
+  "lines": 164,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\InfoChainHud.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\InfoChainHud.cs",
+  "lines": 596,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\NavalAmmoBridge.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\NavalAmmoBridge.cs",
+  "lines": 501,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\ObjMiniLoader.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\ObjMiniLoader.cs",
+  "lines": 816,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\PartExtraInfo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\PartExtraInfo.cs",
+  "lines": 163,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\PerkPatches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\PerkPatches.cs",
+  "lines": 209,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\PlaneLoadoutPersistence.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\PlaneLoadoutPersistence.cs",
+  "lines": 401,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\SquadronPatches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\SquadronPatches.cs",
+  "lines": 172,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\SquadronTypeFix.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\SquadronTypeFix.cs",
+  "lines": 123,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\SupplyAura.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\SupplyAura.cs",
+  "lines": 593,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\UiCachePatches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\UiCachePatches.cs",
+  "lines": 163,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\VanillaAmmo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\VanillaAmmo.cs",
+  "lines": 320,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\AirPlus\\WaveSpectrumPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\AirPlus\\WaveSpectrumPatch.cs",
+  "lines": 92,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Builder\\AssemblyInfo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Builder\\AssemblyInfo.cs",
+  "lines": 3,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Builder\\BlenderBridge.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Builder\\BlenderBridge.cs",
+  "lines": 145,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Builder\\BuilderMultiSelect.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Builder\\BuilderMultiSelect.cs",
+  "lines": 1437,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Builder\\Cavity2992Patches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Builder\\Cavity2992Patches.cs",
+  "lines": 206,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Builder\\CavityCut.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Builder\\CavityCut.cs",
+  "lines": 608,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Builder\\ColoredModel.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Builder\\ColoredModel.cs",
+  "lines": 1046,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Builder\\ConvexGeom.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Builder\\ConvexGeom.cs",
+  "lines": 811,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Builder\\LineFillTool.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Builder\\LineFillTool.cs",
+  "lines": 789,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Builder\\WhiteModelExport.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Builder\\WhiteModelExport.cs",
+  "lines": 893,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Data\\PartDefaults.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Data\\PartDefaults.cs",
+  "lines": 526,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Data\\WikiDefaults.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Data\\WikiDefaults.cs",
+  "lines": 243,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Missiles\\MissilePatches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Missiles\\MissilePatches.cs",
+  "lines": 207,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Missiles\\MissilesModule.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Missiles\\MissilesModule.cs",
+  "lines": 99,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Missiles\\SalvoTracker.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Missiles\\SalvoTracker.cs",
+  "lines": 198,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\AssemblyInfo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\AssemblyInfo.cs",
+  "lines": 3,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\BuilderPerf.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\BuilderPerf.cs",
+  "lines": 320,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\CameraFollowLogPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\CameraFollowLogPatch.cs",
+  "lines": 58,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\FrameProfiler.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\FrameProfiler.cs",
+  "lines": 212,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\GpuInstancing.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\GpuInstancing.cs",
+  "lines": 109,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\PhysicsTuning.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\PhysicsTuning.cs",
+  "lines": 212,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\RenderCadence.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\RenderCadence.cs",
+  "lines": 137,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\RenderPerf.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\RenderPerf.cs",
+  "lines": 459,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\RenderQualityBoost.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\RenderQualityBoost.cs",
+  "lines": 461,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Perf\\ShipCombiner.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Perf\\ShipCombiner.cs",
+  "lines": 260,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Radar\\AircraftVision.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Radar\\AircraftVision.cs",
+  "lines": 178,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Radar\\AssemblyInfo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Radar\\AssemblyInfo.cs",
+  "lines": 6,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Radar\\DatalinkBridge.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Radar\\DatalinkBridge.cs",
+  "lines": 377,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Radar\\NativeContacts.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Radar\\NativeContacts.cs",
+  "lines": 142,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Radar\\NativeGatePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Radar\\NativeGatePatch.cs",
+  "lines": 248,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Radar\\RadarModule.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Radar\\RadarModule.cs",
+  "lines": 846,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Radar\\Vision.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Radar\\Vision.cs",
+  "lines": 538,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Radar\\VisionApi.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Radar\\VisionApi.cs",
+  "lines": 68,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Tactics\\AssemblyInfo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Tactics\\AssemblyInfo.cs",
+  "lines": 3,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Tactics\\RtsSquadronUi.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Tactics\\RtsSquadronUi.cs",
+  "lines": 539,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Tactics\\TacticalControl.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Tactics\\TacticalControl.cs",
+  "lines": 660,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Tactics\\TacticalPatches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Tactics\\TacticalPatches.cs",
+  "lines": 78,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Ui\\VersionTag.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Ui\\VersionTag.cs",
+  "lines": 123,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Weapons\\AmmoMagazine.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Weapons\\AmmoMagazine.cs",
+  "lines": 334,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Weapons\\AssemblyInfo.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Weapons\\AssemblyInfo.cs",
+  "lines": 4,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Weapons\\LauncherAim.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Weapons\\LauncherAim.cs",
+  "lines": 254,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Weapons\\LauncherReload.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Weapons\\LauncherReload.cs",
+  "lines": 97,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Weapons\\PartInfoExtra.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Weapons\\PartInfoExtra.cs",
+  "lines": 112,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Weapons\\WeaponsModule.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Weapons\\WeaponsModule.cs",
+  "lines": 250,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Wingman\\FormationWorker.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Wingman\\FormationWorker.cs",
+  "lines": 141,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Wingman\\WingmanCommandUI.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Wingman\\WingmanCommandUI.cs",
+  "lines": 73,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Wingman\\WingmanManager.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Wingman\\WingmanManager.cs",
+  "lines": 534,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Wingman\\WingmanModule.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Wingman\\WingmanModule.cs",
+  "lines": 393,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Wingman\\WingmanPatches.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Wingman\\WingmanPatches.cs",
+  "lines": 375,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\Modules\\Wingman\\WingmanTicker.cs",
+  "path": "<项目根>\\源码\\navalsuite\\Modules\\Wingman\\WingmanTicker.cs",
+  "lines": 27,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\AircraftRtsPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\AircraftRtsPatch.cs",
+  "lines": 72,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\ArmorEditPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\ArmorEditPatch.cs",
+  "lines": 62,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\ArmorVsProjectileSolverPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\ArmorVsProjectileSolverPatch.cs",
+  "lines": 68,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\ModManagerPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\ModManagerPatch.cs",
+  "lines": 295,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\SquadronBomberRemotePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\SquadronBomberRemotePatch.cs",
+  "lines": 66,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\SquadronFormationPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\SquadronFormationPatch.cs",
+  "lines": 69,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\SquadronPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\SquadronPatch.cs",
+  "lines": 20,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\SquadronPerkTablePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\SquadronPerkTablePatch.cs",
+  "lines": 157,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\TMPTextCachePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\TMPTextCachePatch.cs",
+  "lines": 32,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\TextCachePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\TextCachePatch.cs",
+  "lines": 54,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\UGUISetterCache.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\UGUISetterCache.cs",
+  "lines": 112,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\UIInventoryPanelPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\UIInventoryPanelPatch.cs",
+  "lines": 59,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\UIThrottlePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\UIThrottlePatch.cs",
+  "lines": 30,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Patches\\WaveSpectrumPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Patches\\WaveSpectrumPatch.cs",
+  "lines": 36,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalArtPlus\\Plugin.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalArtPlus\\Plugin.cs",
+  "lines": 25,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\AntiFlyObjectFrequencyPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\AntiFlyObjectFrequencyPatch.cs",
+  "lines": 38,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\DynamicInterceptionRatePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\DynamicInterceptionRatePatch.cs",
+  "lines": 60,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileButtonHidePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileButtonHidePatch.cs",
+  "lines": 39,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileButtonSweepPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileButtonSweepPatch.cs",
+  "lines": 49,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileDestroyedPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileDestroyedPatch.cs",
+  "lines": 37,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileHitSelfIgnorePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileHitSelfIgnorePatch.cs",
+  "lines": 31,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileLaunchTrackerPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissileLaunchTrackerPatch.cs",
+  "lines": 37,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissilePanelMergePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\MissilePanelMergePatch.cs",
+  "lines": 59,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\TubeLaunchClientSalvoPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Patches\\TubeLaunchClientSalvoPatch.cs",
+  "lines": 101,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\Plugin.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\Plugin.cs",
+  "lines": 85,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalMissileTweaks\\SalvoManager.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalMissileTweaks\\SalvoManager.cs",
+  "lines": 228,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\ASMLauncherOverridePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\ASMLauncherOverridePatch.cs",
+  "lines": 84,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\DepthChargeOverridePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\DepthChargeOverridePatch.cs",
+  "lines": 38,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\DiagnosePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\DiagnosePatch.cs",
+  "lines": 72,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\MinRangeCheckPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\MinRangeCheckPatch.cs",
+  "lines": 49,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\TorpedoOverridePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\TorpedoOverridePatch.cs",
+  "lines": 36,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\TurretOverridePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWeaponOverrides\\Patches\\TurretOverridePatch.cs",
+  "lines": 65,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWeaponOverrides\\Plugin.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWeaponOverrides\\Plugin.cs",
+  "lines": 49,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWeaponOverrides\\WeaponOverrideManager.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWeaponOverrides\\WeaponOverrideManager.cs",
+  "lines": 317,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\CommandUI.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\CommandUI.cs",
+  "lines": 85,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\FormationWorker.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\FormationWorker.cs",
+  "lines": 121,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanAITargetOverridePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanAITargetOverridePatch.cs",
+  "lines": 34,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanLockSyncPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanLockSyncPatch.cs",
+  "lines": 37,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanMissilePanelPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanMissilePanelPatch.cs",
+  "lines": 91,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanNoAutoASMPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanNoAutoASMPatch.cs",
+  "lines": 25,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanSquadSortiePatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanSquadSortiePatch.cs",
+  "lines": 41,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanSquadronCommandPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanSquadronCommandPatch.cs",
+  "lines": 23,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanThrottleHoldPatch.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\Patches\\WingmanThrottleHoldPatch.cs",
+  "lines": 51,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\Plugin.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\Plugin.cs",
+  "lines": 71,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\WingmanManager.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\WingmanManager.cs",
+  "lines": 289,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\_legacy\\NavalWingmanCommander\\WingmanTicker.cs",
+  "path": "<项目根>\\源码\\navalsuite\\_legacy\\NavalWingmanCommander\\WingmanTicker.cs",
+  "lines": 14,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\tests\\CfgTableTests.cs",
+  "path": "<项目根>\\源码\\navalsuite\\tests\\CfgTableTests.cs",
+  "lines": 114,
+  "missing": []
+ },
+ {
+  "file": "navalsuite\\tools\\TableGen.cs",
+  "path": "<项目根>\\源码\\navalsuite\\tools\\TableGen.cs",
+  "lines": 69,
+  "missing": []
+ }
+]

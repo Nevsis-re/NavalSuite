@@ -1,0 +1,14 @@
+﻿# NaSFoundation mod 清单（可被启动器直接读写，也可手工编辑）
+id = suilt.navalsuite.builder
+name = NavalSuite 船坞建模
+version = 1.0
+author = nevsis
+description = 倒角 2992、画线、白模导出 F10、彩模导入 F11、框选。
+dependencies = suilt.navalsuite.base
+optionalDependencies = 
+conflicts = 
+assemblies = suilt.NavalSuite.Builder.dll
+autoPatch = 0
+enabled = 1
+workshopId = 
+

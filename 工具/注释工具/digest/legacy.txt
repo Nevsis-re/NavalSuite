@@ -1,0 +1,489 @@
+
+### navalsuite\_legacy\NavalWeaponOverrides\WeaponOverrideManager.cs  (34 missing, 283 lines)
+--L9 [class] public static class WeaponOverrideManager {
+   prev: namespace NavalWeaponOverrides | {
+   body: { \n public sealed class Entry \n { \n // ── ASM Launcher ── \n public float? MissleMaxSpeed; \n public float? MissleJetSpeed; \n public float? MissleAcceleration; \n public float? MissileMaxRange; \n public float? MaxGForce; \n public float? InterceptionRate; \n public float? Damage; \n public float? ExplosionRadius; \n public float? BoosterSpiltTime; \n public float? StartManeuverTime; \n public float? MinRange; \n  \n // ── ASM Launcher 角度 ── \n public float? AnimTime; \n public float? AnimYaw; \n public float? AnimPitch; \n public float? AnimRoll; \n  \n // ── Turret ── \n public float? BulletSpeed; \n public float? MaxRange;
+--L11 [class] public sealed class Entry {
+   prev: public static class WeaponOverrideManager | {
+   body: { \n // ── ASM Launcher ── \n public float? MissleMaxSpeed; \n public float? MissleJetSpeed; \n public float? MissleAcceleration; \n public float? MissileMaxRange; \n public float? MaxGForce; \n public float? InterceptionRate; \n public float? Damage; \n public float? ExplosionRadius; \n public float? BoosterSpiltTime; \n public float? StartManeuverTime; \n public float? MinRange; \n  \n // ── ASM Launcher 角度 ── \n public float? AnimTime; \n public float? AnimYaw; \n public float? AnimPitch; \n public float? AnimRoll; \n  \n // ── Turret ── \n public float? BulletSpeed; \n public float? MaxRange; \n public float? HeDamage; \n public float? ApDamage;
+--L14 [field] public float? MissleMaxSpeed;
+   prev: { | // ── ASM Launcher ──
+--L15 [field] public float? MissleJetSpeed;
+   prev: // ── ASM Launcher ── | public float? MissleMaxSpeed;
+--L16 [field] public float? MissleAcceleration;
+   prev: public float? MissleMaxSpeed; | public float? MissleJetSpeed;
+--L17 [field] public float? MissileMaxRange;
+   prev: public float? MissleJetSpeed; | public float? MissleAcceleration;
+--L18 [field] public float? MaxGForce;
+   prev: public float? MissleAcceleration; | public float? MissileMaxRange;
+--L19 [field] public float? InterceptionRate;
+   prev: public float? MissileMaxRange; | public float? MaxGForce;
+--L20 [field] public float? Damage;
+   prev: public float? MaxGForce; | public float? InterceptionRate;
+--L21 [field] public float? ExplosionRadius;
+   prev: public float? InterceptionRate; | public float? Damage;
+--L22 [field] public float? BoosterSpiltTime;
+   prev: public float? Damage; | public float? ExplosionRadius;
+--L23 [field] public float? StartManeuverTime;
+   prev: public float? ExplosionRadius; | public float? BoosterSpiltTime;
+--L24 [field] public float? MinRange;
+   prev: public float? BoosterSpiltTime; | public float? StartManeuverTime;
+--L27 [field] public float? AnimTime;
+   prev: public float? MinRange; | // ── ASM Launcher 角度 ──
+--L28 [field] public float? AnimYaw;
+   prev: // ── ASM Launcher 角度 ── | public float? AnimTime;
+--L29 [field] public float? AnimPitch;
+   prev: public float? AnimTime; | public float? AnimYaw;
+--L30 [field] public float? AnimRoll;
+   prev: public float? AnimYaw; | public float? AnimPitch;
+--L33 [field] public float? BulletSpeed;
+   prev: public float? AnimRoll; | // ── Turret ──
+--L34 [field] public float? MaxRange;
+   prev: // ── Turret ── | public float? BulletSpeed;
+--L35 [field] public float? HeDamage;
+   prev: public float? BulletSpeed; | public float? MaxRange;
+--L36 [field] public float? ApDamage;
+   prev: public float? MaxRange; | public float? HeDamage;
+--L37 [field] public float? SpreadX;
+   prev: public float? HeDamage; | public float? ApDamage;
+--L38 [field] public float? SpreadY;
+   prev: public float? ApDamage; | public float? SpreadX;
+--L39 [field] public float? ReloadTime;
+   prev: public float? SpreadX; | public float? SpreadY;
+--L40 [field] public float? TraverseSpeed;
+   prev: public float? SpreadY; | public float? ReloadTime;
+--L41 [field] public float? VerticleTraverse;
+   prev: public float? ReloadTime; | public float? TraverseSpeed;
+--L42 [field] public float? AaSpread;
+   prev: public float? TraverseSpeed; | public float? VerticleTraverse;
+--L43 [field] public float? AaDamage;
+   prev: public float? VerticleTraverse; | public float? AaSpread;
+--L44 [field] public float? Caliber;
+   prev: public float? AaSpread; | public float? AaDamage;
+   body: { \n get \n { \n return !MissleMaxSpeed.HasValue \n && !MissleJetSpeed.HasValue \n && !MissleAcceleration.HasValue \n && !MissileMaxRange.HasValue \n && !MaxGForce.HasValue \n && !InterceptionRate.HasValue \n && !Damage.HasValue \n && !ExplosionRadius.HasValue \n && !BoosterSpiltTime.HasValue \n && !StartManeuverTime.HasValue \n && !AnimTime.HasValue \n && !AnimYaw.HasValue \n && !AnimPitch.HasValue \n && !AnimRoll.HasValue \n && !BulletSpeed.HasValue \n && !MaxRange.HasValue \n && !HeDamage.HasValue \n && !ApDamage.HasValue \n && !SpreadX.HasValue \n && !SpreadY.HasValue \n && !ReloadTime.HasValue \n && !TraverseSpeed.HasValue
+--L46 [property] public bool IsEmpty {
+   prev: public float? AaDamage; | public float? Caliber;
+   body: { \n get \n { \n return !MissleMaxSpeed.HasValue \n && !MissleJetSpeed.HasValue \n && !MissleAcceleration.HasValue \n && !MissileMaxRange.HasValue \n && !MaxGForce.HasValue \n && !InterceptionRate.HasValue \n && !Damage.HasValue \n && !ExplosionRadius.HasValue \n && !BoosterSpiltTime.HasValue \n && !StartManeuverTime.HasValue \n && !AnimTime.HasValue \n && !AnimYaw.HasValue \n && !AnimPitch.HasValue \n && !AnimRoll.HasValue \n && !BulletSpeed.HasValue \n && !MaxRange.HasValue \n && !HeDamage.HasValue \n && !ApDamage.HasValue \n && !SpreadX.HasValue \n && !SpreadY.HasValue \n && !ReloadTime.HasValue \n && !TraverseSpeed.HasValue
+--L85 [field] public const string FileName = "NavalWeaponOverrides.txt";
+   prev: new Dictionary<string, Entry>(); | private static readonly object TableLock = new object();
+--L134 [property] public static string ConfigPath {
+   prev: # 932.animYaw  = 0 | ";
+   body: { \n get { return Path.Combine(Paths.ConfigPath, FileName); } \n }
+--L139 [method] public static void Load() {
+   prev: get { return Path.Combine(Paths.ConfigPath, FileName); } | }
+   body: { \n lock (TableLock) \n { \n Table.Clear(); \n string path = ConfigPath; \n  \n if (!File.Exists(path)) \n { \n try \n { \n File.WriteAllText(path, Template, new UTF8Encoding(false)); \n Plugin.Log.LogInfo($"[WeaponOverride] Template written: {path}"); \n } \n catch (System.Exception ex) \n { \n Plugin.Log.LogError($"[WeaponOverride] Write failed: {ex}"); \n } \n return; \n } \n  \n string[] lines; \n try \n { \n lines = File.ReadAllLines(path); \n }
+--L258 [method] public static Entry FindMatch(GameObject go) {
+   prev: } | }
+   body: { \n if (go == null) return null; \n string name = go.name; \n  \n lock (TableLock) \n { \n if (Table.Count == 0) return null; \n  \n // 精确匹配 \n if (Table.TryGetValue(name, out var exact)) return exact; \n  \n // 最长子串优先 \n string bestKey = null; \n foreach (var kv in Table) \n { \n if (kv.Key.Length == 0) continue; \n if (!name.Contains(kv.Key)) continue; \n if (bestKey == null || kv.Key.Length > bestKey.Length) \n bestKey = kv.Key; \n } \n return bestKey != null ? Table[bestKey] : null; \n } \n }
+
+### navalsuite\_legacy\NavalWingmanCommander\WingmanManager.cs  (18 missing, 271 lines)
+--L9 [class] public class WingmanData {
+   prev: namespace NavalWingmanCommander | {
+   body: { \n public Ship_Manager Ship; \n public float BearingDeg; \n public float Distance; \n public bool Enabled = true; \n public readonly object Lock = new object(); \n public Vector3 LastCommandedPos; \n public bool Arrived; \n }
+--L11 [field] public Ship_Manager Ship;
+   prev: public class WingmanData | {
+--L12 [field] public float BearingDeg;
+   prev: { | public Ship_Manager Ship;
+--L13 [field] public float Distance;
+   prev: public Ship_Manager Ship; | public float BearingDeg;
+--L14 [field] public bool Enabled = true;
+   prev: public float BearingDeg; | public float Distance;
+--L15 [field] public readonly object Lock = new object();
+   prev: public float Distance; | public bool Enabled = true;
+--L16 [field] public Vector3 LastCommandedPos;
+   prev: public bool Enabled = true; | public readonly object Lock = new object();
+--L17 [field] public bool Arrived;
+   prev: public readonly object Lock = new object(); | public Vector3 LastCommandedPos;
+--L20 [class] public static class WingmanManager {
+   prev: public bool Arrived; | }
+   body: { \n public static Ship_Manager PlayerShip; \n public static readonly HashSet<WingmanData> Wingmen = new HashSet<WingmanData>(); \n  \n public static bool FormationFollow    = true; \n public static bool SyncAAState        = true; \n public static bool SyncWeaponSwitches = true; \n  \n public static bool IsWingman(Ship_Manager ship) \n { \n if (ship == null) return false; \n foreach (var w in Wingmen) if (w.Ship == ship) return true; \n return false; \n } \n  \n public static WingmanData GetWingman(Ship_Manager ship) \n { \n if (ship == null) return null; \n foreach (var w in Wingmen) if (w.Ship == ship) return w; \n return null; \n } \n  \n public static void Tick() \n { \n if (PlayerShip == null || !PlayerShip.isAlive)
+--L22 [field] public static Ship_Manager PlayerShip;
+   prev: public static class WingmanManager | {
+--L23 [field] public static readonly HashSet<WingmanData> Wingmen = new HashSet<WingmanData>();
+   prev: { | public static Ship_Manager PlayerShip;
+--L25 [field] public static bool FormationFollow    = true;
+   prev: public static Ship_Manager PlayerShip; | public static readonly HashSet<WingmanData> Wingmen = new HashSet<WingmanData>();
+--L26 [field] public static bool SyncAAState        = true;
+   prev: public static readonly HashSet<WingmanData> Wingmen = new HashSet<WingmanData>(); | public static bool FormationFollow    = true;
+--L27 [field] public static bool SyncWeaponSwitches = true;
+   prev: public static bool FormationFollow    = true; | public static bool SyncAAState        = true;
+   body: { \n if (ship == null) return false; \n foreach (var w in Wingmen) if (w.Ship == ship) return true; \n return false; \n }
+--L29 [method] public static bool IsWingman(Ship_Manager ship) {
+   prev: public static bool SyncAAState        = true; | public static bool SyncWeaponSwitches = true;
+   body: { \n if (ship == null) return false; \n foreach (var w in Wingmen) if (w.Ship == ship) return true; \n return false; \n }
+--L36 [method] public static WingmanData GetWingman(Ship_Manager ship) {
+   prev: return false; | }
+   body: { \n if (ship == null) return null; \n foreach (var w in Wingmen) if (w.Ship == ship) return w; \n return null; \n }
+--L43 [method] public static void Tick() {
+   prev: return null; | }
+   body: { \n if (PlayerShip == null || !PlayerShip.isAlive) \n { \n PlayerShip = FindPlayerShip(); \n if (PlayerShip == null) return; \n } \n  \n if (Time.frameCount % Mathf.Max(1, Plugin.RescanIntervalFrames.Value) == 0) \n Rescan(); \n  \n Wingmen.RemoveWhere(w => w?.Ship == null || !w.Ship.isAlive); \n  \n if (Plugin.UseBackgroundThreading.Value && Wingmen.Count > 0) \n { \n var snapshot = new List<WingmanData>(Wingmen); \n FormationWorker.RequestCompute( \n PlayerShip.transform.position, \n PlayerShip.transform.eulerAngles.y, \n snapshot); \n } \n }
+--L66 [method] public static void Apply() {
+   prev: } | }
+   body: { \n if (Wingmen.Count == 0 || PlayerShip == null) return; \n  \n var playerLock = PlayerShip.lockShip; \n bool hasLock = playerLock != null && playerLock.isAlive; \n  \n foreach (var w in Wingmen) \n { \n var ship = w.Ship; \n if (ship == null || !ship.isAlive) continue; \n if (!w.Enabled) continue; \n  \n // 1) 同步锁定目标 \n ship.lockShip = hasLock ? playerLock : null; \n  \n // 2) 同步 AI 炮塔目标 \n var ai = ship.GetComponent<AI_Manager>(); \n if (ai != null) \n ai.enemyTarget = hasLock ? playerLock : null; \n  \n // 3) 编队点 \n if (FormationFollow) \n { \n Vector3 tgt; \n lock (w.Lock) tgt = w.LastCommandedPos;
+
+### navalsuite\_legacy\NavalMissileTweaks\SalvoManager.cs  (17 missing, 211 lines)
+--L8 [class] public static class SalvoManager {
+   prev: namespace NavalMissileTweaks | {
+   body: { \n public sealed class Round \n { \n public readonly HashSet<uint> MissileNetIds = new HashSet<uint>(); \n public readonly float CreateTime = Time.time; \n } \n  \n public sealed class ShipRecord \n { \n public readonly List<Round> ActiveRounds = new List<Round>(); \n public int TotalRoundsFired = 0; \n } \n  \n private static readonly Dictionary<Ship_Manager, ShipRecord> Records = \n new Dictionary<Ship_Manager, ShipRecord>(); \n  \n private static readonly Dictionary<Ship_Manager, Round> CurrentRound = \n new Dictionary<Ship_Manager, Round>(); \n  \n public static string ShipId(Ship_Manager ship) \n { \n if (ship == null) return "null"; \n return $"{ship.name}#{ship.GetHashCode():X}"; \n } \n 
+--L10 [class] public sealed class Round {
+   prev: public static class SalvoManager | {
+   body: { \n public readonly HashSet<uint> MissileNetIds = new HashSet<uint>(); \n public readonly float CreateTime = Time.time; \n }
+--L12 [field] public readonly HashSet<uint> MissileNetIds = new HashSet<uint>();
+   prev: public sealed class Round | {
+--L13 [field] public readonly float CreateTime = Time.time;
+   prev: { | public readonly HashSet<uint> MissileNetIds = new HashSet<uint>();
+--L16 [class] public sealed class ShipRecord {
+   prev: public readonly float CreateTime = Time.time; | }
+   body: { \n public readonly List<Round> ActiveRounds = new List<Round>(); \n public int TotalRoundsFired = 0; \n }
+--L18 [field] public readonly List<Round> ActiveRounds = new List<Round>();
+   prev: public sealed class ShipRecord | {
+--L19 [field] public int TotalRoundsFired = 0;
+   prev: { | public readonly List<Round> ActiveRounds = new List<Round>();
+--L28 [method] public static string ShipId(Ship_Manager ship) {
+   prev: private static readonly Dictionary<Ship_Manager, Round> CurrentRound = | new Dictionary<Ship_Manager, Round>();
+   body: { \n if (ship == null) return "null"; \n return $"{ship.name}#{ship.GetHashCode():X}"; \n }
+--L34 [method] public static string LauncherId(Weapon_ASMLauncher launcher) {
+   prev: return $"{ship.name}#{ship.GetHashCode():X}"; | }
+   body: { \n if (launcher == null || launcher.moduleOwner == null) return "null"; \n return ShipId(launcher.moduleOwner); \n }
+--L65 [method] public static int GetActiveRoundCount(Weapon_ASMLauncher launcher) {
+   prev: } | }
+   body: { \n if (launcher == null || launcher.moduleOwner == null) return 0; \n return Records.TryGetValue(launcher.moduleOwner, out var r) \n ? r.ActiveRounds.Count : 0; \n }
+--L72 [method] public static int GetFireControlCount(Ship_Manager ship) {
+   prev: ? r.ActiveRounds.Count : 0; | }
+   body: { \n if (ship == null || ship.modules == null) return 0; \n  \n var ids = Plugin.FireControlRadarIds.Value \n .Split(',') \n .Select(s => s.Trim()) \n .Where(s => s.Length > 0) \n .ToArray(); \n if (ids.Length == 0) return 1; \n  \n int count = 0; \n foreach (var m in ship.modules) \n { \n if (m == null || m.gameObject == null) continue; \n if (m.status != Module.ModuleStatus.Normal) continue; \n  \n string n = m.gameObject.name; \n foreach (var id in ids) \n { \n if (n.Contains(id)) \n { \n count++; \n break; \n } \n }
+--L102 [method] public static bool CanLaunch(Weapon_ASMLauncher launcher) {
+   prev: return count; | }
+   body: { \n if (launcher == null || launcher.moduleOwner == null) return false; \n if (!Plugin.EnforceSalvoRateLimit.Value) return true; \n  \n var ship = launcher.moduleOwner; \n var r = GetOrCreate(ship); \n  \n // 每次判断时，顺手清理超时卡死的轮次 \n CleanupStaleRounds(ship, r); \n  \n int maxRounds = GetFireControlCount(ship); \n if (maxRounds <= 0) return false; \n  \n return r.ActiveRounds.Count < maxRounds; \n }
+--L119 [method] public static void BeginSalvo(Weapon_ASMLauncher launcher) {
+   prev: return r.ActiveRounds.Count < maxRounds; | }
+   body: { \n var ship = launcher?.moduleOwner; \n if (ship == null) return; \n  \n var record = GetOrCreate(ship); \n  \n // 如果当前有一个空的轮次，说明上一批由于网络延迟/被拒根本没发出来，清理掉 \n if (CurrentRound.TryGetValue(ship, out var oldRound)) \n { \n if (oldRound.MissileNetIds.Count == 0) \n { \n record.ActiveRounds.Remove(oldRound); \n } \n } \n  \n record.TotalRoundsFired++; \n var r = new Round(); \n record.ActiveRounds.Add(r); \n CurrentRound[ship] = r; \n  \n int maxRounds = GetFireControlCount(ship); \n Plugin.Log.LogInfo( \n $"[Salvo] {ShipId(ship)} round #{record.TotalRoundsFired} started " + \n $"(active={record.ActiveRounds.Count}/{maxRounds} [FC Radars])"); \n }
+--L146 [method] public static void EndSalvo(Weapon_ASMLauncher launcher) {
+   prev: $"(active={record.ActiveRounds.Count}/{maxRounds} [FC Radars])"); | }
+   body: { \n }
+--L150 [method] public static void RemoveEmptyLastRound(Weapon_ASMLauncher launcher) {
+   prev: { | }
+   body: { \n var ship = launcher?.moduleOwner; \n if (ship == null) return; \n if (!Records.TryGetValue(ship, out var r)) return; \n var rounds = r.ActiveRounds; \n if (rounds.Count == 0) return; \n var last = rounds[rounds.Count - 1]; \n if (last.MissileNetIds.Count == 0) \n { \n rounds.RemoveAt(rounds.Count - 1); \n r.TotalRoundsFired--; \n if (CurrentRound.TryGetValue(ship, out var cur) && cur == last) \n CurrentRound.Remove(ship); \n Plugin.Log.LogInfo($"[Salvo] {ShipId(ship)} empty round discarded"); \n } \n }
+--L168 [method] public static void RecordLaunch(LauncherTube tube, Weapon_GenericMissile missile) {
+   prev: } | }
+   body: { \n if (tube == null || tube.launcher == null) return; \n var ship = tube.launcher.moduleOwner; \n if (ship == null) return; \n  \n uint id = missile != null ? missile.netId : 0; \n if (id == 0) return; \n  \n if (!CurrentRound.TryGetValue(ship, out var r)) \n { \n // 如果因为网络顺序错乱导致没有当前轮次，自建一个隐式轮次兜底 \n r = new Round(); \n GetOrCreate(ship).ActiveRounds.Add(r); \n CurrentRound[ship] = r; \n Plugin.Log.LogInfo($"[Salvo] {ShipId(ship)} implicit round started"); \n } \n r.MissileNetIds.Add(id); \n }
+--L188 [method] public static void NotifyResolved(Weapon_GenericMissile missile) {
+   prev: r.MissileNetIds.Add(id); | }
+   body: { \n if (missile == null) return; \n uint id = missile.netId; \n if (id == 0) return; \n  \n foreach (var kv in Records) \n { \n var rounds = kv.Value.ActiveRounds; \n for (int i = rounds.Count - 1; i >= 0; i--) \n { \n if (rounds[i].MissileNetIds.Remove(id) && rounds[i].MissileNetIds.Count == 0) \n { \n rounds.RemoveAt(i); \n int maxRounds = GetFireControlCount(kv.Key); \n Plugin.Log.LogInfo( \n $"[Salvo] {ShipId(kv.Key)} round resolved " + \n $"(active={rounds.Count}/{maxRounds} [FC Radars])"); \n } \n } \n } \n }
+
+### navalsuite\_legacy\NavalMissileTweaks\Plugin.cs  (11 missing, 74 lines)
+--L9 [class] public class Plugin : BaseUnityPlugin {
+   prev: { | [BepInPlugin("yourname.navalmissiletweaks", "Naval Missile Tweaks", "1.0.0")]
+   body: { \n public static ManualLogSource Log; \n  \n // ── 动态拦截率 ── \n public static ConfigEntry<bool>  EnableDynamicInterception; \n public static ConfigEntry<float> SpeedPenaltyBase; \n public static ConfigEntry<float> MinInterceptionRate; \n  \n // ── 防空扫描频率 ── \n public static ConfigEntry<float> AntiFlyObjectInterval; \n  \n // ── 齐射与轮次限制 ── \n public static ConfigEntry<bool> EnableSalvoFire; \n public static ConfigEntry<bool> EnforceSalvoRateLimit; \n public static ConfigEntry<int>  MaxRoundsBeforeHitCheck; // 已废弃（为了兼容性保留） \n public static ConfigEntry<string> FireControlRadarIds; \n  \n // ── 防空通道（当前未启用） ── \n public static ConfigEntry<int> ExtraAAChannels; \n  \n private Harmony _harmony; \n  \n private void Awake() \n { \n Log = Logger;
+--L11 [field] public static ManualLogSource Log;
+   prev: public class Plugin : BaseUnityPlugin | {
+--L14 [field] public static ConfigEntry<bool>  EnableDynamicInterception;
+   prev: public static ManualLogSource Log; | // ── 动态拦截率 ──
+--L15 [field] public static ConfigEntry<float> SpeedPenaltyBase;
+   prev: // ── 动态拦截率 ── | public static ConfigEntry<bool>  EnableDynamicInterception;
+--L16 [field] public static ConfigEntry<float> MinInterceptionRate;
+   prev: public static ConfigEntry<bool>  EnableDynamicInterception; | public static ConfigEntry<float> SpeedPenaltyBase;
+--L19 [field] public static ConfigEntry<float> AntiFlyObjectInterval;
+   prev: public static ConfigEntry<float> MinInterceptionRate; | // ── 防空扫描频率 ──
+--L22 [field] public static ConfigEntry<bool> EnableSalvoFire;
+   prev: public static ConfigEntry<float> AntiFlyObjectInterval; | // ── 齐射与轮次限制 ──
+--L23 [field] public static ConfigEntry<bool> EnforceSalvoRateLimit;
+   prev: // ── 齐射与轮次限制 ── | public static ConfigEntry<bool> EnableSalvoFire;
+--L24 [field] public static ConfigEntry<int>  MaxRoundsBeforeHitCheck; // 已废弃（为了兼容性保留）
+   prev: public static ConfigEntry<bool> EnableSalvoFire; | public static ConfigEntry<bool> EnforceSalvoRateLimit;
+--L25 [field] public static ConfigEntry<string> FireControlRadarIds;
+   prev: public static ConfigEntry<bool> EnforceSalvoRateLimit; | public static ConfigEntry<int>  MaxRoundsBeforeHitCheck; // 已废弃（为了兼容性保留）
+--L28 [field] public static ConfigEntry<int> ExtraAAChannels;
+   prev: public static ConfigEntry<string> FireControlRadarIds; | // ── 防空通道（当前未启用） ──
+
+### navalsuite\_legacy\NavalArtPlus\Patches\UGUISetterCache.cs  (10 missing, 102 lines)
+--L8 [class] internal sealed class FloatBox { public float Value; }
+   prev: namespace NavalArtPlus.Patches | {
+   body: internal sealed class FloatBox { public float Value; }
+--L9 [class] internal sealed class BoolBox  { public bool  Value; }
+   prev: { | internal sealed class FloatBox { public float Value; }
+   body: internal sealed class BoolBox  { public bool  Value; }
+--L10 [class] internal sealed class ColorBox { public Color Value; }
+   prev: internal sealed class FloatBox { public float Value; } | internal sealed class BoolBox  { public bool  Value; }
+   body: internal sealed class ColorBox { public Color Value; }
+--L11 [class] internal sealed class SpriteBox { public Sprite Value; }
+   prev: internal sealed class BoolBox  { public bool  Value; } | internal sealed class ColorBox { public Color Value; }
+   body: internal sealed class SpriteBox { public Sprite Value; }
+--L15 [class] internal static class Slider_SetValue_Cache {
+   prev: // Slider.value | [HarmonyPatch(typeof(Slider), "set_value")]
+   body: { \n private static readonly ConditionalWeakTable<Slider, FloatBox> _cache = new(); \n [HarmonyPrefix] \n static bool Prefix(Slider __instance, float value) \n { \n if (_cache.TryGetValue(__instance, out var b) && b.Value == value) return false; \n _cache.Remove(__instance); \n _cache.Add(__instance, new FloatBox { Value = value }); \n return true; \n } \n }
+--L30 [class] internal static class Image_SetFillAmount_Cache {
+   prev: // Image.fillAmount | [HarmonyPatch(typeof(Image), "set_fillAmount")]
+   body: { \n private static readonly ConditionalWeakTable<Image, FloatBox> _cache = new(); \n [HarmonyPrefix] \n static bool Prefix(Image __instance, float value) \n { \n if (_cache.TryGetValue(__instance, out var b) && b.Value == value) return false; \n _cache.Remove(__instance); \n _cache.Add(__instance, new FloatBox { Value = value }); \n return true; \n } \n }
+--L45 [class] internal static class Graphic_SetColor_Cache {
+   prev: // Graphic.color | [HarmonyPatch(typeof(Graphic), "set_color")]
+   body: { \n private static readonly ConditionalWeakTable<Graphic, ColorBox> _cache = new(); \n [HarmonyPrefix] \n static bool Prefix(Graphic __instance, Color value) \n { \n if (_cache.TryGetValue(__instance, out var b) && b.Value == value) return false; \n _cache.Remove(__instance); \n _cache.Add(__instance, new ColorBox { Value = value }); \n return true; \n } \n }
+--L60 [class] internal static class Toggle_SetIsOn_Cache {
+   prev: // Toggle.isOn | [HarmonyPatch(typeof(Toggle), "set_isOn")]
+   body: { \n private static readonly ConditionalWeakTable<Toggle, BoolBox> _cache = new(); \n [HarmonyPrefix] \n static bool Prefix(Toggle __instance, bool value) \n { \n if (_cache.TryGetValue(__instance, out var b) && b.Value == value) return false; \n _cache.Remove(__instance); \n _cache.Add(__instance, new BoolBox { Value = value }); \n return true; \n } \n }
+--L75 [class] internal static class Scrollbar_SetValue_Cache {
+   prev: // Scrollbar.value | [HarmonyPatch(typeof(Scrollbar), "set_value")]
+   body: { \n private static readonly ConditionalWeakTable<Scrollbar, FloatBox> _cache = new(); \n [HarmonyPrefix] \n static bool Prefix(Scrollbar __instance, float value) \n { \n if (_cache.TryGetValue(__instance, out var b) && b.Value == value) return false; \n _cache.Remove(__instance); \n _cache.Add(__instance, new FloatBox { Value = value }); \n return true; \n } \n }
+--L90 [class] internal static class Image_SetSprite_Cache {
+   prev: // Image.sprite | [HarmonyPatch(typeof(Image), "set_sprite")]
+   body: { \n private static readonly ConditionalWeakTable<Image, SpriteBox> _cache = new(); \n [HarmonyPrefix] \n static bool Prefix(Image __instance, Sprite value) \n { \n if (_cache.TryGetValue(__instance, out var b) && b.Value == value) return false; \n _cache.Remove(__instance); \n _cache.Add(__instance, new SpriteBox { Value = value }); \n return true; \n } \n }
+
+### navalsuite\_legacy\NavalWingmanCommander\Plugin.cs  (8 missing, 63 lines)
+--L10 [class] public class Plugin : BaseUnityPlugin {
+   prev: { | [BepInPlugin("yourname.navalwingman", "Naval Wingman Commander", "1.0.0")]
+   body: { \n public static ManualLogSource Log; \n  \n public static ConfigEntry<string> WingmanPartIds; \n public static ConfigEntry<KeyCode> PanelKey; \n public static ConfigEntry<float> DefaultDistance; \n public static ConfigEntry<float> DefaultBearing; \n public static ConfigEntry<bool> UseBackgroundThreading; \n public static ConfigEntry<int>  RescanIntervalFrames; \n  \n private Harmony _harmony; \n  \n private void Awake() \n { \n Log = Logger; \n  \n WingmanPartIds = Config.Bind("General", "WingmanPartIds", "940019,940023", \n "用于识别僚机的部件 ID，逗号分隔。任何 GameObject 名称包含该 ID 的 Module 会被视为僚机部件。"); \n  \n PanelKey = Config.Bind("General", "PanelKey", KeyCode.F9, \n "打开/关闭指挥面板的按键。"); \n  \n DefaultDistance = Config.Bind("Formation", "DefaultDistance", 800f, \n "默认编队距离（米）。"); \n 
+--L12 [field] public static ManualLogSource Log;
+   prev: public class Plugin : BaseUnityPlugin | {
+--L14 [field] public static ConfigEntry<string> WingmanPartIds;
+   prev: { | public static ManualLogSource Log;
+--L15 [field] public static ConfigEntry<KeyCode> PanelKey;
+   prev: public static ManualLogSource Log; | public static ConfigEntry<string> WingmanPartIds;
+--L16 [field] public static ConfigEntry<float> DefaultDistance;
+   prev: public static ConfigEntry<string> WingmanPartIds; | public static ConfigEntry<KeyCode> PanelKey;
+--L17 [field] public static ConfigEntry<float> DefaultBearing;
+   prev: public static ConfigEntry<KeyCode> PanelKey; | public static ConfigEntry<float> DefaultDistance;
+--L18 [field] public static ConfigEntry<bool> UseBackgroundThreading;
+   prev: public static ConfigEntry<float> DefaultDistance; | public static ConfigEntry<float> DefaultBearing;
+--L19 [field] public static ConfigEntry<int>  RescanIntervalFrames;
+   prev: public static ConfigEntry<float> DefaultBearing; | public static ConfigEntry<bool> UseBackgroundThreading;
+
+### navalsuite\tests\CfgTableTests.cs  (8 missing, 106 lines)
+--L9 [class] public sealed class StubLog {
+   prev: { | // 测试用的 Suite.Log 替身（CfgTable 里读不到日志时只调用 LogWarning）
+   body: { \n public bool Quiet = true; \n public void LogWarning(string s) { if (!Quiet) Console.WriteLine("    [warn] " + s); } \n public void LogInfo(string s) { } \n public void LogError(string s) { if (!Quiet) Console.WriteLine("    [error] " + s); } \n }
+--L11 [field] public bool Quiet = true;
+   prev: public sealed class StubLog | {
+   body: public void LogWarning(string s) { if (!Quiet) Console.WriteLine("    [warn] " + s); }
+--L12 [method] public void LogWarning(string s) { if (!Quiet) Console.WriteLine("    [warn] " + s); }
+   prev: { | public bool Quiet = true;
+   body: public void LogWarning(string s) { if (!Quiet) Console.WriteLine("    [warn] " + s); }
+--L13 [method] public void LogInfo(string s) { }
+   prev: public bool Quiet = true; | public void LogWarning(string s) { if (!Quiet) Console.WriteLine("    [warn] " + s); }
+   body: public void LogInfo(string s) { }
+--L14 [method] public void LogError(string s) { if (!Quiet) Console.WriteLine("    [error] " + s); }
+   prev: public void LogWarning(string s) { if (!Quiet) Console.WriteLine("    [warn] " + s); } | public void LogInfo(string s) { }
+   body: public void LogError(string s) { if (!Quiet) Console.WriteLine("    [error] " + s); }
+--L17 [class] public static class Suite {
+   prev: public void LogError(string s) { if (!Quiet) Console.WriteLine("    [error] " + s); } | }
+   body: { \n public static StubLog Log = new StubLog(); \n }
+--L19 [field] public static StubLog Log = new StubLog();
+   prev: public static class Suite | {
+--L22 [class] internal static class CfgTableTests {
+   prev: public static StubLog Log = new StubLog(); | }
+   body: { \n private static int _fail; \n  \n private static void Check(string name, bool cond) \n { \n if (cond) Console.WriteLine("  PASS  " + name); \n else { _fail++; Console.WriteLine("  FAIL  " + name); } \n } \n  \n private static int Main() \n { \n try { return Run(); } \n catch (Exception ex) \n { \n Console.WriteLine("异常类型: " + ex.GetType().FullName); \n Console.WriteLine("异常消息: " + ex.Message); \n Console.WriteLine("调用栈: " + ex.StackTrace); \n return 2; \n } \n } \n  \n private static int Run() \n { \n string tmp = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "cfg_test_" + Guid.NewGuid().ToString("N").Substring(0, 8) + ".txt"); \n string[] content =
+
+### navalsuite\_legacy\NavalArtPlus\Patches\AircraftRtsPatch.cs  (7 missing, 65 lines)
+--L7 [class] internal static class AircraftRtsHelpers {
+   prev: namespace NavalArtPlus.Patches | {
+   body: { \n public static readonly FieldInfo ThisAnimatorField = \n AccessTools.Field(typeof(Aircraft_Rts), "thisAnimator"); \n  \n public static Animator EnsureThisAnimator(Aircraft_Rts ac) \n { \n var current = ThisAnimatorField.GetValue(ac) as Animator; \n if (current != null) return current; \n var found = ac.GetComponentInChildren<Animator>(true); \n if (found != null) \n ThisAnimatorField.SetValue(ac, found); \n return found; \n } \n }
+--L9 [field] public static readonly FieldInfo ThisAnimatorField = AccessTools.Field(typeof(Aircraft_Rts), "thisAnimator");
+   prev: internal static class AircraftRtsHelpers | {
+   body: { \n var current = ThisAnimatorField.GetValue(ac) as Animator; \n if (current != null) return current; \n var found = ac.GetComponentInChildren<Animator>(true); \n if (found != null) \n ThisAnimatorField.SetValue(ac, found); \n return found; \n }
+--L12 [method] public static Animator EnsureThisAnimator(Aircraft_Rts ac) {
+   prev: public static readonly FieldInfo ThisAnimatorField = | AccessTools.Field(typeof(Aircraft_Rts), "thisAnimator");
+   body: { \n var current = ThisAnimatorField.GetValue(ac) as Animator; \n if (current != null) return current; \n var found = ac.GetComponentInChildren<Animator>(true); \n if (found != null) \n ThisAnimatorField.SetValue(ac, found); \n return found; \n }
+--L24 [class] internal static class Aircraft_SetFoldStatus_Patch {
+   prev: } | [HarmonyPatch(typeof(Aircraft_Rts), nameof(Aircraft_Rts.SetFoldStatus))]
+   body: { \n [HarmonyPrefix] \n static bool Prefix(Aircraft_Rts __instance) \n { \n if (!__instance.Foldable) return false; \n var anim = AircraftRtsHelpers.EnsureThisAnimator(__instance); \n return anim != null; \n } \n }
+--L36 [class] internal static class Aircraft_SetEngineVector_Patch {
+   prev: } | [HarmonyPatch(typeof(Aircraft_Rts), nameof(Aircraft_Rts.SetEngineVector))]
+   body: { \n [HarmonyPrefix] \n static bool Prefix(Aircraft_Rts __instance) \n => AircraftRtsHelpers.EnsureThisAnimator(__instance) != null; \n }
+--L44 [class] internal static class Aircraft_SetAirbrakeStatus_Patch {
+   prev: } | [HarmonyPatch(typeof(Aircraft_Rts), nameof(Aircraft_Rts.SetAirbrakeStatus))]
+   body: { \n [HarmonyPrefix] \n static bool Prefix(Aircraft_Rts __instance) \n => AircraftRtsHelpers.EnsureThisAnimator(__instance) != null; \n }
+--L52 [class] internal static class Aircraft_Update_Patch {
+   prev: } | [HarmonyPatch(typeof(Aircraft_Rts), "Update")]
+   body: { \n private static readonly FieldInfo _currentPitchField = \n AccessTools.Field(typeof(Aircraft_Rts), "currentPitch"); \n  \n [HarmonyPostfix] \n static void Postfix(Aircraft_Rts __instance) \n { \n float cp = (float)_currentPitchField.GetValue(__instance); \n if (float.IsNaN(cp) || float.IsInfinity(cp)) \n _currentPitchField.SetValue(__instance, __instance.normalPitch); \n } \n }
+
+### navalsuite\_legacy\NavalArtPlus\Patches\ModManagerPatch.cs  (7 missing, 288 lines)
+--L8 [class] internal static class ModManagerPatch {
+   prev: namespace NavalArtPlus.Patches | {
+   body: { \n // ★ 3003 的 ID，改这里就能换名 \n private const string NewAircraftId = "3003"; \n  \n private static readonly FieldInfo _mapField = \n AccessTools.Field(typeof(Mod_Manager), "vanillaPartMap"); \n private static readonly FieldInfo _listField = \n AccessTools.Field(typeof(Mod_Manager), "vanillaPartList"); \n  \n // ================================================================== \n // EnsureVanillaPartsCached 后处理 \n // ================================================================== \n [HarmonyPatch(typeof(Mod_Manager), "EnsureVanillaPartsCached")] \n internal static class EnsureVanillaPartsCached_Patch \n { \n private static bool _done; \n  \n [HarmonyPostfix] \n private static void Postfix(Mod_Manager __instance) \n { \n  \n Plugin.Log.LogInfo($"[ModManagerPatch] ★Postfix 进入, _done={_done}"); \n  \n if (_done) return; \n if (__instance == null) return;
+--L22 [class] internal static class EnsureVanillaPartsCached_Patch {
+   prev: // ================================================================== | [HarmonyPatch(typeof(Mod_Manager), "EnsureVanillaPartsCached")]
+   body: { \n private static bool _done; \n  \n [HarmonyPostfix] \n private static void Postfix(Mod_Manager __instance) \n { \n  \n Plugin.Log.LogInfo($"[ModManagerPatch] ★Postfix 进入, _done={_done}"); \n  \n if (_done) return; \n if (__instance == null) return; \n  \n var map = (Dictionary<string, PartAttribute>)_mapField.GetValue(__instance); \n var list = (List<PartAttribute>)_listField.GetValue(__instance); \n if (map == null || map.Count == 0) return; \n  \n _done = true; \n  \n Plugin.Log.LogInfo($"[ModManagerPatch] postfix running, map.Count={map.Count}"); \n  \n // ---- 3001 / 3002 克隆 ---- \n CloneAircraft(__instance, map, list, "1477", "3001", "1476", new BombOverride \n { \n bombName = "NUKE", \n bulletType = Weapon_Bullet.BulletType.HE,
+--L213 [field] public string bombName;
+   prev: private struct BombOverride | {
+--L214 [field] public Weapon_Bullet.BulletType bulletType;
+   prev: { | public string bombName;
+--L215 [field] public float damage;
+   prev: public string bombName; | public Weapon_Bullet.BulletType bulletType;
+--L216 [field] public float penetration;
+   prev: public Weapon_Bullet.BulletType bulletType; | public float damage;
+--L217 [field] public int count;
+   prev: public float damage; | public float penetration;
+
+### navalsuite\_legacy\NavalWeaponOverrides\Patches\DiagnosePatch.cs  (6 missing, 66 lines)
+--L8 [class] internal static class DiagnoseASMAwake {
+   prev: { | [HarmonyPatch(typeof(Weapon_ASMLauncher), "Awake")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_ASMLauncher __instance) \n { \n DumpHelper.Dump("ASM.Awake", __instance.gameObject); \n } \n }
+--L18 [class] internal static class DiagnoseASMInit {
+   prev: } | [HarmonyPatch(typeof(Weapon_ASMLauncher), "InitializeMissileLauncher")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_ASMLauncher __instance) \n { \n DumpHelper.Dump("ASM.InitLauncher", __instance.gameObject); \n } \n }
+--L28 [class] internal static class DiagnoseTurretAwake {
+   prev: } | [HarmonyPatch(typeof(Weapon_Turrent), "Awake")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_Turrent __instance) \n { \n DumpHelper.Dump("Turret.Awake", __instance.gameObject); \n } \n }
+--L38 [class] internal static class DiagnoseTurretInit {
+   prev: } | [HarmonyPatch(typeof(Weapon_Turrent), "InitializeTurret")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_Turrent __instance) \n { \n DumpHelper.Dump("Turret.Init", __instance.gameObject); \n } \n }
+--L47 [class] internal static class DumpHelper {
+   prev: } | }
+   body: { \n public static void Dump(string tag, GameObject go) \n { \n if (go == null) return; \n  \n string path = go.name; \n var t = go.transform.parent; \n int depth = 0; \n while (t != null && depth < 8) \n { \n path = t.name + "/" + path; \n t = t.parent; \n depth++; \n } \n  \n Plugin.Log.LogInfo($"[Diag] {tag}: name='{go.name}' path='{path}'"); \n } \n }
+--L49 [method] public static void Dump(string tag, GameObject go) {
+   prev: internal static class DumpHelper | {
+   body: { \n if (go == null) return; \n  \n string path = go.name; \n var t = go.transform.parent; \n int depth = 0; \n while (t != null && depth < 8) \n { \n path = t.name + "/" + path; \n t = t.parent; \n depth++; \n } \n  \n Plugin.Log.LogInfo($"[Diag] {tag}: name='{go.name}' path='{path}'"); \n }
+
+### navalsuite\_legacy\NavalWingmanCommander\FormationWorker.cs  (6 missing, 115 lines)
+--L15 [field] public WingmanData Wingman;
+   prev: private struct Task | {
+--L16 [field] public Vector3 PlayerPos;
+   prev: { | public WingmanData Wingman;
+--L17 [field] public float PlayerYaw;
+   prev: public WingmanData Wingman; | public Vector3 PlayerPos;
+--L26 [method] public static void Start() {
+   prev: private static readonly object _inLock = new object(); | private static readonly List<Task> _pending = new List<Task>();
+   body: { \n if (_worker != null) return; \n _running = true; \n _worker = new Thread(Loop) \n { \n IsBackground = true, \n Name = "WingmanFormationWorker", \n Priority = System.Threading.ThreadPriority.BelowNormal, \n }; \n _worker.Start(); \n Plugin.Log.LogInfo("[FormationWorker] Background thread started."); \n }
+--L40 [method] public static void Stop() {
+   prev: Plugin.Log.LogInfo("[FormationWorker] Background thread started."); | }
+   body: { \n if (_worker == null) return; \n _running = false; \n _worker.Join(500); \n _worker = null; \n Plugin.Log.LogInfo("[FormationWorker] Background thread stopped."); \n }
+--L49 [method] public static void RequestCompute(Vector3 playerPos, float playerYaw, List<WingmanData> wingmen) {
+   prev: Plugin.Log.LogInfo("[FormationWorker] Background thread stopped."); | }
+   body: { \n lock (_inLock) \n { \n _pending.Clear(); \n for (int i = 0; i < wingmen.Count; i++) \n { \n var w = wingmen[i]; \n if (w == null || !w.Enabled) continue; \n _pending.Add(new Task \n { \n Wingman   = w, \n PlayerPos = playerPos, \n PlayerYaw = playerYaw, \n }); \n } \n } \n }
+
+### navalsuite\tools\TableGen.cs  (5 missing, 64 lines)
+--L13 [method] public static int Main(string[] args) {
+   prev: public static class TableGen | {
+   body: { \n try \n { \n string dir = args != null && args.Length > 0 ? args[0] : null; \n if (string.IsNullOrEmpty(dir)) \n { \n Console.WriteLine("用法: TableGen.exe <配置目录>"); \n return 2; \n } \n  \n Directory.CreateDirectory(dir); \n Suite.Log = new StubLog(); \n  \n Tables.Init(dir); \n  \n string[] names = { "parts", "missiles", "weapons", "radars", "ai", "aircraft", "perks", "hidden", "world" }; \n int totalLines = 0; \n foreach (var name in names) \n { \n string path = Path.Combine(dir, name + ".txt"); \n int lines = File.Exists(path) ? File.ReadAllLines(path).Length : 0; \n totalLines += lines; \n Console.WriteLine("  " + name + ".txt: " + lines + " 行"); \n } \n 
+--L54 [method] public void LogInfo(string m) { Console.WriteLine("[info] " + m); }
+   prev: public sealed class StubLog | {
+   body: public void LogInfo(string m) { Console.WriteLine("[info] " + m); }
+--L55 [method] public void LogWarning(string m) { Console.WriteLine("[warn] " + m); }
+   prev: { | public void LogInfo(string m) { Console.WriteLine("[info] " + m); }
+   body: public void LogWarning(string m) { Console.WriteLine("[warn] " + m); }
+--L56 [method] public void LogError(string m) { Console.WriteLine("[error] " + m); }
+   prev: public void LogInfo(string m) { Console.WriteLine("[info] " + m); } | public void LogWarning(string m) { Console.WriteLine("[warn] " + m); }
+   body: public void LogError(string m) { Console.WriteLine("[error] " + m); }
+--L62 [field] public static StubLog Log;
+   prev: public static class Suite | {
+
+### navalsuite\_legacy\NavalWeaponOverrides\Patches\ASMLauncherOverridePatch.cs  (3 missing, 81 lines)
+--L8 [class] internal static class ASMLauncherAwakeOverridePatch {
+   prev: { | [HarmonyPatch(typeof(Weapon_ASMLauncher), "Awake")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_ASMLauncher __instance) \n { \n ApplyOverrides(__instance, "Awake"); \n } \n  \n internal static void ApplyOverrides(Weapon_ASMLauncher inst, string tag) \n { \n if (inst == null) return; \n  \n var e = WeaponOverrideManager.FindMatch(inst.gameObject); \n Plugin.Log.LogInfo( \n $"[WeaponOverride] ASM check ({tag}): '{inst.gameObject.name}' " + \n $"matched={(e != null)} empty={(e?.IsEmpty ?? true)}"); \n  \n if (e == null || e.IsEmpty) return; \n  \n // 数值覆盖 \n if (e.MissleMaxSpeed.HasValue)     inst.missleMaxSpeed = e.MissleMaxSpeed.Value; \n if (e.MissleJetSpeed.HasValue)     inst.missleJetSpeed = e.MissleJetSpeed.Value; \n if (e.MissleAcceleration.HasValue) inst.missleAcceleration = e.MissleAcceleration.Value; \n if (e.MissileMaxRange.HasValue)    inst.missileMaxRange = e.MissileMaxRange.Value; \n if (e.MaxGForce.HasValue)          inst.maxGForce = e.MaxGForce.Value; \n if (e.InterceptionRate.HasValue)   inst.interceptionRate = e.InterceptionRate.Value;
+--L16 [method] internal static void ApplyOverrides(Weapon_ASMLauncher inst, string tag) {
+   prev: ApplyOverrides(__instance, "Awake"); | }
+   body: { \n if (inst == null) return; \n  \n var e = WeaponOverrideManager.FindMatch(inst.gameObject); \n Plugin.Log.LogInfo( \n $"[WeaponOverride] ASM check ({tag}): '{inst.gameObject.name}' " + \n $"matched={(e != null)} empty={(e?.IsEmpty ?? true)}"); \n  \n if (e == null || e.IsEmpty) return; \n  \n // 数值覆盖 \n if (e.MissleMaxSpeed.HasValue)     inst.missleMaxSpeed = e.MissleMaxSpeed.Value; \n if (e.MissleJetSpeed.HasValue)     inst.missleJetSpeed = e.MissleJetSpeed.Value; \n if (e.MissleAcceleration.HasValue) inst.missleAcceleration = e.MissleAcceleration.Value; \n if (e.MissileMaxRange.HasValue)    inst.missileMaxRange = e.MissileMaxRange.Value; \n if (e.MaxGForce.HasValue)          inst.maxGForce = e.MaxGForce.Value; \n if (e.InterceptionRate.HasValue)   inst.interceptionRate = e.InterceptionRate.Value; \n if (e.Damage.HasValue)             inst.damage = e.Damage.Value; \n if (e.ExplosionRadius.HasValue)    inst.explosionRadius = e.ExplosionRadius.Value; \n if (e.BoosterSpiltTime.HasValue)   inst.boosterSpiltTime = e.BoosterSpiltTime.Value; \n if (e.StartManeuverTime.HasValue)  inst.startManeuverTime = e.StartManeuverTime.Value; \n  \n // ── 角度控制 ── \n // animTime 单独处理：负值 = 不旋转 \n if (e.AnimTime.HasValue)
+--L73 [class] internal static class ASMLauncherInitOverridePatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_ASMLauncher), "InitializeMissileLauncher")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_ASMLauncher __instance) \n { \n ASMLauncherAwakeOverridePatch.ApplyOverrides(__instance, "Init"); \n } \n }
+
+### navalsuite\_legacy\NavalWeaponOverrides\Patches\TurretOverridePatch.cs  (3 missing, 62 lines)
+--L6 [class] internal static class TurretAwakeOverridePatch {
+   prev: { | [HarmonyPatch(typeof(Weapon_Turrent), "Awake")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_Turrent __instance) \n { \n ApplyOverrides(__instance, "Awake"); \n } \n  \n [HarmonyPatch(typeof(Weapon_Turrent), "InitializeTurret")] \n [HarmonyPostfix] \n static void InitPostfix(Weapon_Turrent __instance) \n { \n // 单独 patch 在同一个类里也可以 \n } \n  \n internal static void ApplyOverrides(Weapon_Turrent inst, string tag) \n { \n if (inst == null) return; \n  \n var e = WeaponOverrideManager.FindMatch(inst.gameObject); \n Plugin.Log.LogInfo( \n $"[WeaponOverride] Turret check ({tag}): '{inst.gameObject.name}' " + \n $"matched={(e != null)} empty={(e?.IsEmpty ?? true)}"); \n  \n if (e == null || e.IsEmpty) return; \n 
+--L21 [method] internal static void ApplyOverrides(Weapon_Turrent inst, string tag) {
+   prev: // 单独 patch 在同一个类里也可以 | }
+   body: { \n if (inst == null) return; \n  \n var e = WeaponOverrideManager.FindMatch(inst.gameObject); \n Plugin.Log.LogInfo( \n $"[WeaponOverride] Turret check ({tag}): '{inst.gameObject.name}' " + \n $"matched={(e != null)} empty={(e?.IsEmpty ?? true)}"); \n  \n if (e == null || e.IsEmpty) return; \n  \n if (e.BulletSpeed.HasValue)      inst.bulletSpeed = e.BulletSpeed.Value; \n if (e.MaxRange.HasValue)         inst.maxRange = e.MaxRange.Value; \n if (e.HeDamage.HasValue)         inst.heDamage = e.HeDamage.Value; \n if (e.ApDamage.HasValue)         inst.apDamage = e.ApDamage.Value; \n if (e.SpreadX.HasValue)          inst.spreadX = e.SpreadX.Value; \n if (e.SpreadY.HasValue)          inst.spreadY = e.SpreadY.Value; \n if (e.ReloadTime.HasValue)       inst.reloadTime = e.ReloadTime.Value; \n if (e.TraverseSpeed.HasValue)    inst.traverseSpeed = e.TraverseSpeed.Value; \n if (e.VerticleTraverse.HasValue) inst.verticleTraverse = e.VerticleTraverse.Value; \n if (e.AaSpread.HasValue)         inst.aaSpread = e.AaSpread.Value; \n if (e.AaDamage.HasValue)         inst.aaDamage = e.AaDamage.Value; \n if (e.Caliber.HasValue)          inst.caliber = e.Caliber.Value; \n  \n Plugin.Log.LogInfo( \n $"[WeaponOverride] Turret '{inst.gameObject.name}': " +
+--L54 [class] internal static class TurretInitOverridePatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_Turrent), "InitializeTurret")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_Turrent __instance) \n { \n TurretAwakeOverridePatch.ApplyOverrides(__instance, "Init"); \n } \n }
+
+### navalsuite\_legacy\NavalArtPlus\Plugin.cs  (2 missing, 23 lines)
+--L8 [class] public class Plugin : BaseUnityPlugin {
+   prev: { | [BepInPlugin("yourname.navalartplus", "NavalArt Plus", "1.0.0")]
+   body: { \n public static ManualLogSource Log; \n private Harmony _harmony; \n  \n private void Awake() \n { \n Log = Logger; \n _harmony = new Harmony("yourname.navalartplus"); \n _harmony.PatchAll(); \n Log.LogInfo("NavalArt Plus loaded."); \n } \n  \n private void OnDestroy() => _harmony?.UnpatchSelf(); \n }
+--L10 [field] public static ManualLogSource Log;
+   prev: public class Plugin : BaseUnityPlugin | {
+
+### navalsuite\_legacy\NavalWeaponOverrides\Plugin.cs  (2 missing, 47 lines)
+--L10 [class] public class Plugin : BaseUnityPlugin {
+   prev: { | [BepInPlugin("yourname.navalweaponoverrides", "Naval Weapon Overrides", "1.0.0")]
+   body: { \n public static ManualLogSource Log; \n private Harmony _harmony; \n  \n private void Awake() \n { \n Log = Logger; \n  \n try \n { \n Log.LogInfo("[WeaponOverride] Awake START"); \n  \n string cfgDir = Paths.ConfigPath; \n if (!Directory.Exists(cfgDir)) \n { \n Directory.CreateDirectory(cfgDir); \n Log.LogInfo($"[WeaponOverride] Created config dir: {cfgDir}"); \n } \n Log.LogInfo($"[WeaponOverride] Config directory: {cfgDir}"); \n  \n WeaponOverrideManager.Load(); \n  \n _harmony = new Harmony("yourname.navalweaponoverrides"); \n _harmony.PatchAll(); \n Log.LogInfo($"[WeaponOverride] Patched methods: {_harmony.GetPatchedMethods().Count()}");
+--L12 [field] public static ManualLogSource Log;
+   prev: public class Plugin : BaseUnityPlugin | {
+
+### navalsuite\_legacy\NavalWingmanCommander\Patches\WingmanSquadSortiePatch.cs  (2 missing, 39 lines)
+--L6 [class] internal static class WingmanSquadSortiePatch {
+   prev: { | [HarmonyPatch(typeof(Ship_Manager), nameof(Ship_Manager.SquadSortie))]
+   body: { \n public static bool IsSyncLaunch = false; \n  \n [HarmonyPrefix] \n static bool Prefix(Ship_Manager __instance, ref bool __result) \n { \n // 如果是僚机，且不是我们下达的同步指令，拒绝起飞 \n if (WingmanManager.IsWingman(__instance) && !IsSyncLaunch) \n { \n __result = false; \n return false; \n } \n return true; \n } \n  \n [HarmonyPostfix] \n static void Postfix(Ship_Manager __instance, int squadId, bool __result) \n { \n // 如果是玩家起飞了某个中队，僚机立即起飞对应编号的中队 \n if (!__result || __instance != WingmanManager.PlayerShip) return; \n  \n foreach (var w in WingmanManager.Wingmen) \n { \n if (w.Ship != null && w.Ship.isAlive) \n {
+--L8 [field] public static bool IsSyncLaunch = false;
+   prev: internal static class WingmanSquadSortiePatch | {
+
+### navalsuite\_legacy\NavalArtPlus\Patches\ArmorVsProjectileSolverPatch.cs  (1 missing, 67 lines)
+--L10 [class] internal static class ArmorVsProjectileSolver_SolveExplosion_Patch {
+   prev: { | [HarmonyPatch(typeof(ArmorVsProjectileSolver), nameof(ArmorVsProjectileSolver.SolveExplosion))]
+   body: { \n static IEnumerable<CodeInstruction> Transpiler( \n IEnumerable<CodeInstruction> instructions, ILGenerator il) \n { \n var list = new List<CodeInstruction>(instructions); \n var rangeField = AccessTools.Field(typeof(ExplosionProperties), "Range"); \n var adjustMethod = AccessTools.Method( \n typeof(ArmorVsProjectileSolver_SolveExplosion_Patch), nameof(AdjustRange)); \n  \n for (int i = 0; i < list.Count - 2; i++) \n { \n if (list[i].opcode == OpCodes.Ldfld \n && (FieldInfo)list[i].operand == rangeField \n && (list[i + 1].opcode == OpCodes.Stloc \n || list[i + 1].opcode == OpCodes.Stloc_S)) \n { \n var rangeLocal = list[i + 1].operand; \n  \n // 在 "stloc range" 之后插入： \n //   range = AdjustRange(explosion, range); \n list.InsertRange(i + 2, new[] \n { \n new CodeInstruction(OpCodes.Ldarg_1),             // explosion \n new CodeInstruction(OpCodes.Ldloc, rangeLocal),   // range \n new CodeInstruction(OpCodes.Call, adjustMethod),  // AdjustRange
+
+### navalsuite\_legacy\NavalArtPlus\Patches\SquadronFormationPatch.cs  (1 missing, 68 lines)
+--L9 [class] internal static class SquadronFormationPatch {
+   prev: { | [HarmonyPatch(typeof(SquadronFormation), nameof(SquadronFormation.GetPosition))]
+   body: { \n private static readonly FieldInfo _formationMapField = \n AccessTools.Field(typeof(SquadronFormation), "formationMap"); \n  \n // Data 是 private struct，字段也是 private，全部反射 \n private static readonly FieldInfo _slotsField = \n AccessTools.Field(AccessTools.Inner(typeof(SquadronFormation), "Data"), "Slots"); \n  \n static bool Prefix(SquadronFormation.Type type, int index, ref Vector3 __result) \n { \n // formationMap 是 Dictionary<Type, Data> \n // 因为 Data 是 private，不能强转成具体泛型字典， \n // 只能当 IDictionary 用。 \n var raw = _formationMapField.GetValue(null); \n if (raw is not IDictionary map) \n { \n __result = Vector3.zero; \n return false; \n } \n  \n if (!map.Contains(type)) \n { \n __result = Vector3.zero; \n return false; \n }
+
+### navalsuite\_legacy\NavalArtPlus\Patches\SquadronPatch.cs  (1 missing, 19 lines)
+--L6 [class] internal static class SquadronPatch {
+   prev: { | [HarmonyPatch(typeof(Squadron), nameof(Squadron.GetCapacity))]
+   body: { \n static void Postfix(Aircraft_Rts.AircraftType squadronType, \n SquadronFormation.Type formation, \n int modifier, \n ref int __result) \n { \n // 移除原版对 formation capacity 的 Clamp \n // 用 GetTypeCapacity + modifier 作为最终容量，最小 1 \n int typeCapacity = Squadron.GetTypeCapacity(squadronType); \n __result = System.Math.Max(1, typeCapacity + modifier); \n } \n }
+
+### navalsuite\_legacy\NavalArtPlus\Patches\SquadronPerkTablePatch.cs  (1 missing, 156 lines)
+--L9 [class] internal static class SquadronPerkTablePatch {
+   prev: { | [HarmonyPatch(typeof(SquadronPerkTable), "get_PerkTable")]
+   body: { \n static void Postfix(SquadronPerkTable __instance, \n ref IEnumerable<Perk<SquadronModifier>> __result) \n { \n var perks = __instance.Perks; \n if (perks == null) return; \n  \n // 用 101 当哨兵，防重复初始化 \n if (perks.Any(p => p != null && p.Id == 101)) return; \n  \n var list = new List<SquadronPerk>(perks); \n  \n // ========== 1. 全部显示 ========== \n foreach (var p in list) \n if (p != null) p.Hide = false; \n  \n // ========== 2. 修改已有 perk ========== \n SetPerk(list, 16, 2, \n new[] \n { \n Mod(SquadronModifier.AADamageTaken,     7f), \n Mod(SquadronModifier.MoraleRecover,     -20f), \n Mod(SquadronModifier.ResupplyDuration,  30f), \n Mod(SquadronModifier.FormationCapacity, 3f), \n },
+
+### navalsuite\_legacy\NavalArtPlus\Patches\WaveSpectrumPatch.cs  (1 missing, 35 lines)
+--L8 [class] internal static class WaveSpectrum_ForceGPU_Patch {
+   prev: { | [HarmonyPatch(typeof(WaveSpectrum), "Start")]
+   body: { \n [HarmonyPrefix] \n static void Prefix(WaveSpectrum __instance) \n { \n bool supportsComputeShaders = \n SystemInfo.graphicsShaderLevel >= 50 \n && SystemInfo.supportsComputeShaders; \n  \n Plugin.Log.LogInfo( \n $"[WaveSpectrum] Start Prefix: " + \n $"id={__instance.GetInstanceID()}, " + \n $"oldFourierSize={__instance.fourierSize}, " + \n $"disableReadBack={__instance.disableReadBack}, " + \n $"shaderLevel={SystemInfo.graphicsShaderLevel}, " + \n $"compute={SystemInfo.supportsComputeShaders}"); \n  \n if (!supportsComputeShaders) \n { \n Plugin.Log.LogWarning("[WaveSpectrum] GPU not supported, staying CPU"); \n return; \n } \n  \n __instance.fourierSize = FOURIER_SIZE.MEDIUM_64_GPU; \n Plugin.Log.LogInfo($"[WaveSpectrum] Set to GPU. new={__instance.fourierSize}"); \n }
+
+### navalsuite\_legacy\NavalMissileTweaks\Patches\AntiFlyObjectFrequencyPatch.cs  (1 missing, 37 lines)
+--L9 [class] internal static class AntiFlyObjectFrequencyPatch {
+   prev: { | [HarmonyPatch(typeof(OtherWeapon_Manager), "CororAntiFlyObject")]
+   body: { \n [HarmonyPrefix] \n static bool Prefix(OtherWeapon_Manager __instance, ref IEnumerator __result) \n { \n // 配置等于 1.0 → 保持原版，不动 \n if (Mathf.Approximately(Plugin.AntiFlyObjectInterval.Value, 1.0f)) \n return true; \n  \n __result = FastLoop(__instance); \n return false; \n } \n  \n private static IEnumerator FastLoop(OtherWeapon_Manager mgr) \n { \n var interval = Mathf.Max(0.05f, Plugin.AntiFlyObjectInterval.Value); \n var wait = new WaitForSeconds(interval); \n var updateMethod = AccessTools.Method( \n typeof(OtherWeapon_Manager), "AntiFlyObjectUpdate"); \n  \n while (mgr.shipManager != null && mgr.shipManager.isAlive) \n { \n yield return wait; \n if (mgr.shipManager == null || !mgr.shipManager.isAlive) yield break; \n updateMethod.Invoke(mgr, null); \n }
+
+### navalsuite\_legacy\NavalMissileTweaks\Patches\DynamicInterceptionRatePatch.cs  (1 missing, 59 lines)
+--L9 [class] internal static class DynamicInterceptionRatePatch {
+   prev: { | [HarmonyPatch(typeof(Weapon_ASMLauncher), nameof(Weapon_ASMLauncher.Launch))]
+   body: { \n private const float Mach1 = 340f; \n  \n [HarmonyPostfix] \n static void Postfix(Weapon_GenericMissile weaponCompo, MissileTarget mt) \n { \n if (!Plugin.EnableDynamicInterception.Value) return; \n if (weaponCompo == null) return; \n if (weaponCompo.warhead != Weapon_ASMLauncher.WarheadType.AA) return; \n if (mt.mode != MissileTarget.Mode.FlyObjects) return; \n  \n float targetSpeed = GetFlyObjectSpeed(mt.networkIndex); \n if (targetSpeed <= Mach1) return; \n  \n // factor = (Mach1 / v)^3 \n // 1.5M→0.30  2M→0.125  3M→0.037  5M→0.008  10M→0.001 \n float ratio = Mach1 / targetSpeed; \n float factor = ratio * ratio * ratio; \n  \n float oldRate = weaponCompo.interceptionRate; \n float newRate = Mathf.Max(Plugin.MinInterceptionRate.Value, oldRate * factor); \n  \n Plugin.Log.LogInfo( \n $"[DynamicIntercept] speed={targetSpeed:F1}m/s " + \n $"({targetSpeed / Mach1:F2}Ma) " +
+
+### navalsuite\_legacy\NavalMissileTweaks\Patches\MissileButtonHidePatch.cs  (1 missing, 38 lines)
+--L7 [class] internal static class MissileButtonHidePatch {
+   prev: { | [HarmonyPatch(typeof(UI_MissileButton), nameof(UI_MissileButton.HideBtn))]
+   body: { \n [HarmonyPrefix] \n static bool Prefix(UI_MissileButton __instance) \n { \n var tube = __instance != null ? __instance.tube : null; \n if (tube == null || tube.launcher == null) return true; \n  \n var launcher = tube.launcher; \n bool anyRemaining = false; \n  \n if (launcher.tubes != null) \n { \n foreach (var t in launcher.tubes) \n { \n if (t?.singleMissileList == null) continue; \n for (int i = 0; i < t.singleMissileList.Count; i++) \n { \n if (!t.singleMissileList[i].launched) { anyRemaining = true; break; } \n } \n if (anyRemaining) break; \n } \n } \n  \n // 还有备弹 → 阻止原版 HideBtn \n if (anyRemaining) return false;
+
+### navalsuite\_legacy\NavalMissileTweaks\Patches\MissileDestroyedPatch.cs  (1 missing, 36 lines)
+--L25 [class] internal static class MissileHitWaterPatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_GenericMissile), "InvokeUserCode_RpcHitWater")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(NetworkBehaviour obj) \n { \n var m = obj as Weapon_GenericMissile; \n if (m == null) return; \n Plugin.Log.LogInfo($"[Salvo-Dbg] RpcHitWater received netId={m.netId}"); \n SalvoManager.NotifyResolved(m); \n } \n }
+
+### navalsuite\_legacy\NavalMissileTweaks\Patches\MissileLaunchTrackerPatch.cs  (1 missing, 36 lines)
+--L7 [class] internal static class MissileLaunchTrackerPatch {
+   prev: { | [HarmonyPatch(typeof(Weapon_ASMLauncher), nameof(Weapon_ASMLauncher.Launch))]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_ASMLauncher __instance, LauncherTube tube, \n Weapon_GenericMissile weaponCompo) \n { \n // 1) 记录轮次（SalvoManager 用 2 秒窗口聚成一轮） \n SalvoManager.RecordLaunch(tube, weaponCompo); \n  \n // 2) 齐射级联：只要本管还有未发射的备弹， \n //    就把 tube.launched 归零，让下一发能通过服务端守卫。 \n if (!Plugin.EnableSalvoFire.Value) return; \n if (__instance.warheadType == Weapon_ASMLauncher.WarheadType.AA) return; \n if (tube == null || tube.singleMissileList == null) return; \n  \n int remaining = 0; \n for (int i = 0; i < tube.singleMissileList.Count; i++) \n if (!tube.singleMissileList[i].launched) remaining++; \n  \n if (remaining > 0) \n { \n // 归零后： \n //   - 客户端 AntiShipUpdate 里启动的协程能发下一发 \n //   - 服务端 ShipFireMissile 处理器也不再拒绝 \n tube.launched = false; \n }
+
+### navalsuite\_legacy\NavalMissileTweaks\Patches\MissilePanelMergePatch.cs  (1 missing, 58 lines)
+--L8 [class] internal static class MissilePanelMergePatch {
+   prev: { | [HarmonyPatch(typeof(UI_MissilePanel), nameof(UI_MissilePanel.InitializeMissilePanel))]
+   body: { \n [HarmonyPostfix] \n static void Postfix(UI_MissilePanel __instance) \n { \n var traverse = Traverse.Create(__instance); \n var missileBtnList = traverse.Field("missileBtnList") \n .GetValue<List<UI_MissileButton>>(); \n if (missileBtnList == null) return; \n  \n var keep = new Dictionary<Weapon_ASMLauncher, UI_MissileButton>(); \n var toRemove = new List<UI_MissileButton>(); \n  \n foreach (var btn in missileBtnList) \n { \n if (btn == null) continue; \n var tube = btn.tube; \n if (tube == null || tube.launcher == null) continue; \n  \n if (!keep.ContainsKey(tube.launcher)) \n keep[tube.launcher] = btn; \n else \n { \n btn.gameObject.SetActive(false); \n toRemove.Add(btn); \n }
+
+### navalsuite\_legacy\NavalMissileTweaks\Patches\TubeLaunchClientSalvoPatch.cs  (1 missing, 100 lines)
+--L8 [class] internal static class TubeLaunchClientSalvoPatch {
+   prev: { | [HarmonyPatch(typeof(Weapon_ASMLauncher), nameof(Weapon_ASMLauncher.TubeLaunchClient))]
+   body: { \n private static bool _inSalvo = false; \n  \n [HarmonyPrefix] \n static bool Prefix(Weapon_ASMLauncher __instance, LauncherTube tube, out bool __result) \n { \n __result = false; \n  \n if (_inSalvo) return true; \n if (!Plugin.EnableSalvoFire.Value) return true; \n if (__instance == null || __instance.moduleOwner == null) return true; \n if (__instance.warheadType == Weapon_ASMLauncher.WarheadType.AA) return true; \n  \n // 检查是否还有管能发 \n bool anyReady = false; \n foreach (var t in __instance.tubes) \n { \n if (t != null && !t.launched) { anyReady = true; break; } \n } \n if (!anyReady) return true; \n  \n if (!SalvoManager.CanLaunch(__instance)) \n { \n int fcCount = SalvoManager.GetFireControlCount(__instance.moduleOwner); \n Plugin.Log.LogInfo(
+
+### navalsuite\_legacy\NavalWingmanCommander\CommandUI.cs  (1 missing, 84 lines)
+--L5 [class] public class CommandUI : MonoBehaviour {
+   prev: namespace NavalWingmanCommander | {
+   body: { \n private bool _visible; \n private Rect _rect = new Rect(30, 200, 420, 540); \n private bool _loggedFirstUpdate; \n  \n private void Update() \n { \n if (!_loggedFirstUpdate) \n { \n Plugin.Log.LogInfo("[Wingman-UI] CommandUI.Update first tick"); \n _loggedFirstUpdate = true; \n } \n  \n if (Input.GetKeyDown(Plugin.PanelKey.Value)) \n { \n _visible = !_visible; \n Plugin.Log.LogInfo($"[Wingman-UI] panel toggled: {_visible}"); \n } \n } \n  \n private void OnGUI() \n { \n if (!_visible) return; \n _rect = GUILayout.Window(190019, _rect, DrawWindow, "僚机指挥 [F9]"); \n }
+
+### navalsuite\_legacy\NavalWingmanCommander\Patches\WingmanAITargetOverridePatch.cs  (1 missing, 33 lines)
+--L6 [class] internal static class WingmanAITargetOverridePatch {
+   prev: { | [HarmonyPatch(typeof(AI_Manager), "AutoTurretUpdate")]
+   body: { \n [HarmonyPrefix] \n static void Prefix(AI_Manager __instance) \n { \n ApplyTarget(__instance); \n } \n  \n [HarmonyPostfix] \n static void Postfix(AI_Manager __instance) \n { \n ApplyTarget(__instance); \n } \n  \n static void ApplyTarget(AI_Manager ai) \n { \n if (ai == null) return; \n var ship = Traverse.Create(ai).Field("ship").GetValue<Ship_Manager>(); \n if (ship == null) return; \n if (!WingmanManager.IsWingman(ship)) return; \n  \n var playerTarget = WingmanManager.PlayerShip?.lockShip; \n ai.enemyTarget = (playerTarget != null && playerTarget.isAlive) \n ? playerTarget \n : null; \n }
+
+### navalsuite\_legacy\NavalWingmanCommander\Patches\WingmanSquadronCommandPatch.cs  (1 missing, 22 lines)
+--L6 [class] internal static class WingmanSquadronCommandPatch {
+   prev: { | [HarmonyPatch(typeof(SquadronCommandAI), nameof(SquadronCommandAI.Tick), typeof(float))]
+   body: { \n [HarmonyPrefix] \n static bool Prefix(SquadronCommandAI __instance) \n { \n var owner = Traverse.Create(__instance).Field("squadronOwner").GetValue<ISquadronOwner>(); \n var ship = owner as Ship_Manager; \n if (ship == null || !WingmanManager.IsWingman(ship)) return true; \n  \n // 放行战斗机的拦截逻辑（确保僚机航母也有制空权） \n AccessTools.Method(typeof(SquadronCommandAI), "TickFighters").Invoke(__instance, null); \n  \n // 拦截其他逻辑（阻止自主起飞、阻止攻击机自主找目标） \n return false; \n } \n }
+
+### navalsuite\_legacy\NavalWingmanCommander\WingmanTicker.cs  (1 missing, 13 lines)
+--L5 [class] public class WingmanTicker : MonoBehaviour {
+   prev: namespace NavalWingmanCommander | {
+   body: { \n private void LateUpdate() \n { \n WingmanManager.Tick(); \n WingmanManager.Apply(); \n } \n }

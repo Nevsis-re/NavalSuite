@@ -1,0 +1,14 @@
+﻿# NaSFoundation mod 清单（可被启动器直接读写，也可手工编辑）
+id = suilt.navalsuite.tactics
+name = NavalSuite 战术与僚机
+version = 1.0
+author = nevsis
+description = F1~F4 接管友舰、RTS 中队 UI、20 中队、僚机指挥。
+dependencies = suilt.navalsuite.base, suilt.navalsuite.radar
+optionalDependencies = 
+conflicts = 
+assemblies = suilt.NavalSuite.Tactics.dll
+autoPatch = 0
+enabled = 1
+workshopId = 
+

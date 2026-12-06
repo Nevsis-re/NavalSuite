@@ -1,0 +1,229 @@
+
+### navalsuite\Modules\Weapons\LauncherAim.cs  (24 missing, 230 lines)
+--L31 [field] public Transform Node;
+   prev: private sealed class State | {
+--L32 [field] public Quaternion Rest;
+   prev: { | public Transform Node;
+--L33 [field] public bool AimRotate;
+   prev: public Transform Node; | public Quaternion Rest;
+--L34 [field] public bool AimYaw = true;
+   prev: public Quaternion Rest; | public bool AimRotate;
+--L35 [field] public bool AimPitch;
+   prev: public bool AimRotate; | public bool AimYaw = true;
+--L36 [field] public float YawSpeed = 20f;
+   prev: public bool AimYaw = true; | public bool AimPitch;
+--L37 [field] public float YawLimit = 60f;
+   prev: public bool AimPitch; | public float YawSpeed = 20f;
+--L38 [field] public float PitchSpeed = 15f;
+   prev: public float YawSpeed = 20f; | public float YawLimit = 60f;
+--L39 [field] public float PitchMin = -5f;
+   prev: public float YawLimit = 60f; | public float PitchSpeed = 15f;
+--L40 [field] public float PitchMax = 45f;
+   prev: public float PitchSpeed = 15f; | public float PitchMin = -5f;
+--L41 [field] public bool ReturnToRest = true;
+   prev: public float PitchMin = -5f; | public float PitchMax = 45f;
+--L42 [field] public float LastLaunch = -99f;
+   prev: public float PitchMax = 45f; | public bool ReturnToRest = true;
+--L43 [field] public bool Logged;
+   prev: public bool ReturnToRest = true; | public float LastLaunch = -99f;
+--L44 [field] public bool TargetLogged;
+   prev: public float LastLaunch = -99f; | public bool Logged;
+--L45 [field] public string Id;
+   prev: public bool Logged; | public bool TargetLogged;
+--L46 [field] public bool PitchKeySet;
+   prev: public bool TargetLogged; | public string Id;
+--L47 [field] public bool YawKeySet;
+   prev: public string Id; | public bool PitchKeySet;
+--L51 [field] public Vector3 TargetPos;
+   prev: // 寻目标很贵（两次 InverseTransformPoint + 找 lockShip/LockSquadron）， | // 而瞄准方向在 0.2 秒内几乎不变 —— 所以按 0.2 秒节流，四倍速下也不会翻倍。
+--L52 [field] public bool HasTarget;
+   prev: // 而瞄准方向在 0.2 秒内几乎不变 —— 所以按 0.2 秒节流，四倍速下也不会翻倍。 | public Vector3 TargetPos;
+--L53 [field] public float NextTargetAt;
+   prev: public Vector3 TargetPos; | public bool HasTarget;
+--L64 [method] public static void Clear() {
+   prev: /// <summary>寻目标的刷新间隔（秒）。瞄准方向 0.2 秒内几乎不变，没必要每个 FixedUpdate 都算。</summary> | private const float TargetRefresh = 0.2f;
+   body: { \n _states.Clear(); \n }
+--L117 [method] public static void MarkLaunched(Weapon_ASMLauncher inst) {
+   prev: } | }
+   body: { \n State st; \n if (inst != null && _states.TryGetValue(inst, out st)) st.LastLaunch = Time.time; \n }
+--L212 [class] internal static class LauncherAimTickPatch {
+   prev: // ---------------- 补丁 ---------------- | [HarmonyPatch(typeof(Weapon_ASMLauncher), "FixedUpdate")]
+   body: { \n private static void Postfix(Weapon_ASMLauncher __instance) \n { \n try { LauncherAim.Tick(__instance); } \n catch (Exception ex) { Suite.Log.LogWarning("[Launcher] 随动失败: " + ex.Message); } \n } \n }
+--L222 [class] internal static class LauncherAimLaunchPatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_ASMLauncher), "Launch")]
+   body: { \n private static void Postfix(Weapon_ASMLauncher __instance) \n { \n try { LauncherAim.MarkLaunched(__instance); } \n catch { } \n } \n }
+
+### navalsuite\Modules\Missiles\SalvoTracker.cs  (15 missing, 183 lines)
+--L15 [class] internal sealed class Round {
+   prev: public static class SalvoTracker | {
+   body: { \n public readonly HashSet<uint> NetIds = new HashSet<uint>(); \n public float Born; \n }
+--L17 [field] public readonly HashSet<uint> NetIds = new HashSet<uint>();
+   prev: internal sealed class Round | {
+--L18 [field] public float Born;
+   prev: { | public readonly HashSet<uint> NetIds = new HashSet<uint>();
+--L25 [field] public static string[] FireControlIds = new string[0];
+   prev: private static readonly Dictionary<Ship_Manager, Round> Current = new Dictionary<Ship_Manager, Round>(); | // 由 MissilesModule 从 missiles.txt 灌入
+--L26 [field] public static bool RequireFireControl = true;
+   prev: // 由 MissilesModule 从 missiles.txt 灌入 | public static string[] FireControlIds = new string[0];
+--L27 [field] public static float RoundTimeout = 90f;
+   prev: public static string[] FireControlIds = new string[0]; | public static bool RequireFireControl = true;
+--L31 [method] public static int MaxRounds(Ship_Manager ship) {
+   prev: // ---------------- 对外 ----------------
+   body: { \n if (FireControlIds == null || FireControlIds.Length == 0) return int.MaxValue; \n // 轮数 = 火控雷达「零件个数」（不是型号数）：同型雷达装 4 个就能同时打 4 轮 \n int n = PartIndex.CountAliveAll(ship, FireControlIds); \n if (n > 0) return n; \n return RequireFireControl ? 0 : 1; \n }
+--L40 [method] public static int ActiveCount(Ship_Manager ship) {
+   prev: return RequireFireControl ? 0 : 1; | }
+   body: { \n if (ship == null) return 0; \n List<Round> list; \n if (!Rounds.TryGetValue(ship, out list)) return 0; \n Cleanup(ship, list); \n return list.Count; \n }
+--L49 [method] public static bool CanLaunch(Weapon_ASMLauncher launcher) {
+   prev: return list.Count; | }
+   body: { \n if (launcher == null || launcher.moduleOwner == null) return false; \n var ship = launcher.moduleOwner; \n int max = MaxRounds(ship); \n if (max == int.MaxValue) return true; \n return ActiveCount(ship) < max; \n }
+--L58 [method] public static void BeginSalvo(Weapon_ASMLauncher launcher) {
+   prev: return ActiveCount(ship) < max; | }
+   body: { \n if (launcher == null || launcher.moduleOwner == null) return; \n var ship = launcher.moduleOwner; \n var list = GetList(ship); \n  \n Round old; \n if (Current.TryGetValue(ship, out old) && old.NetIds.Count == 0) list.Remove(old); \n  \n var r = new Round { Born = Time.time }; \n list.Add(r); \n Current[ship] = r; \n }
+--L88 [method] public static void RecordLaunch(LauncherTube tube, Weapon_GenericMissile missile) {
+   prev: if (Current.TryGetValue(ship, out cur) && cur == last) Current.Remove(ship); | }
+   body: { \n if (tube == null || tube.launcher == null) return; \n var ship = tube.launcher.moduleOwner; \n if (ship == null) return; \n if (missile == null || missile.netId == 0) return; \n  \n Round r; \n if (!Current.TryGetValue(ship, out r)) \n { \n // 网络乱序/外部调用导致没有当前轮次 → 自建一个兜底轮次 \n r = new Round { Born = Time.time }; \n GetList(ship).Add(r); \n Current[ship] = r; \n }
+--L106 [method] public static void NotifyResolved(Weapon_GenericMissile missile) {
+   prev: r.NetIds.Add(missile.netId); | }
+   body: { \n if (missile == null || missile.netId == 0) return; \n uint id = missile.netId; \n  \n foreach (var kv in Rounds) \n { \n var list = kv.Value; \n for (int i = list.Count - 1; i >= 0; i--) \n { \n if (list[i].NetIds.Remove(id) && list[i].NetIds.Count == 0) list.RemoveAt(i); \n } \n } \n }
+--L121 [method] public static void Reload() {
+   prev: } | }
+   body: { \n Rounds.Clear(); \n Current.Clear(); \n }
+--L159 [method] internal static bool IsSpawned(uint netId) {
+   prev: } | }
+   body: { \n try \n { \n NetworkIdentity id; \n if (NetworkClient.spawned != null && NetworkClient.spawned.TryGetValue(netId, out id) && id != null) return true; \n if (NetworkServer.spawned != null && NetworkServer.spawned.TryGetValue(netId, out id) && id != null) return true; \n } \n catch { } \n return false; \n }
+--L171 [method] internal static GameObject SpawnedObject(uint netId) {
+   prev: return false; | }
+   body: { \n try \n { \n NetworkIdentity id; \n if (NetworkClient.spawned != null && NetworkClient.spawned.TryGetValue(netId, out id) && id != null) return id.gameObject; \n if (NetworkServer.spawned != null && NetworkServer.spawned.TryGetValue(netId, out id) && id != null) return id.gameObject; \n } \n catch { } \n return null; \n }
+
+### navalsuite\Modules\Weapons\WeaponsModule.cs  (15 missing, 235 lines)
+--L14 [property] public string Name { get { return "武器数值覆盖"; } }
+   prev: public sealed class WeaponsModule : ISuiteModule | {
+   body: public string Name { get { return "武器数值覆盖"; } }
+--L15 [property] public int Order { get { return 10; } }
+   prev: { | public string Name { get { return "武器数值覆盖"; } }
+   body: public int Order { get { return 10; } }
+--L17 [field] internal static CfgTable Cfg;
+   prev: public string Name { get { return "武器数值覆盖"; } } | public int Order { get { return 10; } }
+--L39 [method] public void Initialize() {
+   prev: // 深弹字段（真实字段名：MuzzleSpeed / ReloadTime / Caliber / SpreadXDegs / SpreadYDegs / MaxDepth / SinkingSpeed） | private static readonly string[] DepthChargeProps = { "MuzzleSpeed", "ReloadTime", "Caliber", "SpreadXDegs", "SpreadYDegs", "MaxDepth", "SinkingSpeed", "RandomDepthRange" };
+   body: { \n Cfg = Tables.Get(Tables.Weapons); \n Suite.Log.LogInfo("[NavalSuite] 武器覆盖表: " + (Cfg == null ? 0 : Cfg.Count) + " 条，按零件 ID 生效（F5 重载）"); \n // 弹药量系统同属「武器」dll，一起初始化（Core 不再硬引用本程序集） \n try { AmmoMagazine.Init(); } \n catch (System.Exception ex) { Suite.Log.LogError("[NavalSuite] AmmoMagazine.Init 失败: " + ex.Message); } \n }
+--L48 [method] public void OnReload() {
+   prev: catch (System.Exception ex) { Suite.Log.LogError("[NavalSuite] AmmoMagazine.Init 失败: " + ex.Message); } | }
+   body: { \n Cfg = Tables.Get(Tables.Weapons); \n LauncherReload.Clear(); \n LauncherAim.Clear(); \n ReapplyAll(); \n try { AmmoMagazine.OnReload(); } \n catch (System.Exception ex) { Suite.Log.LogError("[NavalSuite] AmmoMagazine.OnReload 失败: " + ex.Message); } \n }
+--L82 [method] public static void ApplyLauncher(Weapon_ASMLauncher inst) {
+   prev: // ---------------- 应用覆盖 ----------------
+   body: { \n if (inst == null) return; \n string id = IdOf(inst.gameObject); \n if (id == null) return; \n  \n for (int i = 0; i < LauncherProps.Length; i++) \n { \n string p = LauncherProps[i]; \n if (!Cfg.Has(id, p)) continue; \n FieldRef.Set(inst, p, Cfg.GetFloat(id, p, 0f)); \n } \n  \n // 发射角：任一角度被配置就整体重写 targetFinalRotation，避免只改一半 \n bool anyRot = Cfg.Has(id, "animYaw") || Cfg.Has(id, "animPitch") || Cfg.Has(id, "animRoll");
+--L114 [method] public static void ApplyTurret(Weapon_Turrent inst) {
+   prev: NavalSuite.Modules.Data.WikiDefaults.ApplyLauncher(inst, id, Cfg.Has(id, "missileMaxRange")); | }
+   body: { \n if (inst == null) return; \n string id = IdOf(inst.gameObject); \n if (id == null) return; \n for (int i = 0; i < TurretProps.Length; i++) \n { \n string p = TurretProps[i]; \n if (!Cfg.Has(id, p)) continue; \n float v = Cfg.GetFloat(id, p, 0f); \n // 新版游戏里舰炮 maxRange 是只读属性（getter = lowArcRange / highArcMaxRange），不是字段， \n // FieldRef 找不到；走 GameCompat 写底层字段，保证新旧版本都能改射程。 \n if (p == "maxRange") GameCompat.SetTurretMaxRange(inst, v); \n else FieldRef.Set(inst, p, v); \n }
+--L133 [method] public static void ApplyTorpedo(Weapon_Torpedo inst) {
+   prev: NavalSuite.Modules.Data.WikiDefaults.ApplyTurret(inst, id, Cfg.Has(id, "maxRange")); | }
+   body: { \n if (inst == null) return; \n string id = IdOf(inst.gameObject); \n if (id == null) return; \n for (int i = 0; i < TorpedoProps.Length; i++) \n { \n string p = TorpedoProps[i]; \n if (!Cfg.Has(id, p)) continue; \n FieldRef.Set(inst, p, Cfg.GetFloat(id, p, 0f)); \n } \n // 旧表写的是 reloadTime，游戏字段叫 loadTime（Weapon_Torpedo.loadTime 是 public 字段，直接赋值） \n if (!Cfg.Has(id, "loadTime") && Cfg.Has(id, "reloadTime")) \n inst.loadTime = Cfg.GetFloat(id, "reloadTime", 0f); \n }
+--L149 [method] public static void ApplyDepthCharge(DepthChargeLauncher inst) {
+   prev: inst.loadTime = Cfg.GetFloat(id, "reloadTime", 0f); | }
+   body: { \n if (inst == null) return; \n string id = IdOf(inst.gameObject); \n if (id == null) return; \n for (int i = 0; i < DepthChargeProps.Length; i++) \n { \n string p = DepthChargeProps[i]; \n if (!Cfg.Has(id, p)) continue; \n FieldRef.Set(inst, p, Cfg.GetFloat(id, p, 0f)); \n } \n // 旧表沿用导弹/舰炮的命名字段，转成深弹的真实字段（MuzzleSpeed 是 public 字段） \n if (!Cfg.Has(id, "MuzzleSpeed") && Cfg.Has(id, "EngineMuzzleSpeed")) \n inst.MuzzleSpeed = Cfg.GetFloat(id, "EngineMuzzleSpeed", 0f); \n }
+--L195 [class] internal static class LauncherAwakePatch {
+   prev: // ---------------- 补丁 ---------------- | [HarmonyPatch(typeof(Weapon_ASMLauncher), "Awake")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_ASMLauncher __instance) { WeaponsModule.ApplyLauncher(__instance); } \n }
+--L202 [class] internal static class LauncherInitPatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_ASMLauncher), "InitializeMissileLauncher")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_ASMLauncher __instance) { WeaponsModule.ApplyLauncher(__instance); } \n }
+--L209 [class] internal static class TurretAwakePatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_Turrent), "Awake")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_Turrent __instance) { WeaponsModule.ApplyTurret(__instance); } \n }
+--L216 [class] internal static class TurretInitPatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_Turrent), "InitializeTurret")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_Turrent __instance) { WeaponsModule.ApplyTurret(__instance); } \n }
+--L223 [class] internal static class TorpedoAwakePatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_Torpedo), "Start")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_Torpedo __instance) { WeaponsModule.ApplyTorpedo(__instance); } \n }
+--L230 [class] internal static class DepthChargeAwakePatch {
+   prev: } | [HarmonyPatch(typeof(DepthChargeLauncher), "Awake")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(DepthChargeLauncher __instance) { WeaponsModule.ApplyDepthCharge(__instance); } \n }
+
+### navalsuite\Modules\Missiles\MissilesModule.cs  (12 missing, 87 lines)
+--L16 [property] public string Name { get { return "导弹机制"; } }
+   prev: public sealed class MissilesModule : ISuiteModule | {
+   body: public string Name { get { return "导弹机制"; } }
+--L17 [property] public int Order { get { return 20; } }
+   prev: { | public string Name { get { return "导弹机制"; } }
+   body: public int Order { get { return 20; } }
+--L19 [field] internal static CfgTable Cfg;
+   prev: public string Name { get { return "导弹机制"; } } | public int Order { get { return 20; } }
+--L21 [field] internal static bool SalvoFire = true;
+   prev: internal static CfgTable Cfg;
+--L22 [field] internal static bool RateLimit = true;
+   prev: internal static CfgTable Cfg; | internal static bool SalvoFire = true;
+--L23 [field] internal static bool DynamicInterception = true;
+   prev: internal static bool SalvoFire = true; | internal static bool RateLimit = true;
+--L24 [field] internal static float SpeedPenaltyBase = 340f;
+   prev: internal static bool RateLimit = true; | internal static bool DynamicInterception = true;
+--L25 [field] internal static float MinInterceptionRate = 0.5f;
+   prev: internal static bool DynamicInterception = true; | internal static float SpeedPenaltyBase = 340f;
+--L26 [field] internal static float AntiFlyObjectInterval = 0.25f;
+   prev: internal static float SpeedPenaltyBase = 340f; | internal static float MinInterceptionRate = 0.5f;
+--L27 [field] internal static bool SelfHitIgnore = true;
+   prev: internal static float MinInterceptionRate = 0.5f; | internal static float AntiFlyObjectInterval = 0.25f;
+   body: { \n Cfg = Tables.Get(Tables.Missiles); \n SeedDefaults(); \n Read(); \n Suite.Log.LogInfo("[NavalSuite] 导弹机制: 齐射=" + (SalvoFire ? "开" : "关") \n + " 限速=" + (RateLimit ? "开" : "关") \n + " 火控雷达=" + (SalvoTracker.FireControlIds == null ? 0 : SalvoTracker.FireControlIds.Length) + " 个" \n + " 动态拦截=" + (DynamicInterception ? "开" : "关") \n + " 反舰扫描间隔=" + AntiFlyObjectInterval + "s"); \n }
+--L29 [method] public void Initialize() {
+   prev: internal static float AntiFlyObjectInterval = 0.25f; | internal static bool SelfHitIgnore = true;
+   body: { \n Cfg = Tables.Get(Tables.Missiles); \n SeedDefaults(); \n Read(); \n Suite.Log.LogInfo("[NavalSuite] 导弹机制: 齐射=" + (SalvoFire ? "开" : "关") \n + " 限速=" + (RateLimit ? "开" : "关") \n + " 火控雷达=" + (SalvoTracker.FireControlIds == null ? 0 : SalvoTracker.FireControlIds.Length) + " 个" \n + " 动态拦截=" + (DynamicInterception ? "开" : "关") \n + " 反舰扫描间隔=" + AntiFlyObjectInterval + "s"); \n }
+--L41 [method] public void OnReload() {
+   prev: + " 反舰扫描间隔=" + AntiFlyObjectInterval + "s"); | }
+   body: { \n Cfg = Tables.Get(Tables.Missiles); \n Read(); \n SalvoTracker.Reload(); \n }
+
+### navalsuite\Modules\Weapons\AmmoMagazine.cs  (12 missing, 322 lines)
+--L22 [field] internal static bool Enabled = true;
+   prev: internal static class AmmoMagazine | {
+--L39 [method] internal static void Init() {
+   prev: private static readonly Dictionary<int, float> _frac = new Dictionary<int, float>(); | private static readonly HashSet<int> _emptyNoted = new HashSet<int>();
+   body: { \n try \n { \n CfgTable world = Tables.Get(Tables.World); \n if (world != null) \n { \n Enabled = world.GetBool("global", "ammoMagazineEnabled", true); \n world.SetDefault("global", "ammoMagazineEnabled", "1", \n "弹药量系统：1=舰炮/防空炮/近防炮/鱼雷有备弹、打空不能开火（只有供应舰 2995~2997 能补）；0=关掉，回到原版无限弹药"); \n } \n _cap.Clear(); \n _remain.Clear(); \n _frac.Clear(); \n _emptyNoted.Clear();
+--L63 [method] internal static void OnReload() {
+   prev: } | }
+   body: { \n _cap.Clear(); \n _remain.Clear(); \n _frac.Clear(); \n _emptyNoted.Clear(); \n try \n { \n CfgTable world = Tables.Get(Tables.World); \n if (world != null) Enabled = world.GetBool("global", "ammoMagazineEnabled", true); \n } \n catch { } \n Suite.Log.LogInfo("[弹药] 配置重载，弹仓数据已清空（重新按武器参数计算）"); \n }
+--L153 [method] internal static int CapacityOfPublic(Component c) { return Capacity(c); }
+   prev: // ------------------------------------------------------------------ 查询 / 消耗
+   body: internal static int CapacityOfPublic(Component c) { return Capacity(c); }
+--L155 [method] internal static int Remaining(Component c) {
+   prev: internal static int CapacityOfPublic(Component c) { return Capacity(c); }
+   body: { \n if (c == null) return 0; \n int key = c.GetInstanceID(); \n Capacity(c); \n int v; \n return _remain.TryGetValue(key, out v) ? v : 0; \n }
+--L164 [method] internal static bool IsEmpty(Component c) {
+   prev: return _remain.TryGetValue(key, out v) ? v : 0; | }
+   body: { \n if (!Enabled || c == null) return false; \n return Remaining(c) <= 0; \n }
+--L170 [method] internal static bool ConsumeOne(Component c) {
+   prev: return Remaining(c) <= 0; | }
+   body: { \n if (!Enabled || c == null) return true; \n int key = c.GetInstanceID(); \n Capacity(c); \n int v; \n if (!_remain.TryGetValue(key, out v) || v <= 0) return false; \n _remain[key] = v - 1; \n if (v - 1 == 0) Suite.Log.LogInfo("[弹药] " + c.gameObject.name + " 打空了（" + Capacity(c) + " 发）"); \n return true; \n }
+--L200 [method] internal static void NoteEmpty(Component c) {
+   prev: _frac[key] = frac; | }
+   body: { \n if (c == null) return; \n int key = c.GetInstanceID(); \n if (!_emptyNoted.Add(key)) return; \n Suite.Log.LogInfo("[弹药] " + c.gameObject.name + " 没有备弹了，停止开火（需要供应舰 2995~2997 靠近补给）"); \n }
+--L268 [class] internal static class TurretAmmoBlockPatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_Turrent), "get_CanFire")]
+   body: { \n private static bool Prefix(Weapon_Turrent __instance, ref bool __result) \n { \n if (!AmmoMagazine.Enabled) return true; \n if (!AmmoMagazine.IsEmpty(__instance)) return true; \n AmmoMagazine.NoteEmpty(__instance); \n __result = false; \n return false; \n } \n }
+--L281 [class] internal static class TurretAmmoConsumePatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_Turrent), "Fire")]
+   body: { \n private static void Postfix(Weapon_Turrent __instance, int __result) \n { \n if (AmmoMagazine.Enabled && __result == 1) AmmoMagazine.ConsumeOne(__instance); \n } \n }
+--L290 [class] internal static class TorpedoAmmoPatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_Torpedo), "Fire")]
+   body: { \n private static bool Prefix(Weapon_Torpedo __instance, ref int __result) \n { \n if (!AmmoMagazine.Enabled) return true; \n if (!AmmoMagazine.IsEmpty(__instance)) return true; \n AmmoMagazine.NoteEmpty(__instance); \n __result = 0; \n return false; \n } \n  \n private static void Postfix(Weapon_Torpedo __instance, int __result) \n { \n if (AmmoMagazine.Enabled && __result == 1) AmmoMagazine.ConsumeOne(__instance); \n }
+--L308 [class] internal static class AntiAirAmmoPatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_AntiAirGun), "DamageTarget")]
+   body: { \n private static bool Prefix(Weapon_AntiAirGun __instance) \n { \n if (!AmmoMagazine.Enabled) return true; \n if (AmmoMagazine.IsEmpty(__instance)) \n { \n AmmoMagazine.NoteEmpty(__instance); \n return false; \n } \n AmmoMagazine.ConsumeFractional(__instance); \n return true; \n } \n }
+
+### navalsuite\Modules\Weapons\LauncherReload.cs  (3 missing, 94 lines)
+--L22 [method] public static void Apply(Weapon_ASMLauncher inst, string id) {
+   prev: // 每根管子当前还剩几发才进装填 | private static readonly Dictionary<LauncherTube, int> _left = new Dictionary<LauncherTube, int>();
+   body: { \n if (inst == null || id == null || WeaponsModule.Cfg == null) return; \n  \n float reload = WeaponsModule.Cfg.GetFloat(id, "tubeReloadTime", -1f); \n int perLoad = WeaponsModule.Cfg.GetInt(id, "shotsPerLoad", 1); \n  \n if (perLoad < 1) perLoad = 1; \n _perLoad[inst] = perLoad; \n  \n LauncherTube[] tubes = inst.tubes; \n if (tubes == null) return; \n  \n for (int i = 0; i < tubes.Length; i++) \n {
+--L71 [method] public static void Clear() {
+   prev: } | }
+   body: { \n _perLoad.Clear(); \n _left.Clear(); \n }
+--L79 [class] internal static class LauncherReloadPatch {
+   prev: } | [HarmonyPatch(typeof(Weapon_ASMLauncher), "Launch")]
+   body: { \n [HarmonyPostfix] \n static void Postfix(Weapon_ASMLauncher __instance, LauncherTube tube) \n { \n try \n { \n LauncherReload.OnLaunched(__instance, tube); \n } \n catch (System.Exception ex) \n { \n Suite.Log.LogWarning("[Weapons] 装填控制失败: " + ex.Message); \n } \n } \n }
+
+### navalsuite\Modules\Weapons\PartInfoExtra.cs  (2 missing, 110 lines)
+--L49 [method] public static void Append(UI_PartInfo ui, PartAttribute part) {
+   prev: return (meters / 1000f).ToString("0.##"); | }
+   body: { \n if (ui == null || part == null) return; \n  \n string id = PartIndex.IdStr(part); \n if (string.IsNullOrEmpty(id)) return; \n  \n CfgTable cfg = WeaponsModule.Cfg; \n if (cfg != null) \n { \n if (cfg.Has(id, "minRange")) \n { \n float v = cfg.GetFloat(id, "minRange", 0f); \n if (v > 0f) Add(ui, "最小射程", Km(v), "km"); \n }
+--L102 [class] internal static class PartInfoExtraPatch {
+   prev: } | [HarmonyPatch(typeof(UI_PartInfo), "InitProperties")]
+   body: { \n private static void Postfix(UI_PartInfo __instance, PartAttribute __0) \n { \n try { PartInfoExtra.Append(__instance, __0); } \n catch (Exception ex) { Suite.Log.LogWarning("[PartInfo] 追加数据失败: " + ex.Message); } \n } \n }

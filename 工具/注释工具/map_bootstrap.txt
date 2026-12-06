@@ -1,0 +1,28 @@
+@@ navalsuite\Bootstrap\AutoPilot.cs
+自动测试配置目录。
+自动测试命令文件路径。
+自动测试输出文件路径。
+自动测试完成标记文件路径。
+原始命令行。
+命令动词。
+命令参数。
+执行前的延迟（秒）。
+轮询命令文件并执行步骤。
+
+@@ navalsuite\Bootstrap\PanelDrag.cs
+被拖动的面板。
+拖动结束回调。
+记录拖动起点。
+按鼠标位移移动面板。
+拖动结束并回报位置。
+
+@@ navalsuite\Bootstrap\DockToolPanel.cs
+在船坞内处理热键与面板显示。
+是否有原版模态面板打开。
+刷新已选数量文本。
+刷新画质文本。
+
+@@ navalsuite\Bootstrap\UiProbe.cs
+探针是否开启。
+处理探针热键。
+绘制探针覆盖层。

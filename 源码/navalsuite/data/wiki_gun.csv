@@ -1,0 +1,15 @@
+model,category,range_km,intercept_pct,ammo,rate_rpm,caliber_mm,source
+密集阵近防系统,ciws,5,70,989,4500,20,https://wapbaike.baidu.com/item/%E5%AF%86%E9%9B%86%E9%98%B5%E8%BF%91%E9%98%B2%E7%B3%BB%E7%BB%9F
+奥托·梅莱拉76mm舰炮,gun,20,,,120,76,https://wapbaike.baidu.com/item/%E5%A5%A5%E6%89%98%C2%B7%E6%A2%85%E8%8E%B1%E6%8B%8976mm%E8%88%B0%E7%82%AE
+AK-630,ciws,4,,,5000,30,https://wapbaike.baidu.com/item/AK630/7387266
+AK-130舰炮,gun,29.5,,180,90,130,https://wapbaike.baidu.com/item/AK-130%E8%88%B0%E7%82%AE
+MK45舰炮,gun,24.1,,680,20,127,https://wapbaike.baidu.com/item/Mk45%E8%88%B0%E7%82%AE
+1130近防炮,ciws,,96,,11000,30,https://wapbaike.baidu.com/item/H%2FPJ-11%E5%9E%8B11%E7%AE%A130%E6%AF%AB%E7%B1%B3%E8%88%B0%E7%82%AE/56930727
+730近防炮,ciws,3,,640,5800,30,https://wapbaike.baidu.com/item/730%E5%9E%8B30%E6%AF%AB%E7%B1%B3%E8%BF%91%E9%98%B2%E7%82%AE%E7%B3%BB%E7%BB%9F/3528486
+守门员近迫武器系统,ciws,,,,,30,https://wapbaike.baidu.com/item/%E5%AE%88%E9%97%A8%E5%91%98%E8%BF%91%E8%BF%AB%E6%AD%A6%E5%99%A8%E7%B3%BB%E7%BB%9F
+卡什坦近防系统,ciws,4,,2000,10000,30,https://wapbaike.baidu.com/item/%E5%8D%A1%E4%BB%80%E5%9D%A6/6499911
+H/PJ38型单管130毫米舰炮,gun,30,,,40,130,https://wapbaike.baidu.com/item/H%2FPJ38%E5%9E%8B%E5%8D%95%E7%AE%A1130%E6%AF%AB%E7%B1%B3%E8%88%B0%E7%82%AE/20469749
+奥托127毫米舰炮,gun,23.68,,,35,127,https://wapbaike.baidu.com/item/%E5%A5%A5%E6%89%98127%E6%AF%AB%E7%B1%B3%E8%88%B0%E7%82%AE
+博福斯40毫米高射炮,aa,,,,,40,https://wapbaike.baidu.com/item/%E6%B3%A2%E4%BD%9B%E6%96%AF40%E6%AF%AB%E7%B1%B3%E9%AB%98%E5%B0%84%E7%82%AE/6161379
+RIM-116海拉姆,ciws,9.6,,21,,127,https://wapbaike.baidu.com/item/RIM-116
+海麻雀RIM-7M,ciws,22.23,,,,,https://wapbaike.baidu.com/item/%E5%8C%97%E7%BA%A6%E8%BD%BB%E5%9E%8BRIM-7M%E2%80%9C%E6%B5%B7%E9%BA%BB%E9%9B%80%E2%80%9D%E8%88%B0%E7%A9%BA%E5%AF%BC%E5%BC%B9/10546316

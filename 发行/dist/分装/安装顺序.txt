@@ -1,0 +1,14 @@
+﻿NavalSuite 分装 V1.0-nevsis(34) — 安装顺序
+================================
+0. 前置：BepInEx 5.4.23.6 x64（01 的启动器可自动装）
+1. 01_启动器          解压即用，不写游戏目录
+2. 02_框架            覆盖到游戏根目录 → BepInEx\plugins\NaSFoundation.dll
+3. 03_插件            按需逐个装（每个 zip 独立）→ 解压到游戏根目录（内含 BepInEx\NaSMods\<id>\）
+   最低组合：navalsuite.base + navalsuite.entry
+   推荐全装：base + entry + radar + weapons + air + builder + perf + tactics（+ rgblight）
+4. 04_配置表          复制 config-example\NavalSuite → BepInEx\config\NavalSuite
+5. 05_编辑器          可选，复制到游戏根目录后双击 配置表编辑器.cmd
+6. 06_可选_fa18       可选
+7. 07_源码            仅供查阅/自行编译，不装进游戏
+
+每个包都可以单独安装、单独卸载，互不覆盖对方文件。

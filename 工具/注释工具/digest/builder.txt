@@ -1,0 +1,200 @@
+
+### navalsuite\Modules\Builder\ColoredModel.cs  (22 missing, 1024 lines)
+--L38 [field] internal const string FolderName = "colormodel";
+   prev: private const string ModelRootName = "NavalSuite 彩模"; | private const string FilesSuffix = ".navalsuite_files";
+--L39 [field] internal const string FileName = "model.obj";
+   prev: private const string FilesSuffix = ".navalsuite_files"; | internal const string FolderName = "colormodel";
+--L86 [method] internal static void Init() {
+   prev: private static int _vertCount; | private static int _triCount;
+   body: { \n // 彩模属于「船坞」dll，额外存档写在「航空」dll —— 两个 dll 不能互相引用， \n // 所以通过 Core 的扩展槽注册，ExtraSave 写档时会回调本模块。 \n NavalSuite.ExtraSaveExtensions.Register(new ExtraSaveHook()); \n LogInfo("彩模导入工具已加载：船坞里按 " + Hotkey + " 打开面板，把建模软件里画好材质的 OBJ 导回游戏。"); \n }
+--L108 [property] internal static bool HasModel { get { return _root != null && !string.IsNullOrEmpty(_sourceObj); } }
+   prev: } | }
+   body: internal static bool HasModel { get { return _root != null && !string.IsNullOrEmpty(_sourceObj); } }
+--L109 [property] internal static string SourceObj { get { return _sourceObj; } }
+   prev: } | internal static bool HasModel { get { return _root != null && !string.IsNullOrEmpty(_sourceObj); } }
+   body: internal static string SourceObj { get { return _sourceObj; } }
+--L121 [method] internal static void Tick() {
+   prev: _rectInit = false; | }
+   body: { \n if (!_hotkeyWarned) \n { \n _hotkeyWarned = true; \n if (Hotkey == KeyCode.None) LogWarn("热键未设置，只能从代码调用。"); \n } \n  \n Builder_Camera bc = Builder_Camera.instance; \n bool inDock = bc != null && bc.parent != null; \n  \n try \n { \n if (inDock && Input.GetKeyDown(Hotkey)) \n {
+--L192 [method] internal static void DrawGui() {
+   prev: // ------------------------------------------------------------------ 面板
+   body: { \n Builder_Camera bc = Builder_Camera.instance; \n if (bc == null || bc.parent == null) { CloseUi(); return; } \n if (!_enabled) { CloseUi(); return; } \n if (NavalSuite.DockModal.Open()) { if (_panel != null) _panel.SetVisible(false); return; } \n if (_panel == null) BuildUi(); \n if (_panel == null) return; \n _panel.SetVisible(true); \n RefreshUi(); \n  \n if (_browseDir != null) DrawBrowser(); \n }
+--L363 [field] internal string Name;
+   prev: private sealed class MtlDef | {
+--L364 [field] internal Color Kd = new Color(0.8f, 0.8f, 0.8f, 1f);
+   prev: { | internal string Name;
+--L365 [field] internal Color Ks = new Color(0.05f, 0.05f, 0.05f, 1f);
+   prev: internal string Name; | internal Color Kd = new Color(0.8f, 0.8f, 0.8f, 1f);
+--L366 [field] internal float Ns = 20f;
+   prev: internal Color Kd = new Color(0.8f, 0.8f, 0.8f, 1f); | internal Color Ks = new Color(0.05f, 0.05f, 0.05f, 1f);
+--L367 [field] internal float Alpha = 1f;
+   prev: internal Color Ks = new Color(0.05f, 0.05f, 0.05f, 1f); | internal float Ns = 20f;
+--L368 [field] internal string MapKd;
+   prev: internal float Ns = 20f; | internal float Alpha = 1f;
+--L369 [field] internal string MapBump;
+   prev: internal float Alpha = 1f; | internal string MapKd;
+--L370 [field] internal string MapKs;
+   prev: internal string MapKd; | internal string MapBump;
+--L375 [field] internal string Material;
+   prev: private sealed class SubMesh | {
+--L376 [field] internal readonly List<Vector3> Verts = new List<Vector3>();
+   prev: { | internal string Material;
+--L377 [field] internal readonly List<Vector3> Normals = new List<Vector3>();
+   prev: internal string Material; | internal readonly List<Vector3> Verts = new List<Vector3>();
+--L378 [field] internal readonly List<Vector2> Uvs = new List<Vector2>();
+   prev: internal readonly List<Vector3> Verts = new List<Vector3>(); | internal readonly List<Vector3> Normals = new List<Vector3>();
+--L379 [field] internal readonly List<int> Tris = new List<int>();
+   prev: internal readonly List<Vector3> Normals = new List<Vector3>(); | internal readonly List<Vector2> Uvs = new List<Vector2>();
+--L380 [field] internal bool HasNormals = true;
+   prev: internal readonly List<Vector2> Uvs = new List<Vector2>(); | internal readonly List<int> Tris = new List<int>();
+--L381 [field] internal bool HasUvs = true;
+   prev: internal readonly List<int> Tris = new List<int>(); | internal bool HasNormals = true;
+
+### navalsuite\Modules\Builder\ConvexGeom.cs  (14 missing, 797 lines)
+--L10 [field] internal Vector3 N;
+   prev: internal struct HPlane | {
+--L11 [field] internal float D;
+   prev: { | internal Vector3 N;
+   body: { \n N = n; \n D = d; \n }
+--L13 [method] internal HPlane(Vector3 n, float d) {
+   prev: internal Vector3 N; | internal float D;
+   body: { \n N = n; \n D = d; \n }
+--L19 [method] internal float Eval(Vector3 p) {
+   prev: D = d; | }
+   body: { \n return N.x * p.x + N.y * p.y + N.z * p.z + D; \n }
+--L24 [method] internal HPlane Flipped() {
+   prev: return N.x * p.x + N.y * p.y + N.z * p.z + D; | }
+   body: { \n return new HPlane(-N, -D); \n }
+--L80 [method] internal static float SignedVolume(Vector3[] c) {
+   prev: // 体积 / 有向体积 | // ------------------------------------------------------------------
+   body: { \n if (c == null || c.Length != 8) return 0f; \n float sum = 0f; \n for (int i = 0; i < Tris.Length; i++) \n { \n Vector3 a = c[Tris[i][0]]; \n Vector3 b = c[Tris[i][1]]; \n Vector3 d = c[Tris[i][2]]; \n sum += Vector3.Dot(a, Vector3.Cross(b, d)); \n } \n return sum / 6f; \n }
+--L94 [method] internal static float Volume(Vector3[] c) {
+   prev: return sum / 6f; | }
+   body: { \n return Mathf.Abs(SignedVolume(c)); \n }
+--L103 [method] internal static List<HPlane> PlanesFromCorners(Vector3[] c) {
+   prev: // 角点 -> 半空间 / 顶点 / 面 | // ------------------------------------------------------------------
+   body: { \n var planes = new List<HPlane>(6); \n if (c == null || c.Length != 8) return planes; \n Vector3 centroid = Vector3.zero; \n for (int i = 0; i < 8; i++) centroid += c[i]; \n centroid /= 8f; \n  \n for (int f = 0; f < Faces.Length; f++) \n { \n int[] idx = Faces[f]; \n Vector3 p0 = c[idx[0]]; \n Vector3 p1 = c[idx[1]]; \n Vector3 p2 = c[idx[2]]; \n Vector3 p3 = c[idx[3]];
+--L142 [method] internal static bool AddUnique(List<Vector3> list, Vector3 p) {
+   prev: return true; | }
+   body: { \n for (int i = 0; i < list.Count; i++) \n { \n if ((list[i] - p).sqrMagnitude <= Tol * Tol) return false; \n } \n list.Add(p); \n return true; \n }
+--L165 [method] internal static List<Vector3> VerticesOf(List<HPlane> planes) {
+   prev: return true; | }
+   body: { \n var list = new List<Vector3>(16); \n int n = planes.Count; \n for (int i = 0; i < n; i++) \n { \n for (int j = i + 1; j < n; j++) \n { \n for (int k = j + 1; k < n; k++) \n { \n Vector3 p; \n if (!Intersect3(planes[i], planes[j], planes[k], out p)) continue; \n bool inside = true; \n for (int q = 0; q < n; q++) \n {
+--L259 [method] internal static bool MapToBlock(List<Vector3> v, List<List<int>> faces, out Vector3[] corners) {
+   prev: // 顶点/面 -> 8 角点块 | // ------------------------------------------------------------------
+   body: { \n corners = null; \n if (v == null || faces == null) return false; \n  \n var fs = new List<List<int>>(); \n for (int i = 0; i < faces.Count; i++) \n { \n if (faces[i] != null && faces[i].Count >= 3) fs.Add(faces[i]); \n } \n  \n if (v.Count == 8) return MapHexa(v, fs, out corners); \n if (v.Count == 6) return MapPrism(v, fs, out corners); \n if (v.Count == 5) return MapPyramid(v, fs, out corners); \n if (v.Count == 4) return MapTetra(v, fs, out corners);
+--L532 [method] internal static List<Vector3[]> Decompose(List<Vector3> verts, List<List<int>> faces) {
+   prev: // 分解 | // ------------------------------------------------------------------
+   body: { \n var result = new List<Vector3[]>(); \n Vector3[] single; \n if (MapToBlock(verts, faces, out single) && Volume(single) > MinVolume) \n { \n result.Add(single); \n return result; \n } \n return Tetrahedralize(verts, faces); \n }
+--L673 [field] internal List<Vector3> V;
+   prev: private sealed class Poly | {
+--L674 [field] internal List<List<int>> F;
+   prev: { | internal List<Vector3> V;
+
+### navalsuite\Modules\Builder\WhiteModelExport.cs  (12 missing, 881 lines)
+--L86 [method] internal static void Init() {
+   prev: private static bool _pendingOpenFolder; | private static bool _hotkeyWarned;
+   body: { \n LogInfo("白模导出工具已加载：船坞里按 " + Hotkey + " 打开面板；默认只导出船体、排除体积<1、导出到「下载」并加密成 .nsobj。"); \n }
+--L101 [method] internal static void Tick() {
+   prev: _rectInit = false; | }
+   body: { \n // 热键：只在船坞里生效，避免战斗/菜单里误触 \n if (!_hotkeyWarned) \n { \n _hotkeyWarned = true; \n if (Hotkey == KeyCode.None) LogWarn("热键未设置，只能从代码调用。"); \n } \n  \n try \n { \n Builder_Camera bc = Builder_Camera.instance; \n bool inDock = bc != null && bc.parent != null; \n if (!inDock) return; \n 
+--L144 [method] internal static void DrawGui() {
+   prev: // ------------------------------------------------------------------ 面板
+   body: { \n Builder_Camera bc = Builder_Camera.instance; \n if (bc == null || bc.parent == null) { CloseUi(); return; } \n if (!_enabled) { CloseUi(); return; } \n if (NavalSuite.DockModal.Open()) { if (_panel != null) _panel.SetVisible(false); return; } \n if (_panel == null) BuildUi(); \n if (_panel == null) return; \n _panel.SetVisible(true); \n RefreshUi(); \n  \n if (_pendingOpenFolder) \n { \n _pendingOpenFolder = false; \n try { OpenFolder(); }
+--L239 [method] internal GUIColorScope(Color c) { _old = GUI.color; GUI.color = c; }
+   prev: { | private readonly Color _old;
+   body: internal GUIColorScope(Color c) { _old = GUI.color; GUI.color = c; }
+--L240 [method] public void Dispose() { GUI.color = _old; }
+   prev: private readonly Color _old; | internal GUIColorScope(Color c) { _old = GUI.color; GUI.color = c; }
+   body: public void Dispose() { GUI.color = _old; }
+--L297 [field] public int v0, v1, v2;
+   prev: private struct Face | {
+--L298 [field] public int t0, t1, t2;
+   prev: { | public int v0, v1, v2;
+--L299 [field] public int n0, n1, n2;
+   prev: public int v0, v1, v2; | public int t0, t1, t2;
+   body: { \n Builder_Camera bc = Builder_Camera.instance; \n if (bc == null || bc.parent == null) { _status = "不在船坞里，无法导出。"; return; } \n  \n Transform root = bc.parent; \n string path = (_path ?? "").Trim(); \n if (path.Length == 0) { _status = "输出路径为空。"; return; } \n bool enc = _encrypt; \n if (enc) \n { \n if (path.EndsWith(".obj", StringComparison.OrdinalIgnoreCase)) \n path = path.Substring(0, path.Length - 4) + ModelCrypto.Extension; \n else if (!path.EndsWith(ModelCrypto.Extension, StringComparison.OrdinalIgnoreCase)) \n path += ModelCrypto.Extension;
+--L772 [method] internal QKey(Vector3 p) {
+   prev: { | private readonly int _x, _y, _z;
+   body: { \n _x = Mathf.RoundToInt(p.x * 10000f); \n _y = Mathf.RoundToInt(p.y * 10000f); \n _z = Mathf.RoundToInt(p.z * 10000f); \n }            internal QKey(float x, float y)
+--L783 [method] public bool Equals(QKey o) { return _x == o._x && _y == o._y && _z == o._z; }
+   prev: _z = 0; | }
+   body: public bool Equals(QKey o) { return _x == o._x && _y == o._y && _z == o._z; }
+--L784 [method] public override bool Equals(object obj) { return obj is QKey && Equals((QKey)obj); }
+   prev: } | public bool Equals(QKey o) { return _x == o._x && _y == o._y && _z == o._z; }
+   body: public override bool Equals(object obj) { return obj is QKey && Equals((QKey)obj); }
+--L785 [method] public override int GetHashCode() {
+   prev: public bool Equals(QKey o) { return _x == o._x && _y == o._y && _z == o._z; } | public override bool Equals(object obj) { return obj is QKey && Equals((QKey)obj); }
+   body: { \n unchecked { return (_x * 73856093) ^ (_y * 19349663) ^ (_z * 83492791); } \n }
+
+### navalsuite\Modules\Builder\LineFillTool.cs  (10 missing, 779 lines)
+--L53 [method] internal static void Init() {
+   prev: private static bool _pendingGenerate; | private static bool _warnedNullBc;
+   body: { \n LogInfo("画线填充工具已加载：选中零件或填写零件 ID，填起点/终点/间隔，点「生成」。"); \n }
+--L69 [method] internal static void Tick() {
+   prev: _rectInit = false; | }
+   body: { \n if (!_pendingGenerate) return; \n _pendingGenerate = false; \n  \n Builder_Camera bc = Builder_Camera.instance; \n if (bc == null || bc.parent == null) \n { \n LogWarn("收到生成请求，但当前不在船坞（Builder_Camera/parent 为空），已丢弃。"); \n return; \n } \n  \n try \n { \n DoGenerate(bc);
+--L94 [method] internal static void DrawGui() {
+   prev: // ------------------------------------------------------------------ 绘制
+   body: { \n Builder_Camera bc = Builder_Camera.instance; \n if (bc == null || bc.parent == null) { CloseUi(); return; } \n if (!_visible) { CloseUi(); return; } \n if (NavalSuite.DockModal.Open()) { if (_panel != null) _panel.SetVisible(false); return; } \n if (_panel == null) BuildUi(bc); \n if (_panel == null) return; \n _panel.SetVisible(true); \n RefreshUi(bc); \n }
+--L233 [field] internal PartAttribute Part;
+   prev: private sealed class TemplateInfo | {
+--L234 [field] internal GameObject Go;
+   prev: { | internal PartAttribute Part;
+--L235 [field] internal string Id;
+   prev: internal PartAttribute Part; | internal GameObject Go;
+--L236 [field] internal bool IsMod;
+   prev: internal GameObject Go; | internal string Id;
+--L237 [field] internal string ModName;
+   prev: internal string Id; | internal bool IsMod;
+--L238 [field] internal Aircraft_Rts Aircraft;
+   prev: internal bool IsMod; | internal string ModName;
+   body: { \n return "ID=" + Id \n + " mod=" + IsMod + (IsMod ? "(" + ModName + ")" : "") \n + " 飞机=" + (Aircraft != null) \n + " 来源=" + (Go != null ? "选中件" : "零件ID"); \n }
+--L240 [method] internal string Describe() {
+   prev: internal string ModName; | internal Aircraft_Rts Aircraft;
+   body: { \n return "ID=" + Id \n + " mod=" + IsMod + (IsMod ? "(" + ModName + ")" : "") \n + " 飞机=" + (Aircraft != null) \n + " 来源=" + (Go != null ? "选中件" : "零件ID"); \n }
+
+### navalsuite\Modules\Builder\CavityCut.cs  (6 missing, 602 lines)
+--L22 [field] internal const string MoldId = "2992";
+   prev: internal static class CavityCut | {
+--L23 [field] internal const string HullId = "701";
+   prev: { | internal const string MoldId = "2992";
+--L24 [field] internal const string BlockName = "701"; // 切出来的块沿用原生 701，存档/读档/编辑器全部原生支持
+   prev: internal const string MoldId = "2992"; | internal const string HullId = "701";
+--L31 [method] internal static void Init() {
+   prev: private static float _nextEnsure; | private static bool _registeredOnce;
+   body: { \n try { SelfTest(); } catch (Exception ex) { Suite.Log.LogWarning("[倒角] 自检异常: " + ex.Message); } \n try { NavalSuite.PartSourceRegistry.Note(MoldId, HullId); } \n catch (Exception ex) { Suite.Log.LogWarning("[倒角] 记录图标映射失败（已忽略）: " + ex.Message); } \n Suite.Log.LogInfo("[倒角] 模具模块已加载：零件 " + MoldId + "（源 " + HullId \n + "），在船坞里摆好模具后点「切下」把相交船体切掉，结果会拆成原生顶点编辑块"); \n }
+--L133 [method] internal static void SelfTest() {
+   prev: // 几何自检（启动时跑一次，只算数不碰场景；失败会写警告日志） | // ------------------------------------------------------------------
+   body: { \n try \n { \n var report = new System.Text.StringBuilder(); \n int fail = 0; \n  \n // 1) 大立方体里挖一个内部小立方体（无盖盒/空腔的典型情形） \n var outer = Box(new Vector3(0f, 0f, 0f), new Vector3(10f, 10f, 10f)); \n var inner = Box(new Vector3(4f, 4f, 4f), new Vector3(6f, 6f, 6f)); \n bool whole1; \n var p1 = ConvexGeom.SubtractBlocks(outer, inner, out whole1); \n bool ok1 = p1 != null && p1.Count == 6 && Mathf.Abs(SumVolume(p1) - 992f) < 1f; \n report.Append("内部空腔: 块 " + (p1 == null ? -1 : p1.Count) + "（期望 6），体积和 " + SumVolume(p1) + "/期望 992 " + (ok1 ? "✓" : "✗") + "  "); \n if (!ok1) fail++;
+--L411 [method] internal static void CutFromPanel() {
+   prev: // 「切下」：只挂在游戏原生「修改」面板上（选中 2992 模具时出现） | // ------------------------------------------------------------------
+   body: { \n try \n { \n var bc = Builder_Camera.instance; \n if (bc == null || bc.parent == null) \n { \n Message("[倒角] 不在船坞里，切不了"); \n return; \n } \n VertexEditHull mold = null; \n if (bc.selectedObject != null) mold = bc.selectedObject.GetComponent<VertexEditHull>(); \n var moldPa = mold != null ? mold.GetComponent<PartAttribute>() : null; \n Suite.Log.LogInfo("[倒角] 点击「切下」：模具=" + (mold == null ? "无" : mold.name) \n + " 模具ID=" + (moldPa == null ? "无" : moldPa.Id)
+
+### navalsuite\Modules\Builder\Cavity2992Patches.cs  (5 missing, 201 lines)
+--L20 [field] internal const string MoldId = "2992";
+   prev: internal static class Cavity2992 | {
+--L22 [field] internal static bool ScaleLogged;
+   prev: { | internal const string MoldId = "2992";
+--L23 [field] internal static bool PanelLogged;
+   prev: internal const string MoldId = "2992"; | internal static bool ScaleLogged;
+   body: { \n return go != null && go.name == MoldId; \n }
+--L25 [method] internal static bool IsMold(GameObject go) {
+   prev: internal static bool ScaleLogged; | internal static bool PanelLogged;
+   body: { \n return go != null && go.name == MoldId; \n }
+--L157 [method] internal static void Tick() {
+   prev: } | }
+   body: { \n // 游戏 ACS 已原生给 2992 挂顶点编辑 UI 时无需插件补（当前原版 ACS 会走下面的补挂逻辑）。 \n if (GameCompat.NativeRocketSupport) return; \n  \n Builder_Camera bc = Builder_Camera.instance; \n if (bc == null || bc.parent == null) return; \n GameObject selected = bc.selectedObject; \n if (!Cavity2992.IsMold(selected)) return; \n if (bc.selectedObjects != null && bc.selectedObjects.Count > 1) return; \n  \n Resolve(); \n if (!_resolved) return; \n  \n try
+
+### navalsuite\Modules\Builder\BlenderBridge.cs  (4 missing, 141 lines)
+--L25 [field] internal static bool Enabled = true;
+   prev: private const string LogTag = "[联动建模] "; | private const string MaterialName = "NavalSuite_OuterSkin";
+--L27 [field] internal static string LastExport = "";
+   prev: internal static bool Enabled = true;
+   body: { \n try \n { \n string root = Directory.GetParent(Application.dataPath).FullName; \n string file = Path.Combine(root, Path.Combine("BepInEx", Path.Combine("config", Path.Combine("NavalSuite", "tools.txt")))); \n if (!File.Exists(file)) return ""; \n string[] lines = File.ReadAllLines(file); \n for (int i = 0; i < lines.Length; i++) \n { \n string t = lines[i].Trim(); \n if (t.Length == 0 || t.StartsWith("#")) continue; \n int eq = t.IndexOf('='); \n if (eq <= 0) continue; \n string key = t.Substring(0, eq).Trim();
+--L29 [method] internal static string ConfiguredBlender() {
+   prev: internal static string LastExport = "";
+   body: { \n try \n { \n string root = Directory.GetParent(Application.dataPath).FullName; \n string file = Path.Combine(root, Path.Combine("BepInEx", Path.Combine("config", Path.Combine("NavalSuite", "tools.txt")))); \n if (!File.Exists(file)) return ""; \n string[] lines = File.ReadAllLines(file); \n for (int i = 0; i < lines.Length; i++) \n { \n string t = lines[i].Trim(); \n if (t.Length == 0 || t.StartsWith("#")) continue; \n int eq = t.IndexOf('='); \n if (eq <= 0) continue; \n string key = t.Substring(0, eq).Trim();
+--L53 [method] internal static bool TryOpen(string objPath) {
+   prev: return ""; | }
+   body: { \n if (!Enabled) return false; \n if (string.IsNullOrEmpty(objPath)) return false; \n if (!objPath.EndsWith(".obj", StringComparison.OrdinalIgnoreCase)) return false; \n if (!File.Exists(objPath)) return false; \n  \n string blender = ConfiguredBlender(); \n if (blender.Length == 0) \n { \n Log("没配置 Blender 路径：启动器 →「外部工具」→ 指定 blender.exe →「写入游戏 tools.txt」，之后导出会自动在 Blender 打开。"); \n return false; \n } \n  \n try

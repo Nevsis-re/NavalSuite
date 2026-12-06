@@ -1,0 +1,79 @@
+@@ navalsuite\Modules\Perf\RenderPerf.cs
+是否让同色零件共用材质。
+是否给共享材质开启 GPU Instancing。
+是否只在船坞内替换材质。
+清空渲染优化缓存。
+判断当前是否在船坞场景，结果缓存一秒。
+零件渲染器是否已全部关闭。
+零件碰撞体是否已全部关闭。
+切换全部零件渲染器的开关。
+切换全部零件碰撞体的开关。
+切换实时阴影开关。
+进船坞是否自动关闭实时阴影。
+进出船坞时自动切换阴影设置。
+输出渲染统计与合批建议。
+渲染优化模块。
+模块名称。
+模块加载顺序。
+读取性能开关配置并初始化。
+重载性能开关配置。
+
+@@ navalsuite\Modules\Perf\BuilderPerf.cs
+是否启用船坞性能计时。
+是否合并同一帧内的信息面板刷新。
+是否缓存 ShipConfig。
+是否缓存舰船数据。
+调用次数。
+累计耗时（毫秒）。
+单次最大耗时（毫秒）。
+清空计时与缓存状态。
+输出按累计耗时排序的船坞计时。
+统计舰船数据计算的耗时。
+统计信息面板刷新的耗时。
+统计船坞自动保存的耗时。
+统计船坞主循环的耗时。
+统计舰船初始化的耗时。
+缓存 ShipConfig 避免重复加载。
+合并船坞内高频的信息面板刷新。
+
+@@ navalsuite\Modules\Perf\RenderCadence.cs
+反射探针每几帧更新一次。
+天空每几帧更新一次。
+判断本帧是否允许更新反射。
+判断本帧是否允许更新天空。
+返回降频设置描述。
+反射更新前缀，按帧降频。
+天空更新前缀，按帧降频。
+
+@@ navalsuite\Modules\Perf\RenderQualityBoost.cs
+日志前缀。
+是否启用画质增强。
+当前生效的画质档位。
+每秒检查场景与档位并按需应用设置。
+切换画质增强开关。
+设置画质档位模式并保存。
+返回当前画质档位描述。
+
+@@ navalsuite\Modules\Perf\ShipCombiner.cs
+当前是否处于网格合并状态。
+切换网格合并。
+取消合并并恢复零件渲染器。
+按材质与分块合批船体网格。
+
+@@ navalsuite\Modules\Perf\FrameProfiler.cs
+是否启用帧分解采样。
+是否已接入 PlayerLoop。
+把分段计时接入 PlayerLoop。
+
+@@ navalsuite\Modules\Perf\GpuInstancing.cs
+是否启用 GPU Instancing，读取功能开关。
+已启用实例化的材质数。
+定时扫描材质并开启 GPU Instancing。
+
+@@ navalsuite\Modules\Perf\PhysicsTuning.cs
+日志前缀。
+是否启用物理调优。
+每秒检查并应用物理参数。
+
+@@ navalsuite\Modules\Perf\CameraFollowLogPatch.cs
+把相机调试日志改成空操作。

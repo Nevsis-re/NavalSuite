@@ -1,0 +1,44 @@
+# 构建产物
+out/
+bin/
+obj/
+*.pdb
+*.user
+*.cache
+
+# 中间产物与临时目录
+_tmp/
+_tmp_*/
+.tmp_*/
+_scratch/
+_zipcheck/
+_vanilla-config/
+_src_stage/
+历史/
+历史_*/
+_drill*/
+
+# 日志与截图
+*.log
+LogOutput.log
+*.png.bak
+shots/
+
+# 本机配置（含用户磁盘上的路径）
+tools.txt.orig
+**/BepInEx/**/NavalSuite/tools.txt
+
+# 编辑器/系统
+.vs/
+.idea/
+Thumbs.db
+desktop.ini
+
+# 游戏本体与反编译内容，绝不允许提交
+Assembly-CSharp.dll
+Assembly-CSharp.orig
+NavalArt_Data/
+*.namod
+反编译参考/
+参考/
+数据/

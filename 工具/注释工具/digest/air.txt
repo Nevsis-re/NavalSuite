@@ -1,0 +1,792 @@
+
+### navalsuite\Modules\AirPlus\AirPlusModule.cs  (49 missing, 443 lines)
+--L17 [property] public string Name => "空中增强 (AirPlus)";
+   prev: public sealed class AirPlusModule : ISuiteModule | {
+--L19 [property] public int Order => 40;
+   prev: { | public string Name => "空中增强 (AirPlus)";
+--L21 [field] internal static CfgTable Aircraft;
+   prev: public int Order => 40;
+--L22 [field] internal static CfgTable Parts;
+   prev: public int Order => 40; | internal static CfgTable Aircraft;
+--L23 [field] internal static CfgTable Perks;
+   prev: internal static CfgTable Aircraft; | internal static CfgTable Parts;
+--L24 [field] internal static CfgTable Hidden;
+   prev: internal static CfgTable Parts; | internal static CfgTable Perks;
+--L25 [field] internal static CfgTable World;
+   prev: internal static CfgTable Perks; | internal static CfgTable Hidden;
+   body: { \n Aircraft = Tables.Get(Tables.Aircraft); \n Parts = Tables.Get(Tables.Parts); \n Perks = Tables.Get(Tables.Perks); \n Hidden = Tables.Get(Tables.Hidden); \n World = Tables.Get(Tables.World); \n  \n SeedDefaults(); \n AirPlusSettings.Reload(); \n AamSalvo.Reload(); \n AmmoCatalog.Initialize(); \n // ACS 原生弹药系统（NavalAirAmmo）的反射桥：类型不存在时只打一条 Info，不影响其它功能。 \n NavalAmmoBridge.Initialize(); \n 
+--L27 [method] public void Initialize() {
+   prev: internal static CfgTable Hidden; | internal static CfgTable World;
+   body: { \n Aircraft = Tables.Get(Tables.Aircraft); \n Parts = Tables.Get(Tables.Parts); \n Perks = Tables.Get(Tables.Perks); \n Hidden = Tables.Get(Tables.Hidden); \n World = Tables.Get(Tables.World); \n  \n SeedDefaults(); \n AirPlusSettings.Reload(); \n AamSalvo.Reload(); \n AmmoCatalog.Initialize(); \n // ACS 原生弹药系统（NavalAirAmmo）的反射桥：类型不存在时只打一条 Info，不影响其它功能。 \n NavalAmmoBridge.Initialize(); \n 
+--L49 [method] public void OnReload() {
+   prev: "；隐藏零件 " + AirPlusSettings.HiddenIds.Count + " 个"); | }
+   body: { \n AirPlusSettings.Reload(); \n AamSalvo.Reload(); \n AmmoCatalog.Reload(); \n NavalAmmoBridge.Reload(); \n }
+--L241 [field] internal static bool EnableClonedAircraft = false;
+   prev: // 是否生成 aircraft.txt 里的克隆机（3001-3004 等）。默认 false：这些机型的武器数值 | // 已迁到 ammo.txt 作为独立弹药类型，由 ACS 原生弹药系统（NavalAirAmmo）提供。
+--L242 [field] internal static readonly List<string> CloneIds = new List<string>();
+   prev: // 已迁到 ammo.txt 作为独立弹药类型，由 ACS 原生弹药系统（NavalAirAmmo）提供。 | internal static bool EnableClonedAircraft = false;
+--L243 [field] internal static readonly List<string> RemoteBomberIds = new List<string>();
+   prev: internal static bool EnableClonedAircraft = false; | internal static readonly List<string> CloneIds = new List<string>();
+--L245 [field] internal static readonly Dictionary<string, float> ReleaseDistances = new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+   prev: internal static readonly List<string> RemoteBomberIds = new List<string>(); | // 按零件 ID 指定的投放距离（米）；没写就退回攻击半径边缘投放
+--L247 [field] internal static string RemoteBombName = "FFAR";
+   prev: internal static readonly Dictionary<string, float> ReleaseDistances = | new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase);
+--L248 [field] internal static Weapon_Bullet.BulletType RemoteBombType = Weapon_Bullet.BulletType.SAP;
+   prev: new Dictionary<string, float>(StringComparer.OrdinalIgnoreCase); | internal static string RemoteBombName = "FFAR";
+--L249 [field] internal static float RemoteBombDamage = 500f;
+   prev: internal static string RemoteBombName = "FFAR"; | internal static Weapon_Bullet.BulletType RemoteBombType = Weapon_Bullet.BulletType.SAP;
+--L250 [field] internal static float RemoteBombPenetration = 16f;
+   prev: internal static Weapon_Bullet.BulletType RemoteBombType = Weapon_Bullet.BulletType.SAP; | internal static float RemoteBombDamage = 500f;
+--L251 [field] internal static int RemoteBombCount = 24;
+   prev: internal static float RemoteBombDamage = 500f; | internal static float RemoteBombPenetration = 16f;
+--L252 [field] internal static float RemoteAttackRadius = 3700f;
+   prev: internal static float RemoteBombPenetration = 16f; | internal static int RemoteBombCount = 24;
+--L255 [field] internal static readonly HashSet<string> HiddenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+   prev: internal static float RemoteAttackRadius = 3700f; | // ---- 隐藏零件 ----
+--L256 [field] internal static bool ApplyHiddenList = true;
+   prev: // ---- 隐藏零件 ---- | internal static readonly HashSet<string> HiddenIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+--L259 [field] internal static bool ArmorAnyPart = true;
+   prev: internal static bool ApplyHiddenList = true; | // ---- 装甲编辑 ----
+--L260 [field] internal static float ArmorSoundVolume = 0.4f;
+   prev: // ---- 装甲编辑 ---- | internal static bool ArmorAnyPart = true;
+--L263 [field] internal static bool ExplosionEnabled = true;
+   prev: internal static float ArmorSoundVolume = 0.4f; | // ---- 爆炸 ----
+--L264 [field] internal static readonly List<ExplosionRule> ExplosionRules = new List<ExplosionRule>();
+   prev: // ---- 爆炸 ---- | internal static bool ExplosionEnabled = true;
+--L265 [field] internal static float ExplosionRangeMul = 1f;
+   prev: internal static bool ExplosionEnabled = true; | internal static readonly List<ExplosionRule> ExplosionRules = new List<ExplosionRule>();
+--L268 [field] internal static bool SquadronCapacityUnclamp = true;
+   prev: internal static float ExplosionRangeMul = 1f; | // ---- 编队 ----
+--L269 [field] internal static float FormationSpacingX = 15f;
+   prev: // ---- 编队 ---- | internal static bool SquadronCapacityUnclamp = true;
+--L270 [field] internal static float FormationSpacingZ = 20f;
+   prev: internal static bool SquadronCapacityUnclamp = true; | internal static float FormationSpacingX = 15f;
+--L273 [field] internal static bool TextCache = true;
+   prev: internal static float FormationSpacingZ = 20f; | // ---- UI ----
+--L274 [field] internal static bool TmpTextCache = true;
+   prev: // ---- UI ---- | internal static bool TextCache = true;
+--L275 [field] internal static bool UguiCache = true;
+   prev: internal static bool TextCache = true; | internal static bool TmpTextCache = true;
+--L276 [field] internal static int LayoutRebuildInterval = 4;
+   prev: internal static bool TmpTextCache = true; | internal static bool UguiCache = true;
+--L279 [field] internal static bool WaveGpu = false;
+   prev: internal static int LayoutRebuildInterval = 4; | // ---- 波谱 ----
+--L280 [field] internal static AdvanceOcean.FOURIER_SIZE WaveFourierSize = AdvanceOcean.FOURIER_SIZE.LOW_32_CPU;
+   prev: // ---- 波谱 ---- | internal static bool WaveGpu = false;
+--L281 [field] internal static int WaveMinShaderLevel = 50;
+   prev: internal static bool WaveGpu = false; | internal static AdvanceOcean.FOURIER_SIZE WaveFourierSize = AdvanceOcean.FOURIER_SIZE.LOW_32_CPU;
+--L282 [field] internal static bool WaveDisableReadBack = true;
+   prev: internal static AdvanceOcean.FOURIER_SIZE WaveFourierSize = AdvanceOcean.FOURIER_SIZE.LOW_32_CPU; | internal static int WaveMinShaderLevel = 50;
+   body: { \n internal string Name; \n internal float MinDamage; \n internal float MaxDamage; \n internal string Type;      // 空=不限弹种 \n internal float Caliber = -1f;      // <0 = 不限口径 \n internal float RangeMeters;        // >0 = 直接设定半径（米），优先于 RangeMul \n internal float RangeMul = 1f; \n internal float DamageMul = 1f; \n }
+--L284 [class] internal sealed class ExplosionRule {
+   prev: internal static int WaveMinShaderLevel = 50; | internal static bool WaveDisableReadBack = true;
+   body: { \n internal string Name; \n internal float MinDamage; \n internal float MaxDamage; \n internal string Type;      // 空=不限弹种 \n internal float Caliber = -1f;      // <0 = 不限口径 \n internal float RangeMeters;        // >0 = 直接设定半径（米），优先于 RangeMul \n internal float RangeMul = 1f; \n internal float DamageMul = 1f; \n }
+--L286 [field] internal string Name;
+   prev: internal sealed class ExplosionRule | {
+--L287 [field] internal float MinDamage;
+   prev: { | internal string Name;
+--L288 [field] internal float MaxDamage;
+   prev: internal string Name; | internal float MinDamage;
+--L289 [field] internal string Type;      // 空=不限弹种
+   prev: internal float MinDamage; | internal float MaxDamage;
+--L290 [field] internal float Caliber = -1f;      // <0 = 不限口径
+   prev: internal float MaxDamage; | internal string Type;      // 空=不限弹种
+--L291 [field] internal float RangeMeters;        // >0 = 直接设定半径（米），优先于 RangeMul
+   prev: internal string Type;      // 空=不限弹种 | internal float Caliber = -1f;      // <0 = 不限口径
+--L292 [field] internal float RangeMul = 1f;
+   prev: internal float Caliber = -1f;      // <0 = 不限口径 | internal float RangeMeters;        // >0 = 直接设定半径（米），优先于 RangeMul
+--L293 [field] internal float DamageMul = 1f;
+   prev: internal float RangeMeters;        // >0 = 直接设定半径（米），优先于 RangeMul | internal float RangeMul = 1f;
+--L296 [method] internal static void Reload() {
+   prev: internal float DamageMul = 1f; | }
+   body: { \n var world = AirPlusModule.World; \n var aircraft = AirPlusModule.Aircraft; \n var hidden = AirPlusModule.Hidden; \n  \n // 克隆机型：两种写法都认（表头里给玩家看的是 cloneFrom，老表可能是 cloneOf） \n CloneIds.Clear(); \n foreach (var key in aircraft.Entries) \n { \n if (string.Equals(key.Prop, "cloneOf", StringComparison.OrdinalIgnoreCase) || \n string.Equals(key.Prop, "cloneFrom", StringComparison.OrdinalIgnoreCase)) \n { \n if (!CloneIds.Contains(key.Id)) CloneIds.Add(key.Id); \n }
+--L426 [method] internal static Weapon_Bullet.BulletType ParseBulletType(string text, Weapon_Bullet.BulletType fallback) {
+   prev: return 0f; | }
+   body: { \n if (string.IsNullOrEmpty(text)) return fallback; \n Weapon_Bullet.BulletType parsed; \n return Enum.TryParse(text, true, out parsed) ? parsed : fallback; \n }
+--L433 [method] internal static bool ParseBool(string text) {
+   prev: return Enum.TryParse(text, true, out parsed) ? parsed : fallback; | }
+   body: { \n if (string.IsNullOrEmpty(text)) return false; \n if (text == "1" || text.Equals("true", StringComparison.OrdinalIgnoreCase) || \n text.Equals("yes", StringComparison.OrdinalIgnoreCase) || \n text.Equals("on", StringComparison.OrdinalIgnoreCase)) \n return true; \n return false; \n }
+
+### navalsuite\Modules\AirPlus\AmmoCatalog.cs  (33 missing, 988 lines)
+--L30 [field] internal string Id = "";          // 规范 ID："ammo.ffar" / "demo.asm.58314"
+   prev: internal sealed class AmmoDef | {
+--L31 [field] internal string ShortId = "";     // 去掉前缀的短 ID："ffar" / "asm.58314"
+   prev: { | internal string Id = "";          // 规范 ID："ammo.ffar" / "demo.asm.58314"
+--L32 [field] internal AmmoKind Kind = AmmoKind.None;
+   prev: internal string Id = "";          // 规范 ID："ammo.ffar" / "demo.asm.58314" | internal string ShortId = "";     // 去掉前缀的短 ID："ffar" / "asm.58314"
+--L33 [field] internal string Name = "";
+   prev: internal string ShortId = "";     // 去掉前缀的短 ID："ffar" / "asm.58314" | internal AmmoKind Kind = AmmoKind.None;
+--L34 [field] internal float Damage;
+   prev: internal AmmoKind Kind = AmmoKind.None; | internal string Name = "";
+--L35 [field] internal float Penetration;
+   prev: internal string Name = ""; | internal float Damage;
+--L36 [field] internal Weapon_Bullet.BulletType BulletType = Weapon_Bullet.BulletType.HE;
+   prev: internal float Damage; | internal float Penetration;
+--L37 [field] internal int Count = 1;
+   prev: internal float Penetration; | internal Weapon_Bullet.BulletType BulletType = Weapon_Bullet.BulletType.HE;
+--L38 [field] internal float Speed;         // 鱼雷航速 / 火箭初速（引擎单位）
+   prev: internal Weapon_Bullet.BulletType BulletType = Weapon_Bullet.BulletType.HE; | internal int Count = 1;
+--L39 [field] internal float Caliber;
+   prev: internal int Count = 1; | internal float Speed;         // 鱼雷航速 / 火箭初速（引擎单位）
+--L40 [field] internal float Height;        // 投雷高度
+   prev: internal float Speed;         // 鱼雷航速 / 火箭初速（引擎单位） | internal float Caliber;
+--L41 [field] internal float Range;         // 鱼雷射程
+   prev: internal float Caliber; | internal float Height;        // 投雷高度
+--L42 [field] internal float AttackRangeMeters; // 火箭开火距离（米）
+   prev: internal float Height;        // 投雷高度 | internal float Range;         // 鱼雷射程
+--L43 [field] internal float Salvo = 1f;    // 火箭每次齐射发数
+   prev: internal float Range;         // 鱼雷射程 | internal float AttackRangeMeters; // 火箭开火距离（米）
+--L44 [field] internal float Rpm;           // 机枪射速
+   prev: internal float AttackRangeMeters; // 火箭开火距离（米） | internal float Salvo = 1f;    // 火箭每次齐射发数
+--L50 [property] internal bool IsDemo {
+   prev: internal readonly Dictionary<string, object> DemoValues = | new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+   body: { \n get \n { \n return Kind == AmmoKind.DemoAsm || Kind == AmmoKind.DemoAam || \n Kind == AmmoKind.DemoAsw || Kind == AmmoKind.DemoGTorpedo; \n } \n }
+--L59 [property] internal string DisplayName {
+   prev: } | }
+   body: { \n get { return string.IsNullOrEmpty(Name) ? Id : Name; } \n }
+--L64 [property] internal string SourceLabel {
+   prev: get { return string.IsNullOrEmpty(Name) ? Id : Name; } | }
+   body: { \n get { return IsDemo ? "demo" : "原生"; } \n }
+--L69 [property] internal string KindLabel {
+   prev: get { return IsDemo ? "demo" : "原生"; } | }
+   body: { \n get \n { \n switch (Kind) \n { \n case AmmoKind.Bomb: return "炸弹"; \n case AmmoKind.Torpedo: return "鱼雷"; \n case AmmoKind.Rocket: return "火箭弹"; \n case AmmoKind.Missile: return "反舰导弹"; \n case AmmoKind.Aam: return "空空导弹"; \n case AmmoKind.MachineGun: return "机枪"; \n case AmmoKind.DemoAsm: return "反舰导弹"; \n case AmmoKind.DemoAam: return "空空导弹"; \n case AmmoKind.DemoAsw: return "反潜炸弹";
+--L194 [property] internal static int NativeCount { get; private set; }
+   prev: private static bool _initialized;
+   body: internal static int NativeCount { get; private set; }
+--L195 [property] internal static int DemoCount { get; private set; }
+   prev: private static bool _initialized; | internal static int NativeCount { get; private set; }
+   body: internal static int DemoCount { get; private set; }
+--L196 [property] internal static int MappedPartCount { get { return _defaultMap.Count + _selectedMap.Count; } }
+   prev: internal static int NativeCount { get; private set; } | internal static int DemoCount { get; private set; }
+   body: internal static int MappedPartCount { get { return _defaultMap.Count + _selectedMap.Count; } }
+--L202 [method] internal static void Initialize() {
+   prev: // 初始化 / 重载 | // =================================================================
+   body: { \n if (_initialized) return; \n _initialized = true; \n _ammo = Tables.Get(Tables.Ammo); \n _loadouts = Tables.Get(Tables.Loadouts); \n _aircraft = Tables.Get(Tables.Aircraft); \n  \n bool seeded = SeedDefaults(); \n if (seeded) \n { \n _ammo.Save(); \n } \n  \n Rebuild();
+--L224 [method] internal static void Reload() {
+   prev: " 条 demo 弹药；挂点映射 " + MappedPartCount + " 架飞机"); | }
+   body: { \n if (!_initialized) { Initialize(); return; } \n  \n _ammo = Tables.Get(Tables.Ammo); \n _loadouts = Tables.Get(Tables.Loadouts); \n _aircraft = Tables.Get(Tables.Aircraft); \n  \n if (SeedDefaults()) _ammo.Save(); \n Rebuild(); \n DemoAmmoCatalog.Reload(); \n  \n Suite.Log.LogInfo("[Ammo] 已重载：" + NativeCount + " 条原生弹药，" + DemoCount + \n " 条 demo 弹药；挂点映射 " + MappedPartCount + " 架飞机"); \n }
+--L430 [method] internal static AmmoDef GetAmmo(string idOrName) {
+   prev: // 查询 | // =================================================================
+   body: { \n if (string.IsNullOrEmpty(idOrName)) return null; \n string s = idOrName.Trim(); \n if (s.Length == 0) return null; \n  \n AmmoDef d; \n if (_defs.TryGetValue(s, out d)) return d; \n if (s.StartsWith("ammo.", StringComparison.OrdinalIgnoreCase) && _defs.TryGetValue(s, out d)) return d; \n if (!s.Contains(".") && _defs.TryGetValue("ammo." + s, out d)) return d; \n if (_byShort.TryGetValue(s, out d)) return d; \n  \n foreach (var kv in _defs) \n { \n if (string.Equals(kv.Value.Name, s, StringComparison.OrdinalIgnoreCase)) return kv.Value;
+--L449 [property] internal static IEnumerable<AmmoDef> AllDefs { get { return _defs.Values; } }
+   prev: return null; | }
+   body: internal static IEnumerable<AmmoDef> AllDefs { get { return _defs.Values; } }
+--L896 [method] internal static void RegisterDemoDef(AmmoDef def) {
+   prev: // demo 弹药注册（由 DemoAmmoCatalog 调用） | // =================================================================
+   body: { \n if (def == null || string.IsNullOrEmpty(def.Id) || !def.IsDemo) return; \n if (_defs.ContainsKey(def.Id)) return; \n _defs[def.Id] = def; \n if (!string.IsNullOrEmpty(def.ShortId)) _byShort[def.ShortId] = def; \n DemoCount++; \n }
+--L905 [method] internal static void RemoveDemoDefs() {
+   prev: DemoCount++; | }
+   body: { \n if (DemoCount <= 0) return; \n var remove = new List<string>(); \n foreach (var kv in _defs) if (kv.Value != null && kv.Value.IsDemo) remove.Add(kv.Key); \n for (int i = 0; i < remove.Count; i++) \n { \n AmmoDef d; \n if (!_defs.TryGetValue(remove[i], out d)) continue; \n _defs.Remove(remove[i]); \n if (d != null && !string.IsNullOrEmpty(d.ShortId)) _byShort.Remove(d.ShortId); \n } \n DemoCount = 0; \n }
+--L924 [property] internal static bool Ready { get { return _ammo != null && _loadouts != null; } }
+   prev: // 原版弹药提取桥（VanillaAmmo 使用；只补缺、不覆盖玩家配置） | // =================================================================
+   body: internal static bool Ready { get { return _ammo != null && _loadouts != null; } }
+--L926 [method] internal static bool SetAmmoDefault(string id, string prop, string value, string note) {
+   prev: internal static bool Ready { get { return _ammo != null && _loadouts != null; } }
+   body: { \n return _ammo != null && _ammo.SetDefault(id, prop, value, note); \n }
+--L931 [method] internal static bool SetLoadoutDefault(string partId, string prop, string value, string note) {
+   prev: return _ammo != null && _ammo.SetDefault(id, prop, value, note); | }
+   body: { \n return _loadouts != null && _loadouts.SetDefault(partId, prop, value, note); \n }
+--L936 [method] internal static void SaveTables() {
+   prev: return _loadouts != null && _loadouts.SetDefault(partId, prop, value, note); | }
+   body: { \n if (_ammo != null) _ammo.Save(); \n if (_loadouts != null) _loadouts.Save(); \n }
+--L942 [method] internal static void RebuildAfterExtract() {
+   prev: if (_loadouts != null) _loadouts.Save(); | }
+   body: { \n Rebuild(); \n }
+
+### navalsuite\Modules\AirPlus\Fa18Tuning.cs  (31 missing, 219 lines)
+--L15 [field] internal static bool DatalinkEnabled = true;
+   prev: private const string LogTag = "[fa18配置] "; | // ---- datalink.txt ----
+--L16 [field] internal static float TickInterval = 0.5f;
+   prev: // ---- datalink.txt ---- | internal static bool DatalinkEnabled = true;
+--L17 [field] internal static float LogInterval = 30f;
+   prev: internal static bool DatalinkEnabled = true; | internal static float TickInterval = 0.5f;
+--L18 [field] internal static int MaxPushedTargets = 64;
+   prev: internal static float TickInterval = 0.5f; | internal static float LogInterval = 30f;
+--L19 [field] internal static bool PushTargets = true;
+   prev: internal static float LogInterval = 30f; | internal static int MaxPushedTargets = 64;
+--L20 [field] internal static bool PushContacts = true;
+   prev: internal static int MaxPushedTargets = 64; | internal static bool PushTargets = true;
+--L21 [field] internal static bool UseRadarGain = true;
+   prev: internal static bool PushTargets = true; | internal static bool PushContacts = true;
+--L22 [field] internal static float BandLongMeters = 10000f;
+   prev: internal static bool PushContacts = true; | internal static bool UseRadarGain = true;
+--L23 [field] internal static float BandMediumMeters = 5000f;
+   prev: internal static bool UseRadarGain = true; | internal static float BandLongMeters = 10000f;
+--L24 [field] internal static float BandShortMeters = 1000f;
+   prev: internal static float BandLongMeters = 10000f; | internal static float BandMediumMeters = 5000f;
+--L25 [field] internal static bool MediumBandGivesVision = true;
+   prev: internal static float BandMediumMeters = 5000f; | internal static float BandShortMeters = 1000f;
+--L26 [field] internal static float DeployKeyLaunchMinMeters = 1500f;
+   prev: internal static float BandShortMeters = 1000f; | internal static bool MediumBandGivesVision = true;
+--L27 [field] internal static float AamLaunchMinMeters = 3000f;
+   prev: internal static bool MediumBandGivesVision = true; | internal static float DeployKeyLaunchMinMeters = 1500f;
+--L30 [field] internal static bool ChaffEnabled = true;
+   prev: internal static float AamLaunchMinMeters = 3000f; | // ---- chaff.txt ----
+--L31 [field] internal static int ChaffPerRounds = 8;
+   prev: // ---- chaff.txt ---- | internal static bool ChaffEnabled = true;
+--L32 [field] internal static int ChaffRackPerLauncher = 8;
+   prev: internal static bool ChaffEnabled = true; | internal static int ChaffPerRounds = 8;
+--L33 [field] internal static bool ChaffVisuals = true;
+   prev: internal static int ChaffPerRounds = 8; | internal static int ChaffRackPerLauncher = 8;
+--L34 [field] internal static int ChaffRoundsDefault = 1;
+   prev: internal static int ChaffRackPerLauncher = 8; | internal static bool ChaffVisuals = true;
+--L35 [field] internal static string ChaffDeployKey = "";
+   prev: internal static bool ChaffVisuals = true; | internal static int ChaffRoundsDefault = 1;
+--L36 [field] internal static readonly HashSet<string> ChaffLauncherIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+   prev: internal static int ChaffRoundsDefault = 1; | internal static string ChaffDeployKey = "";
+--L42 [property] internal static CfgTable DatalinkTable { get { return Tables.Get(Tables.Datalink); } }
+   prev: private static readonly Dictionary<string, int> _launcherChaff = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase); | private static readonly Dictionary<string, int> _launcherRack = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+   body: internal static CfgTable DatalinkTable { get { return Tables.Get(Tables.Datalink); } }
+--L43 [property] internal static CfgTable ChaffTable { get { return Tables.Get(Tables.Chaff); } }
+   prev: private static readonly Dictionary<string, int> _launcherRack = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase); | internal static CfgTable DatalinkTable { get { return Tables.Get(Tables.Datalink); } }
+   body: internal static CfgTable ChaffTable { get { return Tables.Get(Tables.Chaff); } }
+--L45 [method] internal static void Reload() {
+   prev: internal static CfgTable DatalinkTable { get { return Tables.Get(Tables.Datalink); } } | internal static CfgTable ChaffTable { get { return Tables.Get(Tables.Chaff); } }
+   body: { \n try \n { \n // 第一次跑（或文件被删）时把默认值写进 chaff.txt / datalink.txt， \n // 这样配置表编辑器里两张表一打开就有可改的字段，不用手动抄模板。 \n bool seeded = SeedDefaults(DatalinkTable, ChaffTable); \n if (seeded) \n { \n try { DatalinkTable.Save(); } catch (Exception) { } \n try { ChaffTable.Save(); } catch (Exception) { } \n } \n LoadDatalink(DatalinkTable); \n LoadChaff(ChaffTable); \n try { NavalSuite.FireControlRadar.Reload(); } catch (Exception) { }
+--L163 [method] internal static bool IsCustomLauncher(string partId) {
+   prev: } | }
+   body: { \n return !string.IsNullOrEmpty(partId) && ChaffLauncherIds.Contains(partId); \n }
+--L168 [method] internal static int LauncherRounds(string partId) {
+   prev: return !string.IsNullOrEmpty(partId) && ChaffLauncherIds.Contains(partId); | }
+   body: { \n int v; \n if (partId != null && _launcherRounds.TryGetValue(partId, out v)) return v; \n return ChaffRoundsDefault; \n }
+--L175 [method] internal static int LauncherChaff(string partId) {
+   prev: return ChaffRoundsDefault; | }
+   body: { \n int v; \n if (partId != null && _launcherChaff.TryGetValue(partId, out v)) return v; \n return ChaffPerRounds; \n }
+--L182 [method] internal static int LauncherRack(string partId) {
+   prev: return ChaffPerRounds; | }
+   body: { \n int v; \n if (partId != null && _launcherRack.TryGetValue(partId, out v)) return v; \n return ChaffRackPerLauncher; \n }
+--L189 [property] internal static float EffectiveTickInterval {
+   prev: return ChaffRackPerLauncher; | }
+   body: { \n get { return TickInterval; } \n }
+--L194 [method] internal static float LongBand(float gain) { return UseRadarGain ? gain * BandLongMeters : BandLongMeters; }
+   prev: get { return TickInterval; } | }
+   body: internal static float LongBand(float gain) { return UseRadarGain ? gain * BandLongMeters : BandLongMeters; }
+--L195 [method] internal static float MediumBand(float gain) { return UseRadarGain ? gain * BandMediumMeters : BandMediumMeters; }
+   prev: } | internal static float LongBand(float gain) { return UseRadarGain ? gain * BandLongMeters : BandLongMeters; }
+   body: internal static float MediumBand(float gain) { return UseRadarGain ? gain * BandMediumMeters : BandMediumMeters; }
+--L196 [method] internal static float ShortBand(float gain) { return UseRadarGain ? gain * BandShortMeters : BandShortMeters; }
+   prev: internal static float LongBand(float gain) { return UseRadarGain ? gain * BandLongMeters : BandLongMeters; } | internal static float MediumBand(float gain) { return UseRadarGain ? gain * BandMediumMeters : BandMediumMeters; }
+   body: internal static float ShortBand(float gain) { return UseRadarGain ? gain * BandShortMeters : BandShortMeters; }
+
+### navalsuite\Modules\AirPlus\ObjMiniLoader.cs  (26 missing, 790 lines)
+--L15 [field] public string Name;
+   prev: internal sealed class MtlDef | {
+--L16 [field] public Vector3 Kd = Vector3.one;
+   prev: { | public string Name;
+--L17 [field] public Vector3 Ks = Vector3.zero;
+   prev: public string Name; | public Vector3 Kd = Vector3.one;
+--L18 [field] public float Ns = 10f;
+   prev: public Vector3 Kd = Vector3.one; | public Vector3 Ks = Vector3.zero;
+--L19 [field] public float Alpha = 1f;
+   prev: public Vector3 Ks = Vector3.zero; | public float Ns = 10f;
+--L20 [field] public string MapKd;
+   prev: public float Ns = 10f; | public float Alpha = 1f;
+--L21 [field] public string MapKs;
+   prev: public float Alpha = 1f; | public string MapKd;
+--L22 [field] public string MapBump;
+   prev: public string MapKd; | public string MapKs;
+--L30 [field] public string Material;
+   prev: internal sealed class ObjPart | {
+--L31 [field] public List<Vector3> Verts = new List<Vector3>();
+   prev: { | public string Material;
+--L32 [field] public List<Vector3> Normals = new List<Vector3>();
+   prev: public string Material; | public List<Vector3> Verts = new List<Vector3>();
+--L33 [field] public List<Vector2> Uvs = new List<Vector2>();
+   prev: public List<Vector3> Verts = new List<Vector3>(); | public List<Vector3> Normals = new List<Vector3>();
+--L34 [field] public List<int> Tris = new List<int>();
+   prev: public List<Vector3> Normals = new List<Vector3>(); | public List<Vector2> Uvs = new List<Vector2>();
+--L35 [field] public bool HasNormals = true;
+   prev: public List<Vector2> Uvs = new List<Vector2>(); | public List<int> Tris = new List<int>();
+--L36 [field] public bool HasUvs = true;
+   prev: public List<int> Tris = new List<int>(); | public bool HasNormals = true;
+--L45 [field] internal string SourcePath;
+   prev: internal sealed class ModelAsset | {
+--L46 [field] internal string CacheKey;
+   prev: { | internal string SourcePath;
+--L47 [field] internal Mesh Mesh;
+   prev: internal string SourcePath; | internal string CacheKey;
+--L48 [field] internal Material[] Materials;
+   prev: internal string CacheKey; | internal Mesh Mesh;
+--L49 [field] internal Texture2D[] Textures;
+   prev: internal Mesh Mesh; | internal Material[] Materials;
+--L50 [field] internal Bounds Bounds;
+   prev: internal Material[] Materials; | internal Texture2D[] Textures;
+--L51 [field] internal int RefCount;
+   prev: internal Texture2D[] Textures; | internal Bounds Bounds;
+--L68 [field] internal const string LogTag = "[飞机模型] ";
+   prev: internal static class ObjMiniLoader | {
+--L485 [method] internal static void DestroyAsset(ModelAsset asset) {
+   prev: return asset; | }
+   body: { \n if (asset == null) return; \n try \n { \n if (asset.Mesh != null) UnityEngine.Object.Destroy(asset.Mesh); \n } \n catch (Exception) { } \n try \n { \n if (asset.Materials != null) \n { \n for (int i = 0; i < asset.Materials.Length; i++) \n if (asset.Materials[i] != null) UnityEngine.Object.Destroy(asset.Materials[i]); \n }
+--L772 [method] internal static void LogInfo(string message) {
+   prev: get { return new UTF8Encoding(false); } | }
+   body: { \n try \n { \n if (Suite.Log != null) Suite.Log.LogInfo(LogTag + message); \n } \n catch (Exception) { } \n }
+--L781 [method] internal static void LogWarn(string message) {
+   prev: catch (Exception) { } | }
+   body: { \n try \n { \n if (Suite.Log != null) Suite.Log.LogWarning(LogTag + message); \n } \n catch (Exception) { } \n }
+
+### navalsuite\Modules\AirPlus\AircraftModelImport.cs  (24 missing, 1933 lines)
+--L49 [field] internal const string LogTag = "[飞机模型] ";
+   prev: internal static class AircraftModelImport | {
+--L61 [field] internal string Dir;          // 配置值：目录（绝对或相对 TableDir），也允许直接写 .obj 文件
+   prev: private sealed class ModelEntry | {
+--L62 [method] internal bool BlenderAxis;    // 坐标转换：v -> (x, z, -y)
+   prev: { | internal string Dir;          // 配置值：目录（绝对或相对 TableDir），也允许直接写 .obj 文件
+--L63 [field] internal bool FlipWinding;    // 三角形换向（模型朝内时用）
+   prev: internal string Dir;          // 配置值：目录（绝对或相对 TableDir），也允许直接写 .obj 文件 | internal bool BlenderAxis;    // 坐标转换：v -> (x, z, -y)
+--L64 [field] internal float Yaw;           // 绕 Y 轴旋转（度）
+   prev: internal bool BlenderAxis;    // 坐标转换：v -> (x, z, -y) | internal bool FlipWinding;    // 三角形换向（模型朝内时用）
+--L65 [field] internal float Scale;         // > 0 时固定缩放；<= 0 时自动拟合
+   prev: internal bool FlipWinding;    // 三角形换向（模型朝内时用） | internal float Yaw;           // 绕 Y 轴旋转（度）
+--L80 [field] internal Renderer Renderer;
+   prev: private sealed class HiddenRenderer | {
+--L81 [field] internal bool WasEnabled;
+   prev: { | internal Renderer Renderer;
+--L86 [field] internal Aircraft_Rts Aircraft;
+   prev: private sealed class AppliedState | {
+--L87 [field] internal string AirframeId;
+   prev: { | internal Aircraft_Rts Aircraft;
+--L88 [field] internal GameObject AirframeGo;
+   prev: internal Aircraft_Rts Aircraft; | internal string AirframeId;
+--L89 [field] internal readonly List<HiddenRenderer> AirframeHidden = new List<HiddenRenderer>();
+   prev: internal string AirframeId; | internal GameObject AirframeGo;
+--L90 [field] internal readonly Dictionary<int, GameObject> WeaponGos = new Dictionary<int, GameObject>();
+   prev: internal GameObject AirframeGo; | internal readonly List<HiddenRenderer> AirframeHidden = new List<HiddenRenderer>();
+--L91 [field] internal readonly Dictionary<int, List<HiddenRenderer>> WeaponHidden = new Dictionary<int, List<HiddenRenderer>>();
+   prev: internal readonly List<HiddenRenderer> AirframeHidden = new List<HiddenRenderer>(); | internal readonly Dictionary<int, GameObject> WeaponGos = new Dictionary<int, GameObject>();
+--L93 [field] internal readonly List<ModelAsset> Assets = new List<ModelAsset>();
+   prev: internal readonly Dictionary<int, List<HiddenRenderer>> WeaponHidden = | new Dictionary<int, List<HiddenRenderer>>();
+--L94 [field] internal string Signature;
+   prev: new Dictionary<int, List<HiddenRenderer>>(); | internal readonly List<ModelAsset> Assets = new List<ModelAsset>();
+--L99 [field] internal Aircraft_Rts Aircraft;
+   prev: private sealed class PendingPlane | {
+--L100 [field] internal float FirstSeen;
+   prev: { | internal Aircraft_Rts Aircraft;
+--L101 [field] internal int Retries;
+   prev: internal Aircraft_Rts Aircraft; | internal float FirstSeen;
+--L121 [field] internal string Id;
+   prev: private sealed class PlaneInfo | {
+--L122 [field] internal string Name;
+   prev: { | internal string Id;
+--L127 [field] internal string Id;
+   prev: private sealed class AmmoInfo | {
+--L128 [field] internal string Label;
+   prev: { | internal string Id;
+--L199 [method] internal static void Tick() {
+   prev: _open = true; | }
+   body: { \n try \n { \n if (!_initialized) Init(); \n _frame++; \n RunPendingOp(); \n ProcessQueue(); \n if (_frame % 20 == 0) EnforceHidden(); \n if (_frame % 30 == 0) CheckLoadoutChanges(); \n } \n catch (Exception ex) \n { \n Warn("Tick 异常：" + ex.Message); \n }
+
+### navalsuite\Modules\AirPlus\ExtraSave.cs  (17 missing, 646 lines)
+--L26 [field] internal const string MarkerName = "navalsuite";
+   prev: internal static class ExtraSave | {
+--L27 [field] internal const int Version = 1;
+   prev: { | internal const string MarkerName = "navalsuite";
+--L37 [method] internal static string ExtraPathOf(string savePath) {
+   prev: private static readonly List<Aircraft_Rts> _planes = new List<Aircraft_Rts>(); | private static string _lastLoaded;
+   body: { \n if (string.IsNullOrEmpty(savePath)) return null; \n string dir = Path.GetDirectoryName(savePath); \n string name = Path.GetFileNameWithoutExtension(savePath); \n return Path.Combine(dir ?? "", name + ExtraSuffix); \n }
+--L45 [method] internal static Dictionary<int, string> LoadoutOf(Aircraft_Rts ac) {
+   prev: return Path.Combine(dir ?? "", name + ExtraSuffix); | }
+   body: { \n if (ac == null) return null; \n Dictionary<int, string> map; \n if (_inst.TryGetValue(ac, out map)) return map; \n map = new Dictionary<int, string>(); \n // 初始值用全局 loadouts.txt（只作为显示/起点，真正生效以本舰存档为准） \n try \n { \n string id = AircraftTypeConfig.IdOf(ac); \n if (!string.IsNullOrEmpty(id)) \n { \n Dictionary<int, string> g = AmmoCatalog.GetMappings(id); \n if (g != null) \n {
+--L80 [method] internal static bool HasStored(Aircraft_Rts ac) {
+   prev: catch (Exception ex) { Suite.Log.LogWarning(LogTag + "应用挂载失败: " + ex.Message); } | }
+   body: { \n if (ac == null) return false; \n Dictionary<int, string> map; \n return _inst.TryGetValue(ac, out map) && map != null && map.Count > 0; \n }
+--L87 [method] internal static bool ApplyStored(Aircraft_Rts ac) {
+   prev: return _inst.TryGetValue(ac, out map) && map != null && map.Count > 0; | }
+   body: { \n if (ac == null) return false; \n Dictionary<int, string> map; \n if (!_inst.TryGetValue(ac, out map) || map == null || map.Count == 0) return false; \n try \n { \n AmmoCatalog.ApplyMap(ac, map); \n return true; \n } \n catch (Exception ex) \n { \n Suite.Log.LogWarning(LogTag + "恢复挂载失败: " + ex.Message); \n return false; \n }
+--L127 [property] internal static readonly Aircraft_Rts.AircraftType[] AllTypes = new Aircraft_Rts.AircraftType[] {
+   prev: private static readonly ConditionalWeakTable<Aircraft_Rts, TypeHolder> _types = | new ConditionalWeakTable<Aircraft_Rts, TypeHolder>();
+   body: { \n Aircraft_Rts.AircraftType.Fighter, \n Aircraft_Rts.AircraftType.Bomber, \n Aircraft_Rts.AircraftType.DiveBomber, \n Aircraft_Rts.AircraftType.TorpedoBomber, \n Aircraft_Rts.AircraftType.Reconnaissance, \n Aircraft_Rts.AircraftType.AirDemonstration \n };
+--L145 [method] internal static Aircraft_Rts.AircraftType EffectiveType(Aircraft_Rts ac) {
+   prev: return _types.TryGetValue(ac, out h) ? h.Name : null; | }
+   body: { \n if (ac == null) return Aircraft_Rts.AircraftType.Fighter; \n string t = TypeOf(ac); \n if (!string.IsNullOrEmpty(t)) \n { \n Aircraft_Rts.AircraftType parsed; \n if (Enum.TryParse<Aircraft_Rts.AircraftType>(t, true, out parsed)) return parsed; \n } \n try { return ac.aircraftType; } \n catch (Exception) { return Aircraft_Rts.AircraftType.Fighter; } \n }
+--L158 [method] internal static string TypeShortName(Aircraft_Rts ac) {
+   prev: catch (Exception) { return Aircraft_Rts.AircraftType.Fighter; } | }
+   body: { \n switch (EffectiveType(ac)) \n { \n case Aircraft_Rts.AircraftType.Bomber: return "B"; \n case Aircraft_Rts.AircraftType.DiveBomber: return "DB"; \n case Aircraft_Rts.AircraftType.TorpedoBomber: return "TB"; \n case Aircraft_Rts.AircraftType.Fighter: return "F"; \n case Aircraft_Rts.AircraftType.Reconnaissance: return "R"; \n case Aircraft_Rts.AircraftType.AirDemonstration: return "DM"; \n default: return "?"; \n } \n }
+--L172 [method] internal static void SetType(Aircraft_Rts ac, string typeName) {
+   prev: } | }
+   body: { \n if (ac == null) return; \n Aircraft_Rts.AircraftType parsed; \n if (string.IsNullOrEmpty(typeName) || !Enum.TryParse<Aircraft_Rts.AircraftType>(typeName, true, out parsed)) \n { \n if (Suite.Log != null) Suite.Log.LogWarning(LogTag + "机种名无效：" + typeName); \n return; \n } \n string old = TypeOf(ac); \n TypeHolder h; \n if (_types.TryGetValue(ac, out h)) h.Name = typeName; \n else _types.Add(ac, new TypeHolder { Name = typeName }); \n try { ac.aircraftType = parsed; } \n catch (Exception ex) { if (Suite.Log != null) Suite.Log.LogWarning(LogTag + "改机种失败: " + ex.Message); }
+--L241 [method] internal static void SaveAndMark(Builder_Camera bc, string savePath) {
+   prev: // ================= 保存 =================
+   body: { \n if (bc == null || string.IsNullOrEmpty(savePath)) return; \n WriteExtra(bc, savePath); \n InjectMarker(savePath); \n }
+--L248 [method] internal static void SaveForCurrentShip(Builder_Camera bc) {
+   prev: InjectMarker(savePath); | }
+   body: { \n if (bc == null) return; \n try \n { \n string folder = Game.shipFolder; \n string name = Game.shipName; \n if (string.IsNullOrEmpty(folder) || string.IsNullOrEmpty(name)) \n { \n Suite.Log.LogWarning(LogTag + "当前舰船还没有保存过（Game.shipFolder/shipName 为空），先保存一次舰船"); \n return; \n } \n string path = Path.Combine(folder, name + ".sav"); \n SaveAndMark(bc, path); \n }
+--L390 [method] internal static bool HasMarker(string savePath) {
+   prev: } | }
+   body: { \n try \n { \n if (string.IsNullOrEmpty(savePath) || !File.Exists(savePath)) return false; \n XmlDocument doc = new XmlDocument(); \n doc.Load(savePath); \n XmlNode root = doc.SelectSingleNode("root/ship/" + MarkerName); \n return root != null; \n } \n catch (Exception) { return false; } \n }
+--L405 [method] internal static void OnLoaded(Builder_Camera bc, string savePath) {
+   prev: // ================= 读取 =================
+   body: { \n if (bc == null || string.IsNullOrEmpty(savePath)) return; \n try \n { \n string extra = ExtraPathOf(savePath); \n bool marked = HasMarker(savePath); \n if (!marked && !File.Exists(extra)) \n { \n // 老存档：没有任何插件数据，保持原版行为 \n return; \n } \n if (!File.Exists(extra)) \n { \n Suite.Log.LogWarning(LogTag + "原生存档带标记，但找不到 " + Path.GetFileName(extra) + "（挂载按 loadouts.txt 默认值）");
+--L609 [property] internal static string LastLoaded { get { return _lastLoaded; } }
+   prev: return int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out v) ? v : fallback; | }
+   body: internal static string LastLoaded { get { return _lastLoaded; } }
+--L613 [class] internal static class ExtraSaveShipPatch {
+   prev: } | [HarmonyPatch(typeof(Builder_Camera), "SaveShip")]
+   body: { \n [HarmonyPostfix] \n private static void Postfix(bool __result, string __0) \n { \n try \n { \n if (!__result) return; \n ExtraSave.SaveAndMark(Builder_Camera.instance, __0); \n } \n catch (Exception ex) \n { \n Suite.Log.LogWarning("[额外存档] SaveShip 补丁异常: " + ex.Message); \n } \n }
+--L631 [class] internal static class ExtraSaveLoadPatch {
+   prev: } | [HarmonyPatch(typeof(Builder_Camera), "LoadShip")]
+   body: { \n [HarmonyPostfix] \n private static void Postfix(string __1) \n { \n try \n { \n ExtraSave.OnLoaded(Builder_Camera.instance, __1); \n } \n catch (Exception ex) \n { \n Suite.Log.LogWarning("[额外存档] LoadShip 补丁异常: " + ex.Message); \n } \n } \n }
+
+### navalsuite\Modules\AirPlus\SupplyAura.cs  (16 missing, 577 lines)
+--L22 [enum] internal enum Kind {
+   prev: internal static class SupplyAura | {
+   body: { \n Heal, \n Ammo, \n Aircraft \n }
+--L29 [class] internal sealed class Def {
+   prev: Aircraft | }
+   body: { \n internal readonly string NewId; \n internal readonly string SourceId; \n internal readonly Kind Kind; \n  \n internal Def(string newId, string sourceId, Kind kind) \n { \n NewId = newId; \n SourceId = sourceId; \n Kind = kind; \n } \n }
+--L31 [field] internal readonly string NewId;
+   prev: internal sealed class Def | {
+--L32 [field] internal readonly string SourceId;
+   prev: { | internal readonly string NewId;
+--L33 [field] internal readonly Kind Kind;
+   prev: internal readonly string NewId; | internal readonly string SourceId;
+   body: { \n NewId = newId; \n SourceId = sourceId; \n Kind = kind; \n }
+--L35 [method] internal Def(string newId, string sourceId, Kind kind) {
+   prev: internal readonly string SourceId; | internal readonly Kind Kind;
+   body: { \n NewId = newId; \n SourceId = sourceId; \n Kind = kind; \n }
+--L43 [property] internal static readonly Def[] Defs = new Def[] {
+   prev: } | }
+   body: { \n new Def("2998", "952",  Kind.Heal), \n new Def("2999", "1475", Kind.Heal), \n new Def("3000", "982",  Kind.Heal), \n new Def("2995", "186",  Kind.Ammo), \n new Def("2996", "1238", Kind.Ammo), \n new Def("2997", "1475", Kind.Ammo), \n new Def("2993", "588",  Kind.Aircraft), \n new Def("2994", "589",  Kind.Aircraft), \n };
+--L55 [field] internal const float RadiusMeters = 5000f;
+   prev: new Def("2994", "589",  Kind.Aircraft), | };
+--L56 [field] internal const int HealPerMinute = 1000;
+   prev: }; | internal const float RadiusMeters = 5000f;
+--L57 [field] internal const float AmmoInterval = 600f;
+   prev: internal const float RadiusMeters = 5000f; | internal const int HealPerMinute = 1000;
+--L58 [field] internal const float HealInterval = 60f;
+   prev: internal const int HealPerMinute = 1000; | internal const float AmmoInterval = 600f;
+--L59 [field] internal const float AmmoFraction = 0.10f;
+   prev: internal const float AmmoInterval = 600f; | internal const float HealInterval = 60f;
+--L82 [method] internal static bool IsSupplyId(string id) {
+   prev: return set; | }
+   body: { \n return id != null && Ids.Contains(id); \n }
+--L87 [method] internal static void Register(PartAttribute pa) {
+   prev: return id != null && Ids.Contains(id); | }
+   body: { \n if (pa == null) return; \n for (int i = 0; i < Registered.Count; i++) \n { \n if (Registered[i] == pa) return; \n } \n Registered.Add(pa); \n Suite.Log.LogInfo("[补给] 补给件实例已登记：" + pa.Id + "（" + KindOf(pa.Id) + "）"); \n }
+--L98 [method] internal static void Init() {
+   prev: Suite.Log.LogInfo("[补给] 补给件实例已登记：" + pa.Id + "（" + KindOf(pa.Id) + "）"); | }
+   body: { \n var list = new List<string>(Ids); \n Suite.Log.LogInfo("[补给] 补给件已登记：" + Defs.Length + " 个克隆 ID（" + string.Join(",", list.ToArray()) \n + "），光环半径 " + RadiusMeters + " 米（" + RadiusEngine + " 引擎单位）"); \n try \n { \n _magazineRoundsSetter = AccessTools.PropertySetter(typeof(DepthChargeLauncher), "MagazineRounds"); \n } \n catch (Exception) \n { \n _magazineRoundsSetter = null; \n } \n }
+--L130 [method] internal static void Tick() {
+   prev: } | }
+   body: { \n if (Time.unscaledTime < _nextTick) return; \n _nextTick = Time.unscaledTime + 1f; \n try \n { \n var mm = Mod_Manager.instance; \n if (mm == null) return; \n EnsureCloned(mm); \n ApplyAuras(); \n } \n catch (Exception e) \n { \n Suite.Log.LogWarning("[补给] 补给件 Tick 异常（已忽略）: " + e.Message); \n }
+
+### navalsuite\Modules\AirPlus\Fa18Adapter.cs  (13 missing, 1972 lines)
+--L42 [field] internal const int BandMedium = 1;
+   prev: /// <summary>fa18 的波段编号（对应 RadarBand 枚举 Long=0, Medium=1, Short=2）。</summary> | internal const int BandLong = 0;
+--L43 [field] internal const int BandShort = 2;
+   prev: internal const int BandLong = 0; | internal const int BandMedium = 1;
+--L1603 [property] internal static Type EwType {
+   prev: // ---- 供统一的「信息链」HUD 读取（m19680） ----
+   body: { \n get { return _ewType; } \n }
+--L1608 [property] internal static float PlayerGain {
+   prev: get { return _ewType; } | }
+   body: { \n get \n { \n try \n { \n if (_playerGainProp == null) return 0f; \n object v = _playerGainProp.GetValue(null, null); \n return v is float ? (float)v : Convert.ToSingle(v); \n } \n catch { return 0f; } \n } \n }
+--L1622 [property] internal static bool FleetOnline {
+   prev: } | }
+   body: { \n get \n { \n try \n { \n if (_fleetOnlineProp == null) return false; \n object v = _fleetOnlineProp.GetValue(null, null); \n return v is bool && (bool)v; \n } \n catch { return false; } \n } \n }
+--L1636 [property] internal static int ContactCount {
+   prev: } | }
+   body: { \n get { return PushedContacts.Count; } \n }
+--L1641 [method] internal static void BandRanges(float gain, out float longMeters, out float mediumMeters, out float shortMeters) {
+   prev: get { return PushedContacts.Count; } | }
+   body: { \n longMeters = Fa18Tuning.LongBand(gain); \n mediumMeters = Fa18Tuning.MediumBand(gain); \n shortMeters = Fa18Tuning.ShortBand(gain); \n }
+--L1710 [method] internal static int ChaffCapacitySafe() {
+   prev: return null; | }
+   body: { \n Ship_Manager s = FindPlayerShip(); \n return s == null ? 0 : ChaffCapacity(s); \n }
+--L1716 [method] internal static int ChaffRemainingSafe() {
+   prev: return s == null ? 0 : ChaffCapacity(s); | }
+   body: { \n Ship_Manager s = FindPlayerShip(); \n return s == null ? 0 : ChaffRemaining(s); \n }
+--L1768 [property] internal static bool AamSalvoAvailable {
+   prev: private static bool _loggedAamReady;
+   body: { \n get \n { \n if (!Available) return false; \n EnsureAamMembers(); \n return _aamGetState != null && _aamLaunch != null && _aamStatesField != null; \n } \n }
+--L1786 [method] internal static int AamAmmoOf(Squadron sq) {
+   prev: catch (Exception) { return null; } | }
+   body: { \n if (!AamSalvoAvailable) return 0; \n object st = AamStateOf(sq); \n if (st == null) return 0; \n try { return _aamStateAmmo != null ? Convert.ToInt32(_aamStateAmmo.GetValue(st)) : 0; } \n catch (Exception) { return 0; } \n }
+--L1811 [method] internal static float AamNextWaveOf(Squadron sq) {
+   prev: catch (Exception) { return false; } | }
+   body: { \n if (!AamSalvoAvailable) return 0f; \n object st = AamStateOf(sq); \n if (st == null) return 0f; \n try { return _aamStateNextWave != null ? Convert.ToSingle(_aamStateNextWave.GetValue(st)) : 0f; } \n catch (Exception) { return 0f; } \n }
+--L1820 [method] internal static void SetAamNextWave(Squadron sq, float time) {
+   prev: catch (Exception) { return 0f; } | }
+   body: { \n if (!AamSalvoAvailable) return; \n object st = AamStateOf(sq); \n if (st == null) return; \n try { if (_aamStateNextWave != null) _aamStateNextWave.SetValue(st, time); } \n catch (Exception) { } \n }
+
+### navalsuite\Modules\AirPlus\AmmoLoadoutMenu.cs  (9 missing, 244 lines)
+--L18 [field] internal static Aircraft_Rts Target;
+   prev: internal static class AmmoLoadoutMenu | {
+--L19 [field] internal static int Hardpoint = -1;
+   prev: { | internal static Aircraft_Rts Target;
+--L20 [field] internal static bool Visible;
+   prev: internal static Aircraft_Rts Target; | internal static int Hardpoint = -1;
+--L25 [method] internal static void Install() {
+   prev: // demo 飞机没有原版挂点时自动弹一次，避免每次刷新都弹 | private static string _fallbackPartId;
+   body: { \n if (Suite.Instance == null) return; \n GameObject host = Suite.Instance.gameObject; \n if (host == null) return; \n if (host.GetComponent<AmmoLoadoutMenuHost>() == null) host.AddComponent<AmmoLoadoutMenuHost>(); \n }
+--L33 [method] internal static void Open(Aircraft_Rts ac, int hardpoint) {
+   prev: if (host.GetComponent<AmmoLoadoutMenuHost>() == null) host.AddComponent<AmmoLoadoutMenuHost>(); | }
+   body: { \n if (ac == null) return; \n Target = ac; \n Hardpoint = hardpoint; \n Visible = true; \n try { DemoAmmoCatalog.EnsureScanned(); } \n catch (Exception ex) { Suite.Log.LogWarning("[Ammo] 扫描 demo 弹药失败: " + ex.Message); } \n }
+--L43 [method] internal static void Close() {
+   prev: catch (Exception ex) { Suite.Log.LogWarning("[Ammo] 扫描 demo 弹药失败: " + ex.Message); } | }
+   body: { \n Visible = false; \n Target = null; \n }
+--L146 [field] public Aircraft_Rts aircraft;
+   prev: public sealed class LoadoutBtnClicker : MonoBehaviour, IPointerClickHandler | {
+--L147 [field] public int index;
+   prev: { | public Aircraft_Rts aircraft;
+   body: { \n if (eventData != null && eventData.button != PointerEventData.InputButton.Left) return; \n AmmoLoadoutMenu.Open(aircraft, index); \n }
+--L149 [method] public void OnPointerClick(PointerEventData eventData) {
+   prev: public Aircraft_Rts aircraft; | public int index;
+   body: { \n if (eventData != null && eventData.button != PointerEventData.InputButton.Left) return; \n AmmoLoadoutMenu.Open(aircraft, index); \n }
+
+### navalsuite\Modules\AirPlus\AamSalvo.cs  (8 missing, 200 lines)
+--L25 [field] internal static bool Enabled = true;
+   prev: internal static class AamSalvo | {
+--L26 [field] internal static int MaxTargets = 3;          // 一波最多打几个不同目标
+   prev: { | internal static bool Enabled = true;
+--L27 [field] internal static int RoundsPerTarget = 1;     // 每个目标几枚
+   prev: internal static bool Enabled = true; | internal static int MaxTargets = 3;          // 一波最多打几个不同目标
+--L28 [field] internal static float MinMeters = 2000f;     // 太近不打（避免掠过目标）
+   prev: internal static int MaxTargets = 3;          // 一波最多打几个不同目标 | internal static int RoundsPerTarget = 1;     // 每个目标几枚
+--L29 [field] internal static float MaxAngle = 60f;        // 机头前方 ±60°
+   prev: internal static int RoundsPerTarget = 1;     // 每个目标几枚 | internal static float MinMeters = 2000f;     // 太近不打（避免掠过目标）
+--L30 [field] internal static float Interval = 0f;         // 0 = 用 proxy 的 aamWaveInterval
+   prev: internal static float MinMeters = 2000f;     // 太近不打（避免掠过目标） | internal static float MaxAngle = 60f;        // 机头前方 ±60°
+--L39 [method] internal static void Reload() {
+   prev: private static int _salvoCount; | private static int _missileCount;
+   body: { \n CfgTable t = AirPlusModule.Aircraft; \n if (t == null) return; \n Enabled = t.GetBool("aam", "salvoEnabled", true); \n MaxTargets = Mathf.Clamp(t.GetInt("aam", "salvoTargets", 3), 1, 12); \n RoundsPerTarget = Mathf.Clamp(t.GetInt("aam", "salvoRounds", 1), 1, 4); \n MinMeters = Mathf.Max(0f, t.GetFloat("aam", "salvoMinMeters", 2000f)); \n MaxAngle = Mathf.Clamp(t.GetFloat("aam", "salvoMaxAngle", 60f), 5f, 180f); \n Interval = Mathf.Clamp(t.GetFloat("aam", "salvoInterval", 0f), 0f, 120f); \n }
+--L51 [method] internal static void Tick() {
+   prev: Interval = Mathf.Clamp(t.GetFloat("aam", "salvoInterval", 0f), 0f, 120f); | }
+   body: { \n if (!Enabled) return; \n if (!Fa18Adapter.AamSalvoAvailable) return; \n  \n float now = Time.time; \n if (now < _nextScan) return; \n _nextScan = now + 0.2f; \n  \n RunTime_Manager rt = RunTime_Manager.instance; \n if (rt == null || rt.ships == null || rt.ships.Count == 0) return; \n  \n int playerTeam = 0; \n try { playerTeam = rt.GetPlayerTeam(); } catch (Exception) { } \n 
+
+### navalsuite\Modules\AirPlus\PlaneLoadoutPersistence.cs  (8 missing, 393 lines)
+--L27 [field] internal const string AttrType = "navalsuite.planeType";
+   prev: internal static class PlaneLoadoutPersistence | {
+--L28 [field] internal const string AttrAmmo = "navalsuite.hardpoints";
+   prev: { | internal const string AttrType = "navalsuite.planeType";
+--L36 [method] internal static void WritePart(XmlElement part, Transform t) {
+   prev: // ================= 存船：写进 <part> =================
+   body: { \n if (part == null || t == null) return; \n Aircraft_Rts ac = FindPlane(t); \n if (ac == null) return;   // 只有飞机零件才写 \n  \n string type = null; \n try { type = ExtraSave.TypeOf(ac); } catch (Exception) { } \n if (!string.IsNullOrEmpty(type)) part.SetAttribute(AttrType, type); \n  \n string ammo = null; \n try \n { \n Dictionary<int, string> map = ExtraSave.LoadoutOf(ac); \n if (map != null && map.Count > 0) ammo = FormatMap(map);
+--L62 [method] internal static string FormatMap(Dictionary<int, string> map) {
+   prev: } | }
+   body: { \n if (map == null || map.Count == 0) return null; \n List<int> keys = new List<int>(map.Keys); \n keys.Sort(); \n StringBuilder sb = new StringBuilder(); \n for (int i = 0; i < keys.Count; i++) \n { \n string id = map[keys[i]]; \n if (string.IsNullOrEmpty(id)) continue; \n if (sb.Length > 0) sb.Append(';'); \n sb.Append(keys[i]).Append(':').Append(id); \n } \n return sb.Length > 0 ? sb.ToString() : null; \n }
+--L78 [method] internal static Dictionary<int, string> ParseMap(string text) {
+   prev: return sb.Length > 0 ? sb.ToString() : null; | }
+   body: { \n Dictionary<int, string> map = new Dictionary<int, string>(); \n if (string.IsNullOrEmpty(text)) return map; \n string[] parts = text.Split(new char[] { ';' }, StringSplitOptions.RemoveEmptyEntries); \n for (int i = 0; i < parts.Length; i++) \n { \n string[] kv = parts[i].Split(new char[] { ':' }, StringSplitOptions.RemoveEmptyEntries); \n if (kv.Length < 2) continue; \n int slot; \n if (!int.TryParse(kv[0], out slot)) continue; \n string id = kv[1].Trim(); \n if (id.Length == 0) continue; \n map[slot] = id; \n }
+--L98 [method] internal static void ApplyBattleLoad(string saveData, Transform parent) {
+   prev: // ================= 战斗读档：把 <part> 数据还给实例 =================
+   body: { \n if (string.IsNullOrEmpty(saveData) || parent == null) return; \n  \n XmlDocument doc; \n try \n { \n doc = new XmlDocument(); \n doc.LoadXml(saveData); \n } \n catch (Exception ex) \n { \n Suite.Log.LogWarning(LogTag + "战斗读档解析存档失败: " + ex.Message); \n return; \n }
+--L190 [field] internal static readonly List<Aircraft_Rts> TempTypes = new List<Aircraft_Rts>();
+   prev: // 这里在每架飞机实例化完、还没进中队过滤之前，就把 <part> 属性里的机种/挂载写回。 | private static int _dockApplied;
+   body: { \n if (part == null || parent == null) return; \n string id = part.GetAttribute("id"); \n string type = part.GetAttribute(AttrType); \n string ammo = part.GetAttribute(AttrAmmo); \n if (string.IsNullOrEmpty(type) && string.IsNullOrEmpty(ammo)) return; \n  \n Aircraft_Rts ac = null; \n for (int i = parent.childCount - 1; i >= 0; i--) \n { \n Transform c = parent.GetChild(i); \n if (c == null) continue; \n if (!string.IsNullOrEmpty(id) && c.name != id) continue; \n ac = FindPlane(c);
+--L192 [method] internal static void ApplyDockLoad(XmlElement part, Transform parent) {
+   prev: private static int _dockApplied; | internal static readonly List<Aircraft_Rts> TempTypes = new List<Aircraft_Rts>();
+   body: { \n if (part == null || parent == null) return; \n string id = part.GetAttribute("id"); \n string type = part.GetAttribute(AttrType); \n string ammo = part.GetAttribute(AttrAmmo); \n if (string.IsNullOrEmpty(type) && string.IsNullOrEmpty(ammo)) return; \n  \n Aircraft_Rts ac = null; \n for (int i = parent.childCount - 1; i >= 0; i--) \n { \n Transform c = parent.GetChild(i); \n if (c == null) continue; \n if (!string.IsNullOrEmpty(id) && c.name != id) continue; \n ac = FindPlane(c);
+
+### navalsuite\Modules\AirPlus\UiCachePatches.cs  (8 missing, 155 lines)
+--L39 [class] internal static class TextSetTextPatch {
+   prev: [SuiteGate("perf.uiCache")] | [HarmonyPatch(typeof(UIText), "set_text")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(UIText __instance, string value) \n { \n if (!AirPlusSettings.TextCache) return true; \n return !UiValueCache.ShouldSkip(__instance, value); \n } \n }
+--L54 [class] internal static class TmpTextSetTextPatch {
+   prev: [SuiteGate("perf.uiCache")] | [HarmonyPatch(typeof(TMPro.TMP_Text), "set_text")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(TMPro.TMP_Text __instance, string value) \n { \n if (!AirPlusSettings.TmpTextCache) return true; \n return !UiValueCache.ShouldSkip(__instance, value); \n } \n }
+--L66 [class] internal static class SliderSetValuePatch {
+   prev: [SuiteGate("perf.uiCache")] | [HarmonyPatch(typeof(Slider), "set_value")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Slider __instance, float value) \n { \n if (!AirPlusSettings.UguiCache) return true; \n return !UiValueCache.ShouldSkip(__instance, value); \n } \n }
+--L78 [class] internal static class ScrollbarSetValuePatch {
+   prev: [SuiteGate("perf.uiCache")] | [HarmonyPatch(typeof(Scrollbar), "set_value")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Scrollbar __instance, float value) \n { \n if (!AirPlusSettings.UguiCache) return true; \n return !UiValueCache.ShouldSkip(__instance, value); \n } \n }
+--L90 [class] internal static class ImageSetFillAmountPatch {
+   prev: [SuiteGate("perf.uiCache")] | [HarmonyPatch(typeof(Image), "set_fillAmount")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Image __instance, float value) \n { \n if (!AirPlusSettings.UguiCache) return true; \n return !UiValueCache.ShouldSkip(__instance, value); \n } \n }
+--L102 [class] internal static class ImageSetSpritePatch {
+   prev: [SuiteGate("perf.uiCache")] | [HarmonyPatch(typeof(Image), "set_sprite")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Image __instance, Sprite value) \n { \n if (!AirPlusSettings.UguiCache) return true; \n return !UiValueCache.ShouldSkip(__instance, value); \n } \n }
+--L114 [class] internal static class GraphicSetColorPatch {
+   prev: [SuiteGate("perf.uiCache")] | [HarmonyPatch(typeof(Graphic), "set_color")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Graphic __instance, Color value) \n { \n if (!AirPlusSettings.UguiCache) return true; \n return !UiValueCache.ShouldSkip(__instance, value); \n } \n }
+--L126 [class] internal static class ToggleSetIsOnPatch {
+   prev: [SuiteGate("perf.uiCache")] | [HarmonyPatch(typeof(Toggle), "set_isOn")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Toggle __instance, bool value) \n { \n if (!AirPlusSettings.UguiCache) return true; \n return !UiValueCache.ShouldSkip(__instance, value); \n } \n }
+
+### navalsuite\Modules\AirPlus\DemoAmmoCatalog.cs  (6 missing, 465 lines)
+--L54 [property] internal static Type ProxyType { get; private set; }
+   prev: "torpedoDamage", "torpedoHomingRange", "torpedoHomingTurnRate", "torpedoHomingMaxDepth", | };
+   body: internal static Type ProxyType { get; private set; }
+--L68 [field] internal Component Proxy;
+   prev: private struct PendingApply | {
+--L69 [field] internal AmmoDef Def;
+   prev: { | internal Component Proxy;
+--L70 [field] internal float Time;
+   prev: internal Component Proxy; | internal AmmoDef Def;
+--L79 [method] internal static void Initialize() {
+   prev: // 生命周期 | // =================================================================
+   body: { \n _initialized = true; \n Reset(); \n EnsureScanned(); \n }
+--L86 [method] internal static void Reload() {
+   prev: EnsureScanned(); | }
+   body: { \n Reset(); \n EnsureScanned(); \n }
+
+### navalsuite\Modules\AirPlus\AircraftDiag.cs  (5 missing, 368 lines)
+--L26 [method] internal static void LogRunways(Ship_Manager sm) {
+   prev: internal static class AircraftDiag | {
+   body: { \n if (sm == null) return; \n string text = ""; \n Runway[] runways = sm.runways; \n if (runways == null || runways.Length == 0) \n { \n text = "（没有任何跑道）"; \n } \n else \n { \n for (int i = 0; i < runways.Length; i++) \n { \n Runway r = runways[i]; \n if (r == null) continue;
+--L47 [method] internal static string Describe(Squadron squadron) {
+   prev: Suite.Log.LogWarning("[AirPlus] 该舰跑道：" + text); | }
+   body: { \n if (squadron == null) return "squadron=null"; \n string text = "squadId=" + squadron.squadId + " type=" + squadron.squadronType; \n try \n { \n if (squadron.planeList != null) \n { \n text += " 飞机 " + squadron.planeList.Count + " 架:"; \n for (int i = 0; i < squadron.planeList.Count; i++) \n { \n Aircraft_Rts p = squadron.planeList[i]; \n if (p == null) { text += " [null]"; continue; } \n text += " " + p.name + "(型=" + p.aircraftType + " 起飞=" + p.takeOffWay + " 降落=" + p.landingWay + " 在库=" + p.inHangar + ")"; \n }
+--L313 [class] internal static class DockLoadAircraftLogPatch {
+   prev: [HarmonyPatch(typeof(Builder_Camera), "LoadShip")] | [SuiteGate("diag.aircraft")]
+   body: { \n [HarmonyPostfix] \n private static void Postfix(Builder_Camera __instance) \n { \n try \n { \n DockAircraftDiag.Log(__instance, "船坞读档完成"); \n } \n catch (Exception e) \n { \n Suite.Log.LogWarning("[AirPlus] 读档飞机状态统计失败: " + e.Message); \n } \n } \n }
+--L329 [class] internal static class DockAircraftDiag {
+   prev: } | }
+   body: { \n internal static void Log(Builder_Camera bc, string where) \n { \n if (bc == null) return; \n Transform root = bc.parent; \n if (root == null) return; \n  \n Aircraft_Rts[] all = root.GetComponentsInChildren<Aircraft_Rts>(true); \n int flagged = 0; \n int inactive = 0; \n System.Text.StringBuilder sb = new System.Text.StringBuilder(); \n for (int i = 0; i < all.Length; i++) \n { \n Aircraft_Rts ac = all[i];
+--L331 [method] internal static void Log(Builder_Camera bc, string where) {
+   prev: internal static class DockAircraftDiag | {
+   body: { \n if (bc == null) return; \n Transform root = bc.parent; \n if (root == null) return; \n  \n Aircraft_Rts[] all = root.GetComponentsInChildren<Aircraft_Rts>(true); \n int flagged = 0; \n int inactive = 0; \n System.Text.StringBuilder sb = new System.Text.StringBuilder(); \n for (int i = 0; i < all.Length; i++) \n { \n Aircraft_Rts ac = all[i]; \n if (ac == null) continue; \n bool inHangar = ac.inHangar;
+
+### navalsuite\Modules\AirPlus\AircraftRtsPatches.cs  (5 missing, 84 lines)
+--L29 [method] internal static bool HasAnimator(Aircraft_Rts aircraft) {
+   prev: return animator; | }
+   body: { \n return aircraft != null && EnsureAnimator(aircraft) != null; \n }
+--L36 [class] internal static class AircraftRtsSetFoldStatusPatch {
+   prev: } | [HarmonyPatch(typeof(Aircraft_Rts), "SetFoldStatus")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Aircraft_Rts __instance) \n { \n if (__instance == null) return false; \n if (!__instance.Foldable) return false;          // 原版第一行就是这个判断，直接跳过更省 \n return AircraftRtsHelper.HasAnimator(__instance); \n } \n }
+--L48 [class] internal static class AircraftRtsSetEngineVectorPatch {
+   prev: } | [HarmonyPatch(typeof(Aircraft_Rts), "SetEngineVector")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Aircraft_Rts __instance) \n { \n return AircraftRtsHelper.HasAnimator(__instance); \n } \n }
+--L58 [class] internal static class AircraftRtsSetAirbrakeStatusPatch {
+   prev: } | [HarmonyPatch(typeof(Aircraft_Rts), "SetAirbrakeStatus")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Aircraft_Rts __instance) \n { \n return AircraftRtsHelper.HasAnimator(__instance); \n } \n }
+--L68 [class] internal static class AircraftRtsUpdatePatch {
+   prev: } | [HarmonyPatch(typeof(Aircraft_Rts), "Update")]
+   body: { \n [HarmonyPostfix] \n private static void Postfix(Aircraft_Rts __instance) \n { \n if (__instance == null) return; \n var field = FieldRef.Find(typeof(Aircraft_Rts), "currentPitch"); \n if (field == null) return; \n  \n var value = Convert.ToSingle(field.GetValue(__instance)); \n if (float.IsNaN(value) || float.IsInfinity(value)) \n { \n field.SetValue(__instance, __instance.normalPitch); \n } \n }
+
+### navalsuite\Modules\AirPlus\HangarPreview.cs  (5 missing, 159 lines)
+--L29 [method] internal static void Apply(UI_SquadronPanel panel, Aircraft_Rts aircraft) {
+   prev: private static GameObject _driverObject; | private static bool _logged;
+   body: { \n try \n { \n if (panel == null || aircraft == null) return; \n  \n Clear(); \n  \n // 激活的飞机本来就能预览，不用管 \n if (aircraft.gameObject.activeInHierarchy) return; \n  \n GameObject clone = UnityEngine.Object.Instantiate(aircraft.gameObject); \n if (clone == null) return; \n  \n clone.name = "NavalSuite_HangarPreview";
+--L85 [method] internal static void Clear() {
+   prev: } | }
+   body: { \n try \n { \n if (_clone != null) UnityEngine.Object.Destroy(_clone); \n _clone = null; \n  \n if (_driverObject != null) UnityEngine.Object.Destroy(_driverObject); \n _driverObject = null; \n } \n catch (Exception) { } \n }
+--L121 [field] public GameObject Target;
+   prev: public class HangarPreviewDriver : MonoBehaviour | {
+--L141 [class] internal static class HangarPreviewLoadPatch {
+   prev: } | [HarmonyPatch(typeof(UI_SquadronPanel), "LoadAircraftInformation")]
+   body: { \n [HarmonyPostfix] \n private static void Postfix(UI_SquadronPanel __instance, Aircraft_Rts aircraft) \n { \n HangarPreview.Apply(__instance, aircraft); \n } \n }
+--L151 [class] internal static class HangarPreviewUnloadPatch {
+   prev: } | [HarmonyPatch(typeof(UI_SquadronPanel), "UnloadAirCraftInformation")]
+   body: { \n [HarmonyPrefix] \n private static void Prefix() \n { \n HangarPreview.Clear(); \n } \n }
+
+### navalsuite\Modules\AirPlus\AircraftTypeConfig.cs  (4 missing, 369 lines)
+--L111 [method] internal static string IdOf(Aircraft_Rts ac) {
+   prev: // ---------------- 取 ID ----------------
+   body: { \n if (ac == null) return null; \n PartAttribute pa = PartIndex.PartOf(ac.gameObject); \n string id = pa != null ? PartIndex.IdStr(pa) : null; \n if (string.IsNullOrEmpty(id)) \n { \n CfgTable cfg = AirPlusModule.Aircraft; \n if (cfg != null) id = cfg.ResolveId(ac.gameObject.name); \n } \n return string.IsNullOrEmpty(id) ? null : id; \n }
+--L180 [method] internal static void ApplyStats(Aircraft_Rts ac) {
+   prev: // ---------------- 数值注入（Postfix） ----------------
+   body: { \n if (ac == null) return; \n CfgTable cfg = AirPlusModule.Aircraft; \n if (cfg == null) return; \n  \n string id = IdOf(ac); \n  \n // 1) 先按机种套一遍公共参数 \n string key = KeyOf(ac.aircraftType); \n if (key.Length > 0) ApplyScope(cfg, "type." + key, ac); \n  \n // 2) 再用这个零件自己的键覆盖 \n if (!string.IsNullOrEmpty(id)) ApplyScope(cfg, id, ac); \n }
+--L314 [property] internal static readonly string[] StatFields = {
+   prev: // ---------------- 字段清单（给日志与调试用） ----------------
+   body: { \n "maxSpeed", "maxHp", "climbRate", "takeoffRun", "capacity", "attackRadius", \n "firepower", "maneuverability", "airCombatAmmo", \n "strafeWidth", "strafeRange", "strafeDeployDistance", \n "torDeployDistance", "torpedoDivision", "bombingErrorX", "bombingErrorY", \n "normalPitch", "foldable", "takeOffWay", "landingWay" \n };
+--L323 [method] internal static IEnumerable<string> TypeKeys() {
+   prev: "normalPitch", "foldable", "takeOffWay", "landingWay" | };
+   body: { \n yield return "f"; \n yield return "b"; \n yield return "tb"; \n yield return "db"; \n yield return "r"; \n }
+
+### navalsuite\Modules\AirPlus\AirAttackRuntime.cs  (3 missing, 369 lines)
+--L240 [class] internal static class ReleaseWeaponStandoffPatch {
+   prev: } | [HarmonyPatch(typeof(Squadron), "ReleaseWeapon")]
+   body: { \n [HarmonyPrefix] \n private static bool Prefix(Squadron __instance) \n { \n try \n { \n return !NewVerAirAttack.TryRelease(__instance); \n } \n catch (Exception ex) \n { \n Suite.Log.LogWarning("[空袭] ReleaseWeapon 接管异常，交回原版: " + ex.Message); \n return true; \n } \n }
+--L330 [property] internal static object Instance {
+   prev: return _available; | }
+   body: { \n get \n { \n try \n { \n if (_instanceProp != null) return _instanceProp.GetValue(null, null); \n if (_instanceField != null) return _instanceField.GetValue(null); \n } \n catch (Exception) { } \n return null; \n } \n }
+--L344 [method] internal static bool TryLaunch(Aircraft_Rts plane, Ship_Manager target) {
+   prev: } | }
+   body: { \n if (plane == null || target == null) return false; \n if (!Resolve()) return false; \n object runner = Instance; \n if (runner == null) return false; \n object proxy = null; \n try { proxy = plane.GetComponent(_proxyType); } catch (Exception) { } \n if (proxy == null) \n { \n try { proxy = plane.GetComponentInChildren(_proxyType, true); } catch (Exception) { } \n } \n if (proxy == null) return false; \n try \n {
+
+### navalsuite\Modules\AirPlus\AircraftCloneService.cs  (3 missing, 554 lines)
+--L18 [method] internal static IDictionary VanillaPartMap(Mod_Manager mm) {
+   prev: { | // 反射拿到的私有容器（实现已下沉到 Core\VanillaPartCache，船坞模块也要用）
+   body: { \n return NavalSuite.VanillaPartCache.Map(mm); \n }
+--L23 [method] internal static IList VanillaPartList(Mod_Manager mm) {
+   prev: return NavalSuite.VanillaPartCache.Map(mm); | }
+   body: { \n return NavalSuite.VanillaPartCache.List(mm); \n }
+--L28 [method] internal static void ApplyAll(Mod_Manager mm) {
+   prev: return NavalSuite.VanillaPartCache.List(mm); | }
+   body: { \n if (mm == null) return; \n var map = VanillaPartMap(mm); \n var list = VanillaPartList(mm); \n if (map == null || list == null) \n { \n Suite.Log.LogWarning("[AirPlus] 取不到 Mod_Manager.vanillaPartMap/vanillaPartList，跳过克隆"); \n return; \n } \n  \n // 配置表克隆机总开关（aircraft.txt → global.enableClonedAircraft，默认 0）： \n // 关闭时完全不生成 3001-3004 这类克隆机 —— 它们的武器数值已经迁到 ammo.txt， \n // 作为独立弹药类型交给 ACS 原生弹药系统；这里仍然保留零件库/隐藏/装甲等修正。 \n var clonesEnabled = AirPlusSettings.EnableClonedAircraft;
+
+### navalsuite\Modules\AirPlus\AttackSquadron.cs  (3 missing, 129 lines)
+--L32 [property] internal static bool Enabled {
+   prev: private const string LogTag = "[A中队] "; | private static bool _logged;
+   body: { \n get \n { \n try \n { \n CfgTable w = Tables.Get(Tables.World); \n return w.GetBool("global", "attackSquadronMerge", true); \n } \n catch (Exception) { return true; } \n } \n }
+--L45 [method] internal static bool IsAttacker(Aircraft_Rts.AircraftType type) {
+   prev: } | }
+   body: { \n return type == Aircraft_Rts.AircraftType.Bomber || \n type == Aircraft_Rts.AircraftType.TorpedoBomber || \n type == Aircraft_Rts.AircraftType.DiveBomber; \n }
+--L52 [method] internal static void LogOnce() {
+   prev: type == Aircraft_Rts.AircraftType.DiveBomber; | }
+   body: { \n if (_logged) return; \n _logged = true; \n Suite.Log.LogInfo(LogTag + "攻击机中队已合并为 A：B/TB/DB 可混编，攻击剖面按挂载决定"); \n }
+
+### navalsuite\Modules\AirPlus\DockLoadoutEditor.cs  (3 missing, 849 lines)
+--L61 [property] internal static bool IsOpen { get { return _open; } }
+   prev: private static bool _previewDragging; | private static float _previewYaw;
+   body: internal static bool IsOpen { get { return _open; } }
+--L63 [method] internal static void Init() { }
+   prev: internal static bool IsOpen { get { return _open; } }
+   body: internal static void Init() { }
+--L65 [method] internal static void DrawGui() {
+   prev: internal static void Init() { }
+   body: { \n Builder_Camera bc = Builder_Camera.instance; \n if (bc == null || bc.parent == null) \n { \n if (_open) Close(); \n return; \n } \n  \n Event e = Event.current; \n if (e != null && e.type == EventType.KeyDown && e.keyCode == KeyCode.F8 && !e.control && !e.alt) \n { \n Toggle(); \n e.Use(); \n }
+
+### navalsuite\Modules\AirPlus\InfoChainHud.cs  (3 missing, 593 lines)
+--L64 [method] internal static void Tick() {
+   prev: private static float _nextUguiPush; | private static bool _uguiFailed;
+   body: { \n try \n { \n CommLinks.Tick(); \n  \n if (Time.unscaledTime < _nextTry) return; \n _nextTry = Time.unscaledTime + 2f; \n  \n if (!_loggedCanvases && InBattle()) \n { \n _loggedCanvases = true; \n Log("战场 Canvas：" + DescribeCanvases()); \n Log("战场 OnGUI 组件：" + DescribeGuiTypes()); \n }
+--L146 [method] internal static void DrawGui() {
+   prev: // ---------------------------------------------------------------- HUD 绘制
+   body: { \n try \n { \n if (!InBattle()) { HideUgui(); return; } \n // m24256：就算没装 fa18，雷达三波段 / 火控雷达 / 通信通道也该显示； \n // fa18 专属的行（数据链、接触、干扰弹）在没有 fa18 时省略。 \n bool fa18 = Fa18Adapter.Available; \n  \n // m24256/m24585：无面板底色、只有文字；位置在**左侧中部**， \n // 正好压在「武器系统 / 推进系统 / 侦测系统」三行状态的上方。 \n float x = Margin; \n float y = Screen.height - 676f; \n  \n float gain = fa18 ? Fa18Adapter.PlayerGain : 0f;
+--L501 [method] internal static void HideUgui() {
+   prev: } | }
+   body: { \n try { if (_uguiRoot != null && _uguiRoot.activeSelf) _uguiRoot.SetActive(false); } \n catch (Exception) { } \n }
+
+### navalsuite\Modules\AirPlus\PerkPatches.cs  (3 missing, 206 lines)
+--L24 [field] internal static readonly string[] KnownTables = { "Perks" };
+   prev: internal static class SquadronPerkRewrite | {
+   body: { \n if (table == null) return; \n  \n CfgTable cfg = AirPlusModule.Perks; \n if (cfg == null) return; \n  \n List<SquadronPerk> perks = (table.Perks ?? new SquadronPerk[0]).Where(p => p != null).ToList(); \n int rewritten = 0; \n int added = 0; \n  \n // 1) 改写已有的原版 perk：只有配置表里出现且**有值**的键才覆盖，避免空行把原版规则清空 \n foreach (SquadronPerk perk in perks) \n { \n string id = perk.Id.ToString(CultureInfo.InvariantCulture);
+--L26 [method] internal static void Apply(SquadronPerkTable table) {
+   prev: { | internal static readonly string[] KnownTables = { "Perks" };
+   body: { \n if (table == null) return; \n  \n CfgTable cfg = AirPlusModule.Perks; \n if (cfg == null) return; \n  \n List<SquadronPerk> perks = (table.Perks ?? new SquadronPerk[0]).Where(p => p != null).ToList(); \n int rewritten = 0; \n int added = 0; \n  \n // 1) 改写已有的原版 perk：只有配置表里出现且**有值**的键才覆盖，避免空行把原版规则清空 \n foreach (SquadronPerk perk in perks) \n { \n string id = perk.Id.ToString(CultureInfo.InvariantCulture);
+--L168 [class] internal static class SquadronPerkTablePatch {
+   prev: } | [HarmonyPatch(typeof(SquadronPerkTable), "get_PerkTable")]
+   body: { \n [HarmonyPostfix] \n private static void Postfix(SquadronPerkTable __instance, ref IEnumerable<Perk<SquadronModifier>> __result) \n { \n try \n { \n SquadronPerkRewrite.Apply(__instance); \n if (__instance != null) __result = __instance.Perks; \n } \n catch (Exception e) \n { \n Suite.Log.LogError("[AirPlus] perk 表改写失败（已忽略）: " + e); \n } \n }
+
+### navalsuite\Modules\AirPlus\AirMountPatches.cs  (2 missing, 176 lines)
+--L18 [field] internal static bool IconLogged;
+   prev: internal static class AirMountPatches | {
+--L19 [field] internal static bool CollectLogged;
+   prev: { | internal static bool IconLogged;
+
+### navalsuite\Modules\AirPlus\AircraftActivate.cs  (2 missing, 54 lines)
+--L26 [method] internal static void EnsureActive(GameObject go, string where) {
+   prev: internal static class AircraftActivate | {
+   body: { \n if (go == null) return; \n if (go.activeSelf) return; \n if (go.GetComponent<Aircraft_Rts>() == null) return; \n  \n go.SetActive(true); \n Suite.Log.LogInfo("[AirPlus] 飞机实例 " + go.name + " 出生时是关闭状态（" + where + "），已激活；" \n + "否则 Awake 不跑，出击时 InitializeAircraft 会空引用并把客户端踢下线"); \n }
+--L39 [class] internal static class AircraftActivateOnInstantiatePatch {
+   prev: } | [HarmonyPatch(typeof(Mod_Manager), "CustomInstantiate")]
+   body: { \n [HarmonyPostfix] \n private static void Postfix(GameObject __result) \n { \n try \n { \n AircraftActivate.EnsureActive(__result, "Mod_Manager.CustomInstantiate"); \n } \n catch (Exception e) \n { \n Suite.Log.LogWarning("[AirPlus] 激活飞机实例失败: " + e.Message); \n } \n } \n }
+
+### navalsuite\Modules\AirPlus\SquadronTypeFix.cs  (2 missing, 121 lines)
+--L26 [method] internal static void Before(DockSquadron squad, List<Aircraft_Rts> aircraftRtsList) {
+   prev: internal static class SquadronTypeFix | {
+   body: { \n if (squad == null || aircraftRtsList == null) return; \n if (squad.loadAircraftIndex == null || squad.loadAircraftIndex.Length == 0) return; \n if (squad.squadronType == Aircraft_Rts.AircraftType.AirDemonstration) return; \n  \n // 混杂队也要救：按多数派选机种，否则原版会把这个中队一架不剩地丢掉。 \n var counts = new Dictionary<Aircraft_Rts.AircraftType, int>(); \n Aircraft_Rts.AircraftType best = squad.squadronType; \n int bestCount = 0; \n int valid = 0; \n  \n for (int i = 0; i < squad.loadAircraftIndex.Length; i++) \n { \n bool ok;
+--L89 [class] internal static class ProcessDockSquadronTypePatch {
+   prev: } | [HarmonyPatch(typeof(UI_SquadronPanel), "ProcessDockSquadron")]
+   body: { \n [HarmonyPrefix] \n private static void Prefix(DockSquadron s, List<Aircraft_Rts> aircraftRtsList) \n { \n try \n { \n SquadronTypeFix.Before(s, aircraftRtsList); \n } \n catch (Exception e) \n { \n Suite.Log.LogWarning("[AirPlus] 中队机种自愈失败（已忽略）: " + e.Message); \n } \n } \n 
+
+### navalsuite\Modules\AirPlus\VanillaAmmo.cs  (2 missing, 318 lines)
+--L28 [property] internal static bool Done { get; private set; }
+   prev: internal static class VanillaAmmo | {
+   body: internal static bool Done { get; private set; }
+--L44 [method] internal static void Tick() {
+   prev: private static readonly Dictionary<string, int> _seq = | new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+   body: { \n try \n { \n if (Done) return; \n if (Mod_Manager.instance == null) return; \n if (!AmmoCatalog.Ready) return; \n  \n if (!_started) \n { \n _started = true; \n _ids = CollectVanillaAircraftIds(); \n _cursor = 0; \n _signature = SignatureFromIds(_ids); \n // 已经提取过（同一份原版零件清单 + 同样的飞机数）→ 直接跳过，避免每次开场都 LoadPart 188 架（m14572）
+
+### navalsuite\Modules\AirPlus\Fa18EwHudPatch.cs  (1 missing, 61 lines)
+--L18 [field] internal static bool Hide = true;
+   prev: private const string LogTag = "[信息链] "; | private static bool _logged;
+   body: { \n try \n { \n Type ty = GameCompat.FindType("PartMissileLockSystem"); \n if (ty == null) \n { \n Log("没找到 PartMissileLockSystem 类型，跳过 EW 面板接管"); \n return null; \n } \n MethodBase m = AccessTools.Method(ty, "OnGUI"); \n Log(m == null ? "PartMissileLockSystem 上没有 OnGUI" : "准备接管 PartMissileLockSystem.OnGUI 的绘制"); \n return m; \n } \n catch (Exception ex)
+
+### navalsuite\Modules\AirPlus\Fa18VisionBridge.cs  (1 missing, 26 lines)
+--L13 [method] internal static void Tick() {
+   prev: private static bool _registered; | private static bool _first = true;
+   body: { \n // 火控雷达是信息链的前置条件：没有火控雷达时中波段不再直接算「看见」 \n bool on = Fa18Adapter.Available && Fa18Tuning.MediumBandGivesVision && \n NavalSuite.FireControlRadar.PlayerReady; \n if (_first || on != _registered) \n { \n _first = false; \n _registered = on; \n NavalSuite.Fa18Bridge.Set(on, on ? Fa18Adapter.SpottedByBand : null); \n } \n }

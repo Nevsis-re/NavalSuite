@@ -1,0 +1,14 @@
+﻿# NaSFoundation mod 清单（可被启动器直接读写，也可手工编辑）
+id = suilt.navalsuite.air
+name = NavalSuite 航空与挂载
+version = 1.0
+author = nevsis
+description = 飞机弹药挂载、机种覆盖、额外存档、fa18 适配、模型导入（F7/F8/F11）。
+dependencies = suilt.navalsuite.base, suilt.navalsuite.radar, suilt.navalsuite.weapons
+optionalDependencies = suilt.navalsuite.tactics
+conflicts = 
+assemblies = suilt.NavalSuite.Air.dll
+autoPatch = 0
+enabled = 1
+workshopId = 
+

@@ -1,0 +1,14 @@
+﻿# NaSFoundation mod 清单（可被启动器直接读写，也可手工编辑）
+id = suilt.navalsuite.perf
+name = NavalSuite 性能优化
+version = 1.0
+author = nevsis
+description = 渲染优化、船坞性能、船体合批。
+dependencies = suilt.navalsuite.base
+optionalDependencies = 
+conflicts = 
+assemblies = suilt.NavalSuite.Perf.dll
+autoPatch = 0
+enabled = 1
+workshopId = 
+

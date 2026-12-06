@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>NavalMissileTweaks</AssemblyName>
+    <RootNamespace>NavalMissileTweaks</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <OutputPath>E:\navalart\BepInEx\plugins\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Plugin.cs" />
+    <Compile Include="SalvoManager.cs" />
+    <Compile Include="Patches\DynamicInterceptionRatePatch.cs" />
+    <Compile Include="Patches\TubeLaunchClientSalvoPatch.cs" />
+    <Compile Include="Patches\MissileLaunchTrackerPatch.cs" />
+    <Compile Include="Patches\MissileDestroyedPatch.cs" />
+    <Compile Include="Patches\MissileHitSelfIgnorePatch.cs" />
+    <Compile Include="Patches\MissilePanelMergePatch.cs" />
+    <Compile Include="Patches\MissileButtonHidePatch.cs" />
+    <Compile Include="Patches\MissileButtonSweepPatch.cs" />
+    <Compile Include="Patches\AntiFlyObjectFrequencyPatch.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>E:\navalart\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>E:\navalart\BepInEx\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>E:\navalart\NavalArt_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mirror">
+      <HintPath>E:\navalart\NavalArt_Data\Managed\Mirror.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>E:\navalart\NavalArt_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>E:\navalart\NavalArt_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+     <HintPath>E:\navalart\NavalArt_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+     <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

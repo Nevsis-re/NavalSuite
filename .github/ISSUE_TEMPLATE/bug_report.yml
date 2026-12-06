@@ -1,0 +1,70 @@
+name: Bug 报告
+description: 插件功能异常、崩溃、兼容性问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量填全，尤其是日志片段——它能省掉大量来回追问。
+        **不要在 Issue 里上传游戏本体、游戏程序集或别人的 mod 文件。**
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件版本
+      description: 主菜单版本号后面显示的那串，例如 V1.0-nevsis(34)
+    validations:
+      required: true
+
+  - type: input
+    id: game-version
+    attributes:
+      label: 游戏版本
+      description: NavalArt 1.6.1 (Build 1926) 这类信息
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 现象
+      description: 具体发生了什么？期望是什么？
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 进入快速战斗，选择 XX 舰
+        2. 按 XX 打开 XX
+        3. ……
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志片段
+      description: 从 `BepInEx\LogOutput.log` 里截取带 `[模块]` 前缀的相关行
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: config
+    attributes:
+      label: 相关配置
+      description: 如果与配置表有关，贴出 `BepInEx\config\NavalSuite\` 里对应的行（删掉本机路径）
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      description: 系统版本、显卡、其它 mod / 覆盖层（ReShade、录屏、加速器）
+    validations:
+      required: false

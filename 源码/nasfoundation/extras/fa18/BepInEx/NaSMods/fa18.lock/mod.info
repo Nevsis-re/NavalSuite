@@ -1,0 +1,18 @@
+# FA18 演示 · 隔离加载 mod
+# 作用：原 demo 分发的 Assembly-CSharp.dll 相对原版只多了一条
+#   call PartMissileLockSystem::Ensure()  （位于 RunTime_Manager.Awake 最前面）
+# 本 mod 用 Harmony Prefix 在运行时补上这条调用，原版 Assembly-CSharp.dll 完全不动。
+#
+# 授权：fa18 演示 mod（fa18final.namod / fa18finalconfig.xml 及本隔离加载器）
+#   经 fa18 mod 原作者授权，允许在 NaSFoundation 套件中集成、改造并随包分发；
+#   原始作品版权仍归原作者，本套件只提供兼容层与运行时适配，不主张其著作权。
+
+id = fa18.isolation
+name = FA18 演示（游戏程序集隔离加载）
+version = 1.0.0
+author = nevsis
+description = 运行时补上 fa18 需要的 PartMissileLockSystem.Ensure 调用，不替换 Assembly-CSharp.dll。经 fa18 mod 原作者授权随 NaSFoundation 套件分发（版权归原作者）。
+entry = Fa18Lock.dll
+enabled = 1
+autoPatch = 0
+optionalDependencies = fa18.toolcore

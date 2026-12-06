@@ -1,0 +1,14 @@
+﻿# NaSFoundation mod 清单（可被启动器直接读写，也可手工编辑）
+id = suilt.navalsuite.radar
+name = NavalSuite 雷达与视野
+version = 1.0
+author = nevsis
+description = 雷达探测距离、视野判定、fa18 三波段、数据链推送。
+dependencies = suilt.navalsuite.base
+optionalDependencies = 
+conflicts = 
+assemblies = suilt.NavalSuite.Radar.dll
+autoPatch = 0
+enabled = 1
+workshopId = 
+

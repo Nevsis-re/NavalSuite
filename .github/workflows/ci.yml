@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  # 纯静态检查，不需要游戏程序集，任何 PR 都能跑
+  ps1-encoding-and-paths:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查 .ps1 是否为 UTF-8 BOM
+        shell: pwsh
+        run: |
+          $bad = @()
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $bytes = [IO.File]::ReadAllBytes($_.FullName)
+            if ($bytes.Length -lt 3 -or $bytes[0] -ne 0xEF -or $bytes[1] -ne 0xBB -or $bytes[2] -ne 0xBF) {
+              $bad += $_.FullName
+            }
+          }
+          if ($bad.Count -gt 0) {
+            Write-Host "以下脚本缺少 UTF-8 BOM（Windows PowerShell 5.1 会把中文读成乱码）："
+            $bad | ForEach-Object { Write-Host "  $_" }
+            exit 1
+          }
+          Write-Host "全部 .ps1 均为 UTF-8 BOM。"
+
+      - name: 检查是否混入本机绝对路径
+        shell: pwsh
+        run: |
+          $pattern = '[A-Za-z]:\\{1,2}(Users\\{1,2}[^\\]+|Program Files|Games?|Steam|SteamLibrary|Blender|Download)'
+          $hits = Get-ChildItem -Recurse -File -Include *.ps1,*.bat,*.cmd,*.md,*.txt,*.json,*.yml,*.cs |
+            Where-Object { $_.FullName -notmatch '\\\.git\\' } |
+            Select-String -Pattern $pattern
+          if ($hits) {
+            $hits | ForEach-Object { Write-Host ("{0}:{1}: {2}" -f $_.Path, $_.LineNumber, $_.Line.Trim()) }
+            Write-Host "包内不得出现使用者本机路径（游戏目录应通过参数/环境变量传入）。"
+            exit 1
+          }
+          Write-Host "未发现本机绝对路径。"
+
+  # 有游戏程序集时才能编译；Fork 里没有，因此只在手动触发时跑
+  build:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 构建插件
+        shell: pwsh
+        run: |
+          if (-not $env:NAVALART_DIR) {
+            Write-Host "未设置 NAVALART_DIR（需要正版游戏目录才有 Assembly-CSharp.dll 可引用），跳过。"
+            exit 0
+          }
+          .\源码\navalsuite\build.ps1
+          .\源码\nasfoundation\build.ps1
+          .\源码\nasfoundation\launcher\build_launcher.ps1

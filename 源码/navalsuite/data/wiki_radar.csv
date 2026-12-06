@@ -1,0 +1,10 @@
+model,role,range_aa_km,range_as_km,band,source
+AN/SPY-1,both,370,,E/F,https://wapbaike.baidu.com/item/火控雷达
+346型雷达,both,,,,https://wapbaike.baidu.com/item/346相控阵雷达/68988333
+顶板雷达（MP-710 Top Plate）,both,230,,C,https://wapbaike.baidu.com/item/顶板三坐标雷达/1238965
+382型雷达,aa,250,,,https://wapbaike.baidu.com/item/顶板三坐标雷达/1238965
+搜索雷达（通用）,aa,400,,L/S/UHF,https://wapbaike.baidu.com/item/搜索雷达/6801885
+火控雷达（通用）,fc,,,X,https://wapbaike.baidu.com/item/火控雷达
+导航雷达（通用）,as,,,,https://wapbaike.baidu.com/item/导航雷达
+舰载相控阵雷达（通用）,both,,,,https://wapbaike.baidu.com/item/舰载相控阵雷达
+对空警戒雷达（通用）,aa,,,,https://wapbaike.baidu.com/item/对空警戒雷达

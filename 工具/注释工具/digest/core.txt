@@ -1,0 +1,687 @@
+
+### navalsuite\Core\CfgTable.cs  (25 missing, 354 lines)
+--L12 [field] public string Id = "";
+   prev: public sealed class CfgEntry | {
+--L13 [field] public string Prop = "";
+   prev: { | public string Id = "";
+--L14 [field] public string Value = "";
+   prev: public string Id = ""; | public string Prop = "";
+--L15 [field] public string Note;
+   prev: public string Prop = ""; | public string Value = "";
+   body: public string Key { get { return Id + "." + Prop; } }
+--L16 [field] public int Line;
+   prev: public string Value = ""; | public string Note;
+   body: public string Key { get { return Id + "." + Prop; } }
+--L18 [property] public string Key { get { return Id + "." + Prop; } }
+   prev: public string Note; | public int Line;
+   body: public string Key { get { return Id + "." + Prop; } }
+--L19 [method] public override string ToString() { return Key + " = " + Value; }
+   prev: public int Line; | public string Key { get { return Id + "." + Prop; } }
+   body: public override string ToString() { return Key + " = " + Value; }
+--L29 [field] public string Name;
+   prev: public sealed class CfgTable | {
+--L30 [field] public string FilePath;
+   prev: { | public string Name;
+--L36 [method] public CfgTable(string name, string filePath) { Name = name; FilePath = filePath; }
+   prev: private readonly Dictionary<string, CfgEntry> _index = new Dictionary<string, CfgEntry>(StringComparer.OrdinalIgnoreCase); | private readonly Dictionary<string, string> _memo = new Dictionary<string, string>(StringComparer.Ordinal);
+   body: public CfgTable(string name, string filePath) { Name = name; FilePath = filePath; }
+--L38 [property] public int Count { get { return _index.Count; } }
+   prev: public CfgTable(string name, string filePath) { Name = name; FilePath = filePath; }
+   body: public int Count { get { return _index.Count; } }
+--L40 [property] public List<CfgEntry> Entries {
+   prev: public int Count { get { return _index.Count; } }
+   body: { \n get \n { \n var list = new List<CfgEntry>(); \n for (int i = 0; i < _items.Count; i++) \n { \n var e = _items[i] as CfgEntry; \n if (e != null) list.Add(e); \n } \n return list; \n } \n }
+--L56 [method] public bool Has(string id, string prop) {
+   prev: // ---------------- 读 ----------------
+   body: { \n return id != null && _index.ContainsKey(id + "." + prop); \n }
+--L61 [method] public string GetString(string id, string prop, string def) {
+   prev: return id != null && _index.ContainsKey(id + "." + prop); | }
+   body: { \n CfgEntry e; \n if (id != null && _index.TryGetValue(id + "." + prop, out e)) return e.Value; \n return def; \n }
+--L68 [method] public float GetFloat(string id, string prop, float def) {
+   prev: return def; | }
+   body: { \n CfgEntry e; \n if (id != null && _index.TryGetValue(id + "." + prop, out e)) \n { \n float v; \n if (float.TryParse(e.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out v)) return v; \n } \n return def; \n }
+--L79 [method] public int GetInt(string id, string prop, int def) {
+   prev: return def; | }
+   body: { \n CfgEntry e; \n if (id != null && _index.TryGetValue(id + "." + prop, out e)) \n { \n int v; \n if (int.TryParse(e.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out v)) return v; \n } \n return def; \n }
+--L90 [method] public bool GetBool(string id, string prop, bool def) {
+   prev: return def; | }
+   body: { \n CfgEntry e; \n if (id != null && _index.TryGetValue(id + "." + prop, out e)) return ParseBool(e.Value, def); \n return def; \n }
+--L97 [method] public static bool ParseBool(string s, bool def) {
+   prev: return def; | }
+   body: { \n if (string.IsNullOrEmpty(s)) return def; \n s = s.Trim().ToLowerInvariant(); \n if (s == "1" || s == "true" || s == "yes" || s == "on" || s == "是") return true; \n if (s == "0" || s == "false" || s == "no" || s == "off" || s == "否") return false; \n return def; \n }
+--L181 [method] public float GetFloatLoose(string nameOrId, string prop, float def) {
+   prev: return best; | }
+   body: { \n string v, id; \n if (!TryGetLoose(nameOrId, prop, out v, out id)) return def; \n float f; \n return float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out f) ? f : def; \n }
+--L189 [method] public int GetIntLoose(string nameOrId, string prop, int def) {
+   prev: return float.TryParse(v, NumberStyles.Float, CultureInfo.InvariantCulture, out f) ? f : def; | }
+   body: { \n string v, id; \n if (!TryGetLoose(nameOrId, prop, out v, out id)) return def; \n int i; \n return int.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out i) ? i : def; \n }
+--L197 [method] public bool GetBoolLoose(string nameOrId, string prop, bool def) {
+   prev: return int.TryParse(v, NumberStyles.Integer, CultureInfo.InvariantCulture, out i) ? i : def; | }
+   body: { \n string v, id; \n if (!TryGetLoose(nameOrId, prop, out v, out id)) return def; \n return ParseBool(v, def); \n }
+--L206 [method] public CfgEntry Set(string id, string prop, string value, string note = null) {
+   prev: // ---------------- 写（供表编辑器 / 补全工具使用） ----------------
+   body: { \n string key = id + "." + prop; \n CfgEntry e; \n if (_index.TryGetValue(key, out e)) \n { \n e.Value = value; \n if (note != null) e.Note = note; \n } \n else \n { \n e = new CfgEntry { Id = id, Prop = prop, Value = value, Note = note }; \n _items.Add(e); \n _index[key] = e; \n }
+--L246 [method] public void AppendRaw(string line) {
+   prev: return true; | }
+   body: { \n _items.Add(line); \n }
+--L275 [method] public void Reload() {
+   prev: // ---------------- 载入 / 保存 ----------------
+   body: { \n _items.Clear(); \n _index.Clear(); \n _memo.Clear(); \n if (!File.Exists(FilePath)) return; \n  \n string[] lines; \n try { lines = File.ReadAllLines(FilePath, Encoding.UTF8); } \n catch (Exception ex) { SafeLog("[NavalSuite] 读取配置表失败 " + FilePath + ": " + ex.Message); return; } \n  \n for (int i = 0; i < lines.Length; i++) \n { \n string raw = lines[i]; \n string line = raw.Trim();
+--L334 [method] public void Save() {
+   prev: } | }
+   body: { \n var sb = new StringBuilder(); \n for (int i = 0; i < _items.Count; i++) \n { \n var e = _items[i] as CfgEntry; \n if (e == null) { sb.Append((string)_items[i]).Append("\r\n"); continue; } \n sb.Append(e.Id).Append('.').Append(e.Prop).Append(" = ").Append(e.Value); \n if (!string.IsNullOrEmpty(e.Note)) sb.Append("   # ").Append(e.Note); \n sb.Append("\r\n"); \n } \n try { File.WriteAllText(FilePath, sb.ToString(), new UTF8Encoding(false)); } \n catch (Exception ex) { SafeLog("[NavalSuite] 写配置表失败 " + FilePath + ": " + ex.Message); } \n }
+
+### navalsuite\Core\VanillaUi.cs  (19 missing, 393 lines)
+--L19 [property] internal static bool Ready { get; private set; }
+   prev: private const string LogTag = "[原版UI] "; | private const string PanelProtoName = "Image_BuildTools";
+   body: internal static bool Ready { get; private set; }
+--L20 [field] internal static Action<string> LogHook;
+   prev: private const string PanelProtoName = "Image_BuildTools"; | internal static bool Ready { get; private set; }
+   body: internal static Transform Canvas { get; private set; }
+--L21 [property] internal static Transform Canvas { get; private set; }
+   prev: internal static bool Ready { get; private set; } | internal static Action<string> LogHook;
+   body: internal static Transform Canvas { get; private set; }
+--L33 [method] internal static void Init() {
+   prev: // ------------------------------------------------------------------ 初始化
+   body: { \n Ready = false; \n Canvas = null; \n try \n { \n UI_ModifyPanel panel = UI_ModifyPanel.Instance; \n Builder_Camera bc = Builder_Camera.instance; \n if (panel == null || bc == null || bc.multiSelectWindow == null || bc.parent == null) return; \n  \n Canvas = bc.multiSelectWindow.parent;      // HideGroup1（和原版工具栏同一层） \n _panelProto = bc.multiSelectWindow.gameObject; \n _textProto = panel.Image_text; \n _buttonProto = panel.Image_Button; \n _toggleProto = panel.Image_Toggle;
+--L76 [class] internal sealed class Panel {
+   prev: // ------------------------------------------------------------------ 面板
+   body: { \n internal GameObject Root; \n internal RectTransform Rect; \n internal Transform Body; \n internal Text Title; \n internal Action OnClosed; \n internal readonly List<GameObject> Widgets = new List<GameObject>(); \n  \n internal void SetVisible(bool on) \n { \n if (Root != null && Root.activeSelf != on) Root.SetActive(on); \n } \n  \n internal bool Visible { get { return Root != null && Root.activeSelf; } }
+--L78 [field] internal GameObject Root;
+   prev: internal sealed class Panel | {
+--L79 [field] internal RectTransform Rect;
+   prev: { | internal GameObject Root;
+--L80 [field] internal Transform Body;
+   prev: internal GameObject Root; | internal RectTransform Rect;
+--L81 [field] internal Text Title;
+   prev: internal RectTransform Rect; | internal Transform Body;
+--L82 [field] internal Action OnClosed;
+   prev: internal Transform Body; | internal Text Title;
+--L83 [field] internal readonly List<GameObject> Widgets = new List<GameObject>();
+   prev: internal Text Title; | internal Action OnClosed;
+   body: { \n if (Root != null && Root.activeSelf != on) Root.SetActive(on); \n }
+--L85 [method] internal void SetVisible(bool on) {
+   prev: internal Action OnClosed; | internal readonly List<GameObject> Widgets = new List<GameObject>();
+   body: { \n if (Root != null && Root.activeSelf != on) Root.SetActive(on); \n }
+--L90 [property] internal bool Visible { get { return Root != null && Root.activeSelf; } }
+   prev: if (Root != null && Root.activeSelf != on) Root.SetActive(on); | }
+   body: internal bool Visible { get { return Root != null && Root.activeSelf; } }
+--L139 [method] internal static void Close(Panel p) {
+   prev: } | }
+   body: { \n if (p == null) return; \n if (p.Root != null) UnityEngine.Object.Destroy(p.Root); \n p.Root = null; \n if (p.OnClosed != null) p.OnClosed(); \n }
+--L149 [method] internal static Text Label(Panel p, float x, float y, float w, float h, string text, int size = 13, TextAnchor anchor = TextAnchor.MiddleLeft, Color? color = null) {
+   prev: // ------------------------------------------------------------------ 控件
+   body: { \n if (p == null || _textProto == null) return null; \n GameObject go = UnityEngine.Object.Instantiate(_textProto); \n go.name = "L_" + Short(text); \n go.transform.SetParent(p.Body, false); \n go.SetActive(true); \n DestroyAutoTranslation(go); \n Text t = go.GetComponent<Text>(); \n if (t != null) \n { \n t.text = text; \n t.fontSize = size; \n t.alignment = anchor; \n t.raycastTarget = false;
+--L173 [method] internal static Button Button(Panel p, float x, float y, float w, float h, string label, Action onClick) {
+   prev: return t; | }
+   body: { \n if (p == null || _buttonProto == null) return null; \n GameObject go = UnityEngine.Object.Instantiate(_buttonProto); \n go.name = "B_" + Short(label); \n go.transform.SetParent(p.Body, false); \n go.SetActive(true); \n DestroyAutoTranslation(go); \n Text t = go.GetComponentInChildren<Text>(true); \n if (t != null) \n { \n t.text = label; \n t.fontSize = 14; \n t.alignment = TextAnchor.MiddleCenter; \n }
+--L202 [method] internal static Toggle Toggle(Panel p, float x, float y, float w, float h, string label, bool value, Action<bool> onChange) {
+   prev: return b; | }
+   body: { \n if (p == null || _toggleProto == null) return null; \n GameObject go = UnityEngine.Object.Instantiate(_toggleProto); \n go.name = "T_" + Short(label); \n go.transform.SetParent(p.Body, false); \n go.SetActive(true); \n DestroyAutoTranslation(go); \n Text t = go.GetComponentInChildren<Text>(true); \n if (t != null) { t.text = label; t.fontSize = 14; } \n Toggle tg = go.GetComponentInChildren<Toggle>(true); \n if (tg != null) \n { \n tg.onValueChanged.RemoveAllListeners(); \n tg.SetIsOnWithoutNotify(value);
+--L225 [method] internal static InputField Input(Panel p, float x, float y, float w, float h, string value, Action<string> onChange) {
+   prev: return tg; | }
+   body: { \n if (p == null || _inputProto == null) return null; \n GameObject go = UnityEngine.Object.Instantiate(_inputProto); \n go.name = "I_" + value; \n go.transform.SetParent(p.Body, false); \n go.SetActive(true); \n DestroyAutoTranslation(go); \n InputField f = go.GetComponentInChildren<InputField>(true); \n if (f != null) \n { \n f.onValueChanged.RemoveAllListeners(); \n f.SetTextWithoutNotify(value ?? ""); \n if (onChange != null) f.onValueChanged.AddListener(delegate (string v) { try { onChange(v); } catch (Exception ex) { Warn("输入回调异常: " + ex.Message); } }); \n }
+--L305 [method] internal static Transform FindDeep(Transform root, string name) {
+   prev: // ------------------------------------------------------------------ 工具
+   body: { \n if (root == null) return null; \n if (root.name == name) return root; \n for (int i = 0; i < root.childCount; i++) \n { \n Transform r = FindDeep(root.GetChild(i), name); \n if (r != null) return r; \n } \n return null; \n }
+
+### navalsuite\Core\Tables.cs  (18 missing, 700 lines)
+--L13 [field] public const string Parts = "parts";
+   prev: public static class Tables | {
+--L14 [field] public const string Missiles = "missiles";
+   prev: { | public const string Parts = "parts";
+--L15 [field] public const string Weapons = "weapons";
+   prev: public const string Parts = "parts"; | public const string Missiles = "missiles";
+--L16 [field] public const string Radars = "radars";
+   prev: public const string Missiles = "missiles"; | public const string Weapons = "weapons";
+--L17 [field] public const string Ai = "ai";
+   prev: public const string Weapons = "weapons"; | public const string Radars = "radars";
+--L18 [field] public const string Aircraft = "aircraft";
+   prev: public const string Radars = "radars"; | public const string Ai = "ai";
+--L19 [field] public const string Perks = "perks";
+   prev: public const string Ai = "ai"; | public const string Aircraft = "aircraft";
+--L20 [field] public const string Hidden = "hidden";
+   prev: public const string Aircraft = "aircraft"; | public const string Perks = "perks";
+--L21 [field] public const string World = "world";
+   prev: public const string Perks = "perks"; | public const string Hidden = "hidden";
+--L22 [field] public const string Ammo = "ammo";
+   prev: public const string Hidden = "hidden"; | public const string World = "world";
+--L23 [field] public const string Loadouts = "loadouts";
+   prev: public const string World = "world"; | public const string Ammo = "ammo";
+--L24 [field] public const string Chaff = "chaff";
+   prev: public const string Ammo = "ammo"; | public const string Loadouts = "loadouts";
+--L25 [field] public const string Datalink = "datalink";
+   prev: public const string Loadouts = "loadouts"; | public const string Chaff = "chaff";
+--L26 [field] public const string Features = "features";
+   prev: public const string Chaff = "chaff"; | public const string Datalink = "datalink";
+--L28 [field] public static string Dir;
+   prev: public const string Datalink = "datalink"; | public const string Features = "features";
+--L33 [method] public static void Init(string dir) {
+   prev: private static readonly Dictionary<string, CfgTable> _tables = | new Dictionary<string, CfgTable>(StringComparer.OrdinalIgnoreCase);
+   body: { \n Dir = dir; \n _tables.Clear(); \n string[] all = { Parts, Missiles, Weapons, Radars, Ai, Aircraft, Perks, Hidden, World, Ammo, Loadouts, Chaff, Datalink, Features }; \n for (int i = 0; i < all.Length; i++) Get(all[i]); \n }
+--L41 [method] public static CfgTable Get(string name) {
+   prev: for (int i = 0; i < all.Length; i++) Get(all[i]); | }
+   body: { \n CfgTable t; \n if (_tables.TryGetValue(name, out t)) return t; \n  \n string path = Path.Combine(Dir, name + ".txt"); \n bool isNew = !File.Exists(path); \n t = new CfgTable(name, path); \n _tables[name] = t; \n  \n string header = Header(name); \n if (isNew) \n { \n if (!string.IsNullOrEmpty(header)) t.AppendRaw(header); \n try { t.Save(); }
+--L70 [method] public static void ReloadAll() {
+   prev: return t; | }
+   body: { \n foreach (var kv in _tables) kv.Value.Reload(); \n }
+
+### navalsuite\Core\GameCompat.cs  (16 missing, 491 lines)
+--L38 [field] public bool Visual = true;
+   prev: private sealed class ContactState | {
+--L39 [field] public bool Radar = true;
+   prev: { | public bool Visual = true;
+--L120 [method] internal static bool VisualContact(Ship_Manager ship) {
+   prev: } | }
+   body: { \n if (ship == null) return false; \n if (NativeVisualField != null) \n { \n try { return (bool)NativeVisualField.GetValue(ship); } \n catch (Exception) { } \n } \n return ContactOf(ship).Visual; \n }
+--L131 [method] internal static bool RadarContact(Ship_Manager ship) {
+   prev: return ContactOf(ship).Visual; | }
+   body: { \n if (ship == null) return false; \n if (NativeRadarField != null) \n { \n try { return (bool)NativeRadarField.GetValue(ship); } \n catch (Exception) { } \n } \n return ContactOf(ship).Radar; \n }
+--L311 [method] internal static void SetDockBatchMinParts(int minParts) {
+   prev: catch (Exception) { } | }
+   body: { \n if (DockBatcherMinParts == null) return; \n try { DockBatcherMinParts.SetValue(null, minParts); } \n catch (Exception) { } \n }
+--L324 [class] internal sealed class RocketInfo {
+   prev: // 旧版把这三个参数直接写在 AirWeapon_Bomb 上，新版没有这些字段， | // 这里用 ConditionalWeakTable 存（键是挂点组件，组件销毁后自动回收）。
+   body: { \n public float AttackRange; \n public float RocketSpeed; \n public int Salvo = 1; \n public string AmmoId; \n /// <summary>true = 导弹（高速直线弹/可交给 demo 模组），false = 火箭弹（原版投弹式齐射）。</summary> \n public bool IsMissile; \n public float Damage; \n public float Penetration; \n /// <summary>Weapon_Bullet.BulletType 的整数值（避免两个版本枚举字段差异）。</summary> \n public int BulletType; \n }
+--L326 [field] public float AttackRange;
+   prev: internal sealed class RocketInfo | {
+--L327 [field] public float RocketSpeed;
+   prev: { | public float AttackRange;
+--L328 [field] public int Salvo = 1;
+   prev: public float AttackRange; | public float RocketSpeed;
+--L329 [field] public string AmmoId;
+   prev: public float RocketSpeed; | public int Salvo = 1;
+--L332 [field] public float Damage;
+   prev: /// <summary>true = 导弹（高速直线弹/可交给 demo 模组），false = 火箭弹（原版投弹式齐射）。</summary> | public bool IsMissile;
+--L333 [field] public float Penetration;
+   prev: public bool IsMissile; | public float Damage;
+--L353 [method] internal static void SetRocket(AirWeapon_Bomb bomb, float attackRange, float rocketSpeed, int salvo, string ammoId) {
+   prev: private static readonly FieldInfo BombSalvoField = | typeof(AirWeapon_Bomb).GetField("salvo", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+   body: { \n if (bomb == null) return; \n RocketInfo info = Rockets.GetOrCreateValue(bomb); \n info.AttackRange = attackRange; \n info.RocketSpeed = rocketSpeed; \n info.Salvo = salvo < 1 ? 1 : salvo; \n info.AmmoId = ammoId; \n info.IsMissile = false; \n  \n try \n { \n if (BombAttackRangeField != null) BombAttackRangeField.SetValue(bomb, attackRange); \n if (BombRocketSpeedField != null) BombRocketSpeedField.SetValue(bomb, rocketSpeed); \n if (BombSalvoField != null) BombSalvoField.SetValue(bomb, salvo < 1 ? 1 : salvo);
+--L372 [method] internal static RocketInfo GetRocket(AirWeapon_Bomb bomb) {
+   prev: catch (Exception) { } | }
+   body: { \n if (bomb == null) return null; \n RocketInfo info; \n return Rockets.TryGetValue(bomb, out info) ? info : null; \n }
+--L379 [method] internal static bool IsRocket(AirWeapon_Bomb bomb) {
+   prev: return Rockets.TryGetValue(bomb, out info) ? info : null; | }
+   body: { \n RocketInfo info = GetRocket(bomb); \n return info != null && info.AttackRange > 0f && !info.IsMissile; \n }
+--L408 [method] internal static bool IsMissile(AirWeapon_Bomb bomb) {
+   prev: catch (Exception) { } | }
+   body: { \n RocketInfo info = GetRocket(bomb); \n return info != null && info.IsMissile && info.AttackRange > 0f; \n }
+
+### navalsuite\Core\Suite.cs  (16 missing, 326 lines)
+--L23 [field] internal const string Guid = "suilt.navalsuite";
+   prev: internal static class Suite | {
+--L24 [field] internal const string Version = "1.0.33";
+   prev: { | internal const string Guid = "suilt.navalsuite";
+--L26 [field] internal static BaseUnityPlugin Instance;
+   prev: internal const string Guid = "suilt.navalsuite"; | internal const string Version = "1.0.33";
+--L27 [field] internal static ManualLogSource Log;
+   prev: internal const string Version = "1.0.33"; | internal static BaseUnityPlugin Instance;
+--L28 [field] internal static Harmony Harmony;
+   prev: internal static BaseUnityPlugin Instance; | internal static ManualLogSource Log;
+--L33 [field] internal static ConfigEntry<bool> Verbose;
+   prev: /// <summary>配置表目录：BepInEx\config\NavalSuite\</summary> | internal static string TableDir;
+--L35 [field] internal static readonly List<ISuiteModule> Modules = new List<ISuiteModule>();
+   prev: internal static ConfigEntry<bool> Verbose;
+--L92 [method] internal static void DiscoverModules() {
+   prev: // 模块发现 / 初始化 / 打补丁（全部用反射，Core 不硬引用模块类型） | // ------------------------------------------------------------------
+   body: { \n var found = new List<ISuiteModule>(); \n foreach (var asm in PluginAssemblies()) \n { \n Type[] types; \n try { types = asm.GetTypes(); } \n catch (ReflectionTypeLoadException ex) { types = ex.Types; } \n catch (Exception ex) \n { \n if (Log != null) Log.LogWarning("[NavalSuite] 枚举程序集失败 " + asm.GetName().Name + ": " + ex.Message); \n continue; \n } \n foreach (var t in types) \n {
+--L124 [method] internal static void InitializeModules() {
+   prev: Modules.AddRange(found); | }
+   body: { \n for (int i = 0; i < Modules.Count; i++) \n { \n var m = Modules[i]; \n try \n { \n string feat = FeatureGate.FeatureOf(m.GetType()); \n if (feat != null && !FeatureGate.On(feat)) \n { \n if (Log != null) Log.LogInfo("[功能开关] 跳过模块 " + m.Name + "（" + feat + ".enabled = 0）"); \n continue; \n } \n m.Initialize(); \n if (Verbose != null && Verbose.Value && Log != null) Log.LogInfo("[NavalSuite] 模块已初始化: " + m.Name);
+--L254 [method] internal static void ReloadAll() {
+   prev: // 热重载 / 启动摘要 / 帧时间统计 | // ------------------------------------------------------------------
+   body: { \n try { Tables.ReloadAll(); } \n catch (Exception ex) { if (Log != null) Log.LogError("[NavalSuite] 重读配置表失败: " + ex); } \n  \n for (int i = 0; i < Modules.Count; i++) \n { \n try { Modules[i].OnReload(); } \n catch (Exception ex) { if (Log != null) Log.LogError("[NavalSuite] 模块重载失败 " + Modules[i].Name + ": " + ex); } \n } \n  \n // 各模块的 OnReload 已覆盖自己负责的系统（弹药量在 WeaponsModule.OnReload 里） \n  \n if (Log != null) Log.LogInfo("[NavalSuite] 配置已重载（" + DateTime.Now.ToString("HH:mm:ss") + "）"); \n }
+--L270 [method] internal static void LogSummary() {
+   prev: if (Log != null) Log.LogInfo("[NavalSuite] 配置已重载（" + DateTime.Now.ToString("HH:mm:ss") + "）"); | }
+   body: { \n string[] names = { "parts", "missiles", "weapons", "radars", "ai", "aircraft", "perks", "hidden", "world" }; \n var sb = new System.Text.StringBuilder(); \n for (int i = 0; i < names.Length; i++) \n { \n int count = 0; \n try { count = Tables.Get(names[i]).Count; } \n catch (Exception ex) { if (Log != null) Log.LogWarning("[NavalSuite] 表 " + names[i] + " 读取失败: " + ex.Message); } \n if (sb.Length > 0) sb.Append(", "); \n sb.Append(names[i]).Append('=').Append(count); \n } \n if (Log != null) Log.LogInfo("[NavalSuite] 表条目: " + sb); \n  \n var ms = new System.Text.StringBuilder();
+--L293 [property] internal static float FrameAvgDt { get; private set; }
+   prev: if (Log != null) Log.LogInfo("[NavalSuite] 模块: " + ms); | }
+   body: internal static float FrameAvgDt { get; private set; }
+--L294 [property] internal static float FrameMaxDt { get; private set; }
+   prev: } | internal static float FrameAvgDt { get; private set; }
+   body: internal static float FrameMaxDt { get; private set; }
+--L295 [property] internal static float FrameLastDt { get; private set; }
+   prev: internal static float FrameAvgDt { get; private set; } | internal static float FrameMaxDt { get; private set; }
+   body: internal static float FrameLastDt { get; private set; }
+--L296 [property] internal static int FrameSamples { get; private set; }
+   prev: internal static float FrameMaxDt { get; private set; } | internal static float FrameLastDt { get; private set; }
+   body: internal static int FrameSamples { get; private set; }
+--L319 [method] internal static void ResetFrameStats() {
+   prev: } | }
+   body: { \n FrameAvgDt = 0f; \n FrameMaxDt = 0f; \n FrameSamples = 0; \n }
+
+### navalsuite\Core\PerfGuard.cs  (15 missing, 178 lines)
+--L24 [field] internal static float BudgetMs = 3.5f;
+   prev: internal static class PerfGuard | {
+--L25 [field] internal const float ReportInterval = 20f;
+   prev: { | internal static float BudgetMs = 3.5f;
+   body: { \n internal double Sum; \n internal double Max; \n internal int Count; \n internal int Skipped; \n internal double Ema; \n internal double Avg { get { return Count > 0 ? Sum / Count : 0.0; } } \n }
+--L29 [field] internal double Sum;
+   prev: private sealed class Cost | {
+--L30 [field] internal double Max;
+   prev: { | internal double Sum;
+--L31 [field] internal int Count;
+   prev: internal double Sum; | internal double Max;
+   body: internal double Avg { get { return Count > 0 ? Sum / Count : 0.0; } }
+--L32 [field] internal int Skipped;
+   prev: internal double Max; | internal int Count;
+   body: internal double Avg { get { return Count > 0 ? Sum / Count : 0.0; } }
+--L33 [field] internal double Ema;
+   prev: internal int Count; | internal int Skipped;
+   body: internal double Avg { get { return Count > 0 ? Sum / Count : 0.0; } }
+--L34 [property] internal double Avg { get { return Count > 0 ? Sum / Count : 0.0; } }
+   prev: internal int Skipped; | internal double Ema;
+   body: internal double Avg { get { return Count > 0 ? Sum / Count : 0.0; } }
+--L45 [property] internal static double FrameMs { get { return _frameMs; } }
+   prev: private static int _skipped; | private static bool _recording;   // 只在 Update 帧内统计，避免把 Awake 的 Init 耗时算成每帧成本
+   body: internal static double FrameMs { get { return _frameMs; } }
+--L46 [property] internal static int SkippedThisSecond { get { return _skipped; } }
+   prev: private static bool _recording;   // 只在 Update 帧内统计，避免把 Awake 的 Init 耗时算成每帧成本 | internal static double FrameMs { get { return _frameMs; } }
+   body: internal static int SkippedThisSecond { get { return _skipped; } }
+--L48 [method] internal static void BeginFrame() {
+   prev: internal static double FrameMs { get { return _frameMs; } } | internal static int SkippedThisSecond { get { return _skipped; } }
+   body: { \n _frameMs = 0.0; \n _frames++; \n _recording = true; \n }
+--L55 [method] internal static void EndFrame() {
+   prev: _recording = true; | }
+   body: { \n _recording = false; \n }
+--L79 [method] internal static void Record(string label, long startTimestamp) {
+   prev: return ok; | }
+   body: { \n if (!_recording) return; \n double ms = (Stopwatch.GetTimestamp() - startTimestamp) * 1000.0 / Stopwatch.Frequency; \n _frameMs += ms; \n Cost c; \n if (!_costs.TryGetValue(label, out c)) \n { \n c = new Cost(); \n _costs[label] = c; \n } \n c.Sum += ms; \n if (ms > c.Max) c.Max = ms; \n c.Count++; \n c.Ema = c.Count <= 1 ? ms : c.Ema * 0.8 + ms * 0.2;
+--L96 [method] internal static void Skip() {
+   prev: c.Ema = c.Count <= 1 ? ms : c.Ema * 0.8 + ms * 0.2; | }
+   body: { \n _skipped++; \n }
+--L163 [method] internal static void LogSummary() {
+   prev: } | }
+   body: { \n if (Suite.Log == null || _costs.Count == 0) return; \n List<KeyValuePair<string, Cost>> list = new List<KeyValuePair<string, Cost>>(_costs); \n list.Sort(delegate(KeyValuePair<string, Cost> a, KeyValuePair<string, Cost> b) \n { \n return b.Value.Max.CompareTo(a.Value.Max); \n }); \n int top = Mathf.Min(5, list.Count); \n for (int i = 0; i < top; i++) \n { \n Suite.Log.LogInfo("[性能守门] " + list[i].Key + " 峰值 " + list[i].Value.Max.ToString("F2") + "ms"); \n } \n }
+
+### navalsuite\Core\CspApi.cs  (14 missing, 98 lines)
+--L17 [delegate] internal delegate Ship_Manager GetShipManagerDel(UI_OthershipInfo self);
+   prev: internal static class CspApi | {
+--L18 [delegate] internal delegate CanvasGroup GetCanvasGroupDel(UI_OthershipInfo self);
+   prev: { | internal delegate Ship_Manager GetShipManagerDel(UI_OthershipInfo self);
+--L19 [delegate] internal delegate Dictionary<PartAttribute, Text> GetPartHpMapDel(UI_PartHPVisualizer self);
+   prev: internal delegate Ship_Manager GetShipManagerDel(UI_OthershipInfo self); | internal delegate CanvasGroup GetCanvasGroupDel(UI_OthershipInfo self);
+--L20 [delegate] internal delegate Dictionary<Ship_Manager, UI_Radar.RadarDot> GetRadarDotMapDel(UI_Radar self);
+   prev: internal delegate CanvasGroup GetCanvasGroupDel(UI_OthershipInfo self); | internal delegate Dictionary<PartAttribute, Text> GetPartHpMapDel(UI_PartHPVisualizer self);
+--L21 [delegate] internal delegate Dictionary<string, PartAttribute> GetVanillaPartMapDel(Mod_Manager self);
+   prev: internal delegate Dictionary<PartAttribute, Text> GetPartHpMapDel(UI_PartHPVisualizer self); | internal delegate Dictionary<Ship_Manager, UI_Radar.RadarDot> GetRadarDotMapDel(UI_Radar self);
+   body: internal static bool Ready { get; private set; }
+--L22 [delegate] internal delegate List<PartAttribute> GetVanillaPartListDel(Mod_Manager self);
+   prev: internal delegate Dictionary<Ship_Manager, UI_Radar.RadarDot> GetRadarDotMapDel(UI_Radar self); | internal delegate Dictionary<string, PartAttribute> GetVanillaPartMapDel(Mod_Manager self);
+   body: internal static bool Ready { get; private set; }
+--L24 [property] internal static bool Ready { get; private set; }
+   prev: internal delegate Dictionary<string, PartAttribute> GetVanillaPartMapDel(Mod_Manager self); | internal delegate List<PartAttribute> GetVanillaPartListDel(Mod_Manager self);
+   body: internal static bool Ready { get; private set; }
+--L26 [field] internal static GetShipManagerDel GetShipManager;
+   prev: internal static bool Ready { get; private set; }
+--L27 [field] internal static GetCanvasGroupDel GetCanvasGroup;
+   prev: internal static bool Ready { get; private set; } | internal static GetShipManagerDel GetShipManager;
+--L28 [field] internal static GetPartHpMapDel GetPartHpMap;
+   prev: internal static GetShipManagerDel GetShipManager; | internal static GetCanvasGroupDel GetCanvasGroup;
+--L29 [field] internal static GetRadarDotMapDel GetRadarDotMap;
+   prev: internal static GetCanvasGroupDel GetCanvasGroup; | internal static GetPartHpMapDel GetPartHpMap;
+--L30 [field] internal static GetVanillaPartMapDel GetVanillaPartMap;
+   prev: internal static GetPartHpMapDel GetPartHpMap; | internal static GetRadarDotMapDel GetRadarDotMap;
+--L31 [field] internal static GetVanillaPartListDel GetVanillaPartList;
+   prev: internal static GetRadarDotMapDel GetRadarDotMap; | internal static GetVanillaPartMapDel GetVanillaPartMap;
+--L37 [method] internal static void Init() {
+   prev: private static Type _api; | private static int _bound;
+   body: { \n if (_tried) return; \n _tried = true; \n try \n { \n _api = Type.GetType("NaSApi.Api, Assembly-CSharp", false); \n if (_api == null) \n { \n Assembly[] all = AppDomain.CurrentDomain.GetAssemblies(); \n for (int i = 0; i < all.Length && _api == null; i++) \n { \n Assembly a = all[i]; \n if (a == null) continue; \n if (a.GetName().Name != "Assembly-CSharp") continue;
+
+### navalsuite\Core\FeatureGate.cs  (11 missing, 255 lines)
+--L14 [field] internal const string Prop = "enabled";
+   prev: internal static class FeatureGate | {
+   body: { \n internal readonly string Key; \n internal readonly string Desc; \n internal readonly bool DefaultOn; \n internal Def(string key, string desc, bool defaultOn = true) \n { \n Key = key; \n Desc = desc; \n DefaultOn = defaultOn; \n } \n }
+--L16 [class] internal sealed class Def {
+   prev: { | internal const string Prop = "enabled";
+   body: { \n internal readonly string Key; \n internal readonly string Desc; \n internal readonly bool DefaultOn; \n internal Def(string key, string desc, bool defaultOn = true) \n { \n Key = key; \n Desc = desc; \n DefaultOn = defaultOn; \n } \n }
+--L18 [field] internal readonly string Key;
+   prev: internal sealed class Def | {
+--L19 [field] internal readonly string Desc;
+   prev: { | internal readonly string Key;
+   body: { \n Key = key; \n Desc = desc; \n DefaultOn = defaultOn; \n }
+--L20 [field] internal readonly bool DefaultOn;
+   prev: internal readonly string Key; | internal readonly string Desc;
+   body: { \n Key = key; \n Desc = desc; \n DefaultOn = defaultOn; \n }
+--L21 [method] internal Def(string key, string desc, bool defaultOn = true) {
+   prev: internal readonly string Desc; | internal readonly bool DefaultOn;
+   body: { \n Key = key; \n Desc = desc; \n DefaultOn = defaultOn; \n }
+--L113 [property] internal static int EnabledCount { get; private set; }
+   prev: private static readonly Dictionary<string, bool> _cache = | new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+   body: internal static int EnabledCount { get; private set; }
+--L114 [property] internal static int DisabledCount { get; private set; }
+   prev: new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase); | internal static int EnabledCount { get; private set; }
+   body: internal static int DisabledCount { get; private set; }
+--L116 [method] internal static void Init() {
+   prev: internal static int EnabledCount { get; private set; } | internal static int DisabledCount { get; private set; }
+   body: { \n _t = Tables.Get(Tables.Features); \n bool added = SeedDefaults(); \n if (added) \n { \n try { _t.Save(); } \n catch (Exception ex) { if (Suite.Log != null) Suite.Log.LogWarning("[功能开关] 写 features.txt 失败: " + ex.Message); } \n } \n Reload(); \n }
+--L140 [method] internal static bool On(string key) {
+   prev: } | }
+   body: { \n if (string.IsNullOrEmpty(key)) return true; \n  \n bool v; \n if (_cache.TryGetValue(key, out v)) return v; \n  \n v = ReadSelf(key); \n if (v) \n { \n string parent; \n if (Parents.TryGetValue(key, out parent) && !string.IsNullOrEmpty(parent)) v = On(parent); \n } \n  \n _cache[key] = v;
+--L158 [method] internal static void Set(string key, bool on) {
+   prev: return v; | }
+   body: { \n if (string.IsNullOrEmpty(key) || _t == null) return; \n _t.Set(key, Prop, on ? "1" : "0"); \n try { _t.Save(); } \n catch (Exception ex) { if (Suite.Log != null) Suite.Log.LogWarning("[功能开关] 保存失败: " + ex.Message); } \n _cache.Clear(); \n if (Suite.Log != null) Suite.Log.LogInfo("[功能开关] " + key + " -> " + (on ? "开" : "关")); \n }
+
+### navalsuite\Core\FieldRef.cs  (11 missing, 106 lines)
+--L17 [field] public readonly Type T;
+   prev: private sealed class Key : IEquatable<Key> | {
+   body: public Key(Type t, string n) { T = t; Name = n; }
+--L18 [field] public readonly string Name;
+   prev: { | public readonly Type T;
+   body: public Key(Type t, string n) { T = t; Name = n; }
+--L19 [method] public Key(Type t, string n) { T = t; Name = n; }
+   prev: public readonly Type T; | public readonly string Name;
+   body: public Key(Type t, string n) { T = t; Name = n; }
+--L20 [method] public bool Equals(Key o) { return o != null && o.T == T && o.Name == Name; }
+   prev: public readonly string Name; | public Key(Type t, string n) { T = t; Name = n; }
+   body: public bool Equals(Key o) { return o != null && o.T == T && o.Name == Name; }
+--L21 [method] public override bool Equals(object o) { return Equals(o as Key); }
+   prev: public Key(Type t, string n) { T = t; Name = n; } | public bool Equals(Key o) { return o != null && o.T == T && o.Name == Name; }
+   body: public override bool Equals(object o) { return Equals(o as Key); }
+--L22 [method] public override int GetHashCode() { return (T.GetHashCode() * 397) ^ Name.GetHashCode(); }
+   prev: public bool Equals(Key o) { return o != null && o.T == T && o.Name == Name; } | public override bool Equals(object o) { return Equals(o as Key); }
+   body: public override int GetHashCode() { return (T.GetHashCode() * 397) ^ Name.GetHashCode(); }
+--L28 [method] public static FieldInfo Find(Type t, string name) {
+   prev: private static readonly Dictionary<Key, FieldInfo> _cache = new Dictionary<Key, FieldInfo>(); | private static readonly HashSet<string> _warned = new HashSet<string>();
+   body: { \n if (t == null || string.IsNullOrEmpty(name)) return null; \n var key = new Key(t, name); \n FieldInfo fi; \n if (_cache.TryGetValue(key, out fi)) return fi; \n  \n fi = AccessTools.Field(t, name); \n if (fi == null) \n { \n for (var b = t.BaseType; b != null && fi == null; b = b.BaseType) fi = AccessTools.Field(b, name); \n } \n _cache[key] = fi; \n  \n if (fi == null)
+--L51 [method] public static bool Set(object target, string name, float value) {
+   prev: return fi; | }
+   body: { \n if (target == null) return false; \n var fi = Find(target.GetType(), name); \n if (fi == null) return false; \n try \n { \n if (fi.FieldType == typeof(float)) fi.SetValue(target, value); \n else if (fi.FieldType == typeof(int)) fi.SetValue(target, (int)value); \n else if (fi.FieldType == typeof(double)) fi.SetValue(target, (double)value); \n else fi.SetValue(target, Convert.ChangeType(value, fi.FieldType)); \n return true; \n } \n catch (Exception ex) \n {
+--L71 [method] public static float Get(object target, string name, float def) {
+   prev: } | }
+   body: { \n if (target == null) return def; \n var fi = Find(target.GetType(), name); \n if (fi == null) return def; \n try \n { \n object v = fi.GetValue(target); \n return v == null ? def : Convert.ToSingle(v); \n } \n catch { return def; } \n }
+--L84 [method] public static Vector3 GetVec(object target, string name, Vector3 def) {
+   prev: catch { return def; } | }
+   body: { \n if (target == null) return def; \n var fi = Find(target.GetType(), name); \n if (fi == null) return def; \n try \n { \n object v = fi.GetValue(target); \n return v is Vector3 ? (Vector3)v : def; \n } \n catch { return def; } \n }
+--L97 [method] public static bool SetVec(object target, string name, Vector3 value) {
+   prev: catch { return def; } | }
+   body: { \n if (target == null) return false; \n var fi = Find(target.GetType(), name); \n if (fi == null) return false; \n try { fi.SetValue(target, value); return true; } \n catch { return false; } \n }
+
+### navalsuite\Core\PartIndex.cs  (10 missing, 322 lines)
+--L20 [method] public static int IdOf(PartAttribute pa) {
+   prev: // ---------------- ID ----------------
+   body: { \n if (pa == null) return 0; \n if (pa.isModPart && pa.modPartId != 0) return pa.modPartId; \n int parsed; \n if (int.TryParse(IdStr(pa), out parsed)) return parsed; \n return pa.id; \n }
+--L40 [method] public static string IdStr(PartAttribute pa) {
+   prev: private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<PartAttribute, string> _idStrCache = | new System.Runtime.CompilerServices.ConditionalWeakTable<PartAttribute, string>();
+   body: { \n if (pa == null) return ""; \n if (pa.isModPart && pa.modPartId != 0) return pa.modPartId.ToString(); \n  \n string cached; \n if (_idStrCache.TryGetValue(pa, out cached)) return cached; \n  \n string sid = pa.Id; \n if (!string.IsNullOrEmpty(sid)) \n { \n int paren = sid.IndexOf('('); \n if (paren > 0) sid = sid.Substring(0, paren); \n sid = sid.Trim(); \n if (sid.Length > 0)
+--L65 [method] public static string IdStr(Module m) {
+   prev: return sid; | }
+   body: { \n return m == null ? "" : IdStr(m.attribute); \n }
+--L72 [method] public static PartAttribute PartOf(GameObject go) {
+   prev: // ---------------- 查找 ----------------
+   body: { \n if (go == null) return null; \n var pa = go.GetComponent<PartAttribute>(); \n if (pa != null) return pa; \n pa = go.GetComponentInParent<PartAttribute>(); \n if (pa != null) return pa; \n return go.GetComponentInChildren<PartAttribute>(true); \n }
+--L82 [method] public static PartAttribute PartOf(Component c) {
+   prev: return go.GetComponentInChildren<PartAttribute>(true); | }
+   body: { \n return c == null ? null : PartOf(c.gameObject); \n }
+--L96 [method] public static bool Matches(Module m, string token) {
+   prev: return go.name.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0; | }
+   body: { \n if (m == null || string.IsNullOrEmpty(token)) return false; \n PartAttribute pa = m.attribute; \n if (pa != null && Matches(pa, token)) return true; \n if (m.name != null && m.name.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0) return true; \n return m.gameObject != null && m.gameObject.name.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0; \n }
+--L148 [method] public static List<PartAttribute> PartsOf(Ship_Manager ship) {
+   prev: return n; | }
+   body: { \n var list = new List<PartAttribute>(); \n if (ship == null || ship.attributeList == null) return list; \n for (int i = 0; i < ship.attributeList.Count; i++) \n { \n var pa = ship.attributeList[i]; \n if (pa != null) list.Add(pa); \n } \n return list; \n }
+--L208 [method] public static void RegisterTemplate(PartAttribute pa) {
+   prev: // ---------------- MOD 零件模板 ----------------
+   body: { \n if (pa == null) return; \n string key = IdStr(pa); \n if (key.Length == 0) return; \n _templates[key] = pa; \n }
+--L216 [method] public static PartAttribute Template(string id) {
+   prev: _templates[key] = pa; | }
+   body: { \n if (string.IsNullOrEmpty(id)) return null; \n PartAttribute pa; \n return _templates.TryGetValue(id, out pa) ? pa : null; \n }
+--L223 [method] public static void ClearTemplates() {
+   prev: return _templates.TryGetValue(id, out pa) ? pa : null; | }
+   body: { \n _templates.Clear(); \n }
+
+### navalsuite\Modules\Data\PartDefaults.cs  (10 missing, 516 lines)
+--L28 [field] internal const int PluginMinId = 2992;
+   prev: /// <summary>原版零件 ID 上界：0..1578 是原版（含原版新增），2992..3004 是插件生成。</summary> | internal const int VanillaMaxId = 1578;
+--L29 [field] internal const int PluginMaxId = 3004;
+   prev: internal const int VanillaMaxId = 1578; | internal const int PluginMinId = 2992;
+--L31 [field] internal static bool Enabled = true;
+   prev: internal const int PluginMinId = 2992; | internal const int PluginMaxId = 3004;
+--L32 [field] internal static bool AutoScan = true;
+   prev: internal const int PluginMaxId = 3004; | internal static bool Enabled = true;
+--L79 [method] internal static string ModPathOf(string tableDir) { return System.IO.Path.Combine(tableDir, ModFileName); }
+   prev: return true; | }
+   body: internal static string ModPathOf(string tableDir) { return System.IO.Path.Combine(tableDir, ModFileName); }
+--L82 [property] internal static int Count { get { return _vals.Count; } }
+   prev: internal static string ModPathOf(string tableDir) { return System.IO.Path.Combine(tableDir, ModFileName); } | private static string _lastError;
+   body: internal static int Count { get { return _vals.Count; } }
+--L83 [property] internal static bool Ready { get { return _vals.Count > 0; } }
+   prev: private static string _lastError; | internal static int Count { get { return _vals.Count; } }
+   body: internal static bool Ready { get { return _vals.Count > 0; } }
+--L85 [method] internal static string PathOf(string tableDir) { return System.IO.Path.Combine(tableDir, FileName); }
+   prev: internal static int Count { get { return _vals.Count; } } | internal static bool Ready { get { return _vals.Count > 0; } }
+   body: internal static string PathOf(string tableDir) { return System.IO.Path.Combine(tableDir, FileName); }
+--L87 [method] internal static void Init(string tableDir) {
+   prev: internal static string PathOf(string tableDir) { return System.IO.Path.Combine(tableDir, FileName); }
+   body: { \n _dir = tableDir; \n _vals.Clear(); \n _queue = null; \n _cursor = 0; \n _savedCount = 0; \n Enabled = true; \n AutoScan = true; \n  \n try \n { \n CfgTable world = Tables.Get(Tables.World); \n if (world != null) \n {
+--L125 [method] internal static void Tick() {
+   prev: } | }
+   body: { \n if (!Enabled) return; \n  \n // 加载阶段 Mod_Manager 还没实例化，这时候扫会全部拿到 null —— 必须等它 \n if (_pending) \n { \n if (Mod_Manager.instance == null) \n { \n if (!_waitLogged) \n { \n _waitLogged = true; \n Suite.Log.LogInfo("[PartDefaults] 等 Mod_Manager 就绪后再扫描原版零件"); \n } \n return;
+
+### navalsuite\Core\CspHooks.cs  (9 missing, 133 lines)
+--L13 [field] internal const string LogTag = "[钩子] ";
+   prev: internal static class CspHooks | {
+--L16 [field] internal const int IdBattleCanvas = 1;
+   prev: internal const string LogTag = "[钩子] "; | // 与启动器 CspPatcher 的 HookTargets 表一一对应，改一边必须改另一边。
+--L17 [field] internal const int IdEnemyInfo = 2;
+   prev: // 与启动器 CspPatcher 的 HookTargets 表一一对应，改一边必须改另一边。 | internal const int IdBattleCanvas = 1;
+--L18 [field] internal const int IdBattleStatus = 3;
+   prev: internal const int IdBattleCanvas = 1; | internal const int IdEnemyInfo = 2;
+--L23 [property] internal static bool Ready { get { return _register != null; } }
+   prev: private static MethodInfo _register; | private static bool _tried;
+   body: internal static bool Ready { get { return _register != null; } }
+--L24 [field] internal static int Registered;
+   prev: private static bool _tried; | internal static bool Ready { get { return _register != null; } }
+--L25 [field] internal static long RadarTicks;
+   prev: internal static bool Ready { get { return _register != null; } } | internal static int Registered;
+--L26 [field] internal static long OthershipTicks;
+   prev: internal static int Registered; | internal static long RadarTicks;
+--L27 [field] internal static long PartHpTicks;
+   prev: internal static long RadarTicks; | internal static long OthershipTicks;
+
+### navalsuite\Core\ModelCrypto.cs  (8 missing, 341 lines)
+--L25 [field] internal const string Extension = ".nsobj";
+   prev: internal static class ModelCrypto | {
+--L26 [field] internal const string Magic = "NSOBJ1";
+   prev: { | internal const string Extension = ".nsobj";
+--L39 [method] internal static bool IsEncryptedFile(string path) {
+   prev: 0x4E617653, 0x756C74u, 0x53756974u, 0x4E657673u, // "NavS" "ult" "Suit" "Nevs" | };
+   body: { \n try \n { \n if (string.IsNullOrEmpty(path) || !File.Exists(path)) return false; \n using (FileStream fs = File.OpenRead(path)) \n { \n if (fs.Length < HeaderSize) return false; \n byte[] head = new byte[6]; \n int n = fs.Read(head, 0, 6); \n return n == 6 && IsMagic(head); \n } \n } \n catch (Exception) \n {
+--L58 [method] internal static bool IsEncrypted(byte[] data) {
+   prev: } | }
+   body: { \n if (data == null || data.Length < HeaderSize) return false; \n byte[] head = new byte[6]; \n Array.Copy(data, head, 6); \n return IsMagic(head); \n }
+--L66 [method] internal static void WriteEncrypted(string path, byte[] plain) {
+   prev: return IsMagic(head); | }
+   body: { \n File.WriteAllBytes(path, Encrypt(plain)); \n }
+--L71 [method] internal static byte[] ReadAllDecrypted(string path, out string error) {
+   prev: File.WriteAllBytes(path, Encrypt(plain)); | }
+   body: { \n error = null; \n try \n { \n byte[] raw = File.ReadAllBytes(path); \n if (!IsEncrypted(raw)) return raw; \n return Decrypt(raw, out error); \n } \n catch (Exception ex) \n { \n error = ex.Message; \n return null; \n } \n }
+--L97 [method] internal static byte[] Encrypt(byte[] plain) {
+   prev: return text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n'); | }
+   body: { \n if (plain == null) plain = new byte[0]; \n byte[] salt = NewSalt(); \n byte[] blocks = PadToWords(plain); \n uint[] words = BytesToWords(blocks); \n TeaEncrypt(words, MixKey(salt)); \n byte[] cipher = WordsToBytes(words); \n  \n byte[] outp = new byte[HeaderSize + cipher.Length]; \n Buffer.BlockCopy(Encoding.ASCII.GetBytes(Magic), 0, outp, 0, 6); \n outp[6] = FormatVersion; \n Buffer.BlockCopy(salt, 0, outp, 7, SaltSize); \n WriteInt32(outp, 7 + SaltSize, plain.Length); \n WriteUInt32(outp, 7 + SaltSize + 4, Fnv1a(plain));
+--L116 [method] internal static byte[] Decrypt(byte[] data, out string error) {
+   prev: return outp; | }
+   body: { \n error = null; \n if (data == null || data.Length < HeaderSize) \n { \n error = "文件太短，不是加密模型"; \n return null; \n } \n if (!IsEncrypted(data)) \n { \n error = "文件头不匹配（不是 .nsobj 加密模型）"; \n return null; \n } \n if (data[6] != FormatVersion) \n {
+
+### navalsuite\Modules\Ui\VersionTag.cs  (8 missing, 115 lines)
+--L19 [method] internal static void ApplyExisting() {
+   prev: /// <summary>已追加过的文本里带这个标记就不再重复追加。</summary> | private const string Marker = "nevsis";
+   body: { \n try \n { \n Menu_Manager[] menus = UnityEngine.Object.FindObjectsOfType<Menu_Manager>(); \n for (int i = 0; i < menus.Length; i++) \n { \n Apply(menus[i]); \n } \n  \n Video_Manager[] videos = UnityEngine.Object.FindObjectsOfType<Video_Manager>(); \n for (int i = 0; i < videos.Length; i++) \n { \n Apply(videos[i]); \n }
+--L41 [method] internal static void Apply(Menu_Manager menu) {
+   prev: } | }
+   body: { \n if (menu == null || menu.versionCode == null) return; \n menu.versionCode.text = Append(menu.versionCode.text); \n }
+--L47 [method] internal static void Apply(Video_Manager video) {
+   prev: menu.versionCode.text = Append(menu.versionCode.text); | }
+   body: { \n if (video == null || video.versionText == null) return; \n video.versionText.text = Append(video.versionText.text); \n }
+--L98 [class] internal sealed class VersionTagModule : ISuiteModule {
+   prev: } | }
+   body: { \n public string Name { get { return "版本显示"; } } \n  \n public int Order { get { return 950; } } \n  \n public void Initialize() \n { \n VersionTag.ApplyExisting(); \n Suite.Log.LogInfo("[版本] 插件版本显示已启用：" + VersionTag.PlugVer); \n } \n  \n public void OnReload() \n { \n VersionTag.ApplyExisting();
+--L100 [property] public string Name { get { return "版本显示"; } }
+   prev: internal sealed class VersionTagModule : ISuiteModule | {
+   body: public string Name { get { return "版本显示"; } }
+--L102 [property] public int Order { get { return 950; } }
+   prev: { | public string Name { get { return "版本显示"; } }
+   body: public int Order { get { return 950; } }
+--L104 [method] public void Initialize() {
+   prev: public int Order { get { return 950; } }
+   body: { \n VersionTag.ApplyExisting(); \n Suite.Log.LogInfo("[版本] 插件版本显示已启用：" + VersionTag.PlugVer); \n }
+--L110 [method] public void OnReload() {
+   prev: Suite.Log.LogInfo("[版本] 插件版本显示已启用：" + VersionTag.PlugVer); | }
+   body: { \n VersionTag.ApplyExisting(); \n }
+
+### navalsuite\Core\Fa18Bridge.cs  (7 missing, 34 lines)
+--L12 [field] internal const int BandLong = 0;
+   prev: internal static class Fa18Bridge | {
+--L13 [field] internal const int BandMedium = 1;
+   prev: { | internal const int BandLong = 0;
+--L14 [field] internal const int BandShort = 2;
+   prev: internal const int BandLong = 0; | internal const int BandMedium = 1;
+--L16 [field] internal static bool Available;
+   prev: internal const int BandMedium = 1; | internal const int BandShort = 2;
+--L18 [field] internal static System.Func<Ship_Manager, int, bool> Spotted;
+   prev: internal static bool Available;
+   body: { \n Available = available; \n Spotted = spotted; \n }
+--L20 [method] internal static void Set(bool available, System.Func<Ship_Manager, int, bool> spotted) {
+   prev: internal static System.Func<Ship_Manager, int, bool> Spotted;
+   body: { \n Available = available; \n Spotted = spotted; \n }
+--L26 [method] internal static bool SpottedByBand(Ship_Manager ship, int band) {
+   prev: Spotted = spotted; | }
+   body: { \n var fn = Spotted; \n if (!Available || fn == null || ship == null) return false; \n try { return fn(ship, band); } \n catch (System.Exception) { return false; } \n }
+
+### navalsuite\Modules\Data\WikiDefaults.cs  (6 missing, 237 lines)
+--L16 [field] internal static bool Enabled;
+   prev: internal static class WikiDefaults | {
+--L17 [field] internal static bool AutoFill;
+   prev: { | internal static bool Enabled;
+--L24 [property] internal static int Count { get { return _vals.Count; } }
+   prev: private static readonly HashSet<string> _logged = new HashSet<string>();
+   body: internal static int Count { get { return _vals.Count; } }
+--L25 [field] internal static int PartCount;
+   prev: private static readonly HashSet<string> _logged = new HashSet<string>(); | internal static int Count { get { return _vals.Count; } }
+   body: { \n _vals.Clear(); \n _logged.Clear(); \n PartCount = 0; \n Enabled = true; \n AutoFill = false; \n  \n try \n { \n CfgTable world = Tables.Get(Tables.World); \n if (world != null) \n { \n Enabled = world.GetBool("global", "wikiDefaults", true); \n AutoFill = world.GetBool("global", "wikiAutoFill", false);
+--L27 [method] internal static void Init(string tableDir) {
+   prev: internal static int Count { get { return _vals.Count; } } | internal static int PartCount;
+   body: { \n _vals.Clear(); \n _logged.Clear(); \n PartCount = 0; \n Enabled = true; \n AutoFill = false; \n  \n try \n { \n CfgTable world = Tables.Get(Tables.World); \n if (world != null) \n { \n Enabled = world.GetBool("global", "wikiDefaults", true); \n AutoFill = world.GetBool("global", "wikiAutoFill", false);
+--L177 [method] internal static bool TryGet(string category, string field, out float value) {
+   prev: return TryGet(category, field, out value) && value > 0f; | }
+   body: { \n value = 0f; \n if (category == null || field == null) return false; \n return _vals.TryGetValue(category + "." + field, out value); \n }
+
+### navalsuite\Core\AsyncWork.cs  (5 missing, 169 lines)
+--L32 [property] internal static bool Enabled {
+   prev: private static int _failed; | private static int _lastLogged;
+   body: { \n get { return FeatureGate.On("perf.mt"); } \n }
+--L37 [property] internal static int Queued { get { return _queued; } }
+   prev: get { return FeatureGate.On("perf.mt"); } | }
+   body: internal static int Queued { get { return _queued; } }
+--L38 [property] internal static int Completed { get { return _completed; } }
+   prev: } | internal static int Queued { get { return _queued; } }
+   body: internal static int Completed { get { return _completed; } }
+--L39 [property] internal static int Failed { get { return _failed; } }
+   prev: internal static int Queued { get { return _queued; } } | internal static int Completed { get { return _completed; } }
+   body: internal static int Failed { get { return _failed; } }
+--L141 [method] internal static string Describe() {
+   prev: } | }
+   body: { \n if (_queued == 0) return "未使用"; \n return "后台队列 已排队 " + _queued + " / 完成 " + _completed + " / 失败 " + _failed; \n }
+
+### navalsuite\Core\ExtraSaveHooks.cs  (4 missing, 58 lines)
+--L23 [class] internal static class ExtraSaveExtensions {
+   prev: void ReadExtra(Builder_Camera bc, string extraPath, XmlNode root); | }
+   body: { \n private static readonly List<IExtraSaveExtension> _items = new List<IExtraSaveExtension>(); \n  \n internal static void Register(IExtraSaveExtension ext) \n { \n if (ext == null) return; \n if (_items.Contains(ext)) return; \n _items.Add(ext); \n } \n  \n internal static void WriteAll(XmlDocument doc, XmlElement root, string extraPath) \n { \n for (int i = 0; i < _items.Count; i++) \n {
+--L27 [method] internal static void Register(IExtraSaveExtension ext) {
+   prev: { | private static readonly List<IExtraSaveExtension> _items = new List<IExtraSaveExtension>();
+   body: { \n if (ext == null) return; \n if (_items.Contains(ext)) return; \n _items.Add(ext); \n }
+--L34 [method] internal static void WriteAll(XmlDocument doc, XmlElement root, string extraPath) {
+   prev: _items.Add(ext); | }
+   body: { \n for (int i = 0; i < _items.Count; i++) \n { \n try { _items[i].WriteExtra(doc, root, extraPath); } \n catch (Exception ex) \n { \n if (Suite.Log != null) Suite.Log.LogWarning("[额外存档] 扩展写入失败: " + ex.Message); \n } \n } \n }
+--L46 [method] internal static void ReadAll(Builder_Camera bc, string extraPath, XmlNode root) {
+   prev: } | }
+   body: { \n for (int i = 0; i < _items.Count; i++) \n { \n try { _items[i].ReadExtra(bc, extraPath, root); } \n catch (Exception ex) \n { \n if (Suite.Log != null) Suite.Log.LogWarning("[额外存档] 扩展读取失败: " + ex.Message); \n } \n } \n }
+
+### navalsuite\Core\FireControlRadar.cs  (4 missing, 248 lines)
+--L24 [field] internal bool Has;
+   prev: private sealed class ShipState | {
+--L25 [field] internal int Count;
+   prev: { | internal bool Has;
+--L26 [field] internal float Next;
+   prev: internal bool Has; | internal int Count;
+--L131 [method] internal static bool HasOn(Ship_Manager ship) {
+   prev: return n; | }
+   body: { \n return CountOn(ship) > 0; \n }
+
+### navalsuite\Core\CommLinks.cs  (3 missing, 264 lines)
+--L33 [property] internal static int Used { get { return UsedByWingmen + UsedByMain; } }
+   prev: /// <summary>被玩家手动接管占用的通道数（由 Wingman 模块上报）。</summary> | internal static int UsedByMain { get; private set; }
+   body: internal static int Used { get { return UsedByWingmen + UsedByMain; } }
+--L35 [property] internal static int Free { get { int f = Capacity - Used; return f < 0 ? 0 : f; } }
+   prev: internal static int Used { get { return UsedByWingmen + UsedByMain; } }
+   body: internal static int Free { get { int f = Capacity - Used; return f < 0 ? 0 : f; } }
+--L52 [method] internal static void Tick() {
+   prev: _manualReported = count < 0 ? 0 : count; | }
+   body: { \n try \n { \n if (Time.unscaledTime < _next) return; \n _next = Time.unscaledTime + 0.5f; \n  \n Ship_Manager player = FindPlayer(); \n Capacity = CountWingmanParts(player); \n  \n int wingmen = 0; \n List<Ship_Manager> ships = RunTime_Manager.instance != null ? RunTime_Manager.instance.ships : null; \n if (ships != null) \n { \n for (int i = 0; i < ships.Count; i++)
+
+### navalsuite\Core\NativeClick.cs  (3 missing, 63 lines)
+--L16 [field] internal Action OnClick;
+   prev: internal sealed class NativeClick : MonoBehaviour, IPointerClickHandler | {
+--L22 [method] public void OnPointerClick(PointerEventData eventData) {
+   prev: private static readonly FieldInfo OnClickField = | typeof(Button).GetField("m_OnClick", BindingFlags.Instance | BindingFlags.NonPublic);
+   body: { \n if (eventData == null) return; \n if (eventData.button != PointerEventData.InputButton.Left) return; \n Action cb = OnClick; \n if (cb == null) return; \n try { cb(); } \n catch (Exception ex) \n { \n if (Suite.Log != null) Suite.Log.LogWarning("[点击] 回调异常：" + ex.Message); \n } \n }
+--L35 [method] internal static NativeClick Attach(GameObject go, Action onClick) {
+   prev: } | }
+   body: { \n if (go == null || onClick == null) return null; \n NativeClick c = go.GetComponent<NativeClick>(); \n if (c == null) c = go.AddComponent<NativeClick>(); \n c.OnClick = onClick; \n return c; \n }
+
+### navalsuite\Core\ParallelWork.cs  (3 missing, 105 lines)
+--L27 [property] internal static bool Enabled {
+   prev: private static int _uses; | private static int _lastLogged;
+   body: { \n get { return FeatureGate.On("perf.mt"); } \n }
+--L85 [property] internal static int Uses { get { return _uses; } }
+   prev: try { t.Wait(); } catch (Exception) { } | }
+   body: internal static int Uses { get { return _uses; } }
+--L87 [method] internal static string Describe() {
+   prev: internal static int Uses { get { return _uses; } }
+   body: { \n int n = _uses; \n return n == 0 ? "未使用" : ("已并行 " + n + " 次"); \n }
+
+### navalsuite\Core\InjectedKeys.cs  (2 missing, 34 lines)
+--L16 [method] internal static void Push(KeyCode key) {
+   prev: private static KeyCode _pending = KeyCode.None; | private static int _frame = -1;
+   body: { \n _pending = key; \n _frame = Time.frameCount; \n }
+--L22 [method] internal static bool Tap(KeyCode key) {
+   prev: _frame = Time.frameCount; | }
+   body: { \n if (_pending != key) return false; \n if (Time.frameCount - _frame > 2) \n { \n _pending = KeyCode.None; \n return false; \n } \n _pending = KeyCode.None; \n return true; \n }
+
+### navalsuite\Core\NightDimmer.cs  (2 missing, 302 lines)
+--L56 [field] internal static bool Enabled = true;
+   prev: /// <summary>夜间环境反射系数：1 = 原版，0.35 = 夜里水面/船壳反光更暗。general.nightReflection。</summary> | internal static float ReflectionScale = 0.35f;
+--L278 [class] internal static class UpdateAmbientPatch {
+   prev: } | [HarmonyPatch(typeof(TOD_Sky), "UpdateAmbient")]
+   body: { \n [HarmonyPostfix] \n private static void Postfix(TOD_Sky __instance) \n { \n try \n { \n if (!Enabled) return; \n if (__instance == null || !__instance.IsNight) return; \n if (!InBattle()) return; \n float f = Mathf.Clamp(Factor, 0.05f, 1f); \n if (f >= 0.999f) return; \n  \n RenderSettings.ambientLight = RenderSettings.ambientLight * f; \n RenderSettings.ambientSkyColor = RenderSettings.ambientSkyColor * f;
+
+### navalsuite\Core\SuiteGateAttribute.cs  (2 missing, 20 lines)
+--L13 [field] internal readonly string Key;
+   prev: internal sealed class SuiteGateAttribute : Attribute | {
+   body: { \n Key = key; \n }
+--L15 [method] internal SuiteGateAttribute(string key) {
+   prev: { | internal readonly string Key;
+   body: { \n Key = key; \n }
+
+### navalsuite\Core\VanillaPartCache.cs  (2 missing, 39 lines)
+--L17 [method] internal static IDictionary Map(Mod_Manager mm) {
+   prev: /// <summary>有人往缓存里加了零件，需要刷新码头零件库列表（由主循环统一处理一次）。</summary> | internal static bool RefreshRequested;
+   body: { \n if (mm == null) return null; \n var field = FieldRef.Find(typeof(Mod_Manager), "vanillaPartMap"); \n return field?.GetValue(mm) as IDictionary; \n }
+--L24 [method] internal static IList List(Mod_Manager mm) {
+   prev: return field?.GetValue(mm) as IDictionary; | }
+   body: { \n if (mm == null) return null; \n var field = FieldRef.Find(typeof(Mod_Manager), "vanillaPartList"); \n return field?.GetValue(mm) as IList; \n }
+
+### navalsuite\Core\DockModal.cs  (1 missing, 29 lines)
+--L12 [method] internal static bool Open() {
+   prev: internal static class DockModal | {
+   body: { \n try \n { \n if (Opened(UI_SquadronPanel.Instance)) return true; \n if (Opened(UI_AircraftPanel.Instance)) return true; \n if (Opened(UI_InventoryPanel.Instance)) return true; \n } \n catch (Exception) { } \n return false; \n }
+
+### navalsuite\Core\PartSourceRegistry.cs  (1 missing, 29 lines)
+--L15 [method] internal static void Note(string id, string sourceId) {
+   prev: { | private static readonly Dictionary<string, string> Sources = new Dictionary<string, string>();
+   body: { \n if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(sourceId)) return; \n Sources[id] = sourceId; \n }
+
+### navalsuite\Core\VanillaSkin.cs  (1 missing, 95 lines)
+--L20 [property] internal static GUISkin Skin {
+   prev: private static Texture2D _texActive; | private static Texture2D _texField;
+   body: { \n get \n { \n if (_skin != null) return _skin; \n try \n { \n _texWindow = Solid(new Color(0.075f, 0.085f, 0.10f, 0.98f)); \n _texButton = Solid(new Color(0.16f, 0.18f, 0.21f, 1f)); \n _texHover = Solid(new Color(0.24f, 0.27f, 0.31f, 1f)); \n _texActive = Solid(new Color(0.85f, 0.55f, 0.12f, 1f)); \n _texField = Solid(new Color(0.11f, 0.12f, 0.14f, 1f)); \n  \n GUISkin s = (GUISkin)UnityEngine.Object.Instantiate(GUI.skin); \n Font f = FindFont();
