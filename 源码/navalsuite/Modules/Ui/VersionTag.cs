@@ -11,7 +11,7 @@ namespace NavalSuite.Modules.Ui
     internal static class VersionTag
     {
         /// <summary>插件显示版本（改版号只改这里）。</summary>
-        internal const string PlugVer = "V1.0-nevsis(34)";
+        internal const string PlugVer = "V1.1-nevsis(35)";
 
         /// <summary>已追加过的文本里带这个标记就不再重复追加。</summary>
         private const string Marker = "nevsis";

@@ -10,7 +10,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $csc = '<系统目录>\dotnet\sdk\10.0.401\Roslyn\bincore\csc.dll'
-$managed = '<系统目录>\Microsoft.NET\Framework64\v4.0.30319'
+$managed = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
 $outDir = Join-Path $root 'out'
 if (-not [IO.Directory]::Exists($outDir)) { [IO.Directory]::CreateDirectory($outDir) | Out-Null }
 $exe = Join-Path $outDir 'TableGen.exe'

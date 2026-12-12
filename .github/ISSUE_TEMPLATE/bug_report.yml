@@ -12,7 +12,7 @@ body:
     id: plugin-version
     attributes:
       label: 插件版本
-      description: 主菜单版本号后面显示的那串，例如 V1.0-nevsis(34)
+      description: 主菜单版本号后面显示的那串，例如 V1.1-nevsis(35)
     validations:
       required: true
 

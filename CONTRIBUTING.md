@@ -52,7 +52,7 @@ $env:NAVALART_DIR = "<游戏目录>"
 
 ## 版本号
 
-格式 `V<版本号>-<作者>(<该作者第几次修改>)`，例如 `V1.0-nevsis(34)`。
+格式 `V<版本号>-<作者>(<该作者第几次修改>)`，例如 `V1.1-nevsis(35)`。
 四处必须同步：
 
 - `源码\navalsuite\Modules\Ui\VersionTag.cs`（`PlugVer`）

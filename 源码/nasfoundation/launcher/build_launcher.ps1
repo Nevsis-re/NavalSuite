@@ -9,7 +9,7 @@ if (-not $Out) { $Out = Join-Path $root '..\out\NaSLauncher.exe' }
 $outDir = Split-Path -Parent ([IO.Path]::GetFullPath($Out))
 if (-not (Test-Path $outDir)) { New-Item -ItemType Directory -Force -Path $outDir | Out-Null }
 
-$csc = '<系统目录>\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path $csc)) { throw "找不到 .NET Framework csc.exe：$csc" }
 
 # 程序集接口补丁要用 Mono.Cecil：优先用启动器目录下随包的，其次用游戏 BepInEx\core 里的。

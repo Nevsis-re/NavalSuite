@@ -8,7 +8,7 @@
 > 武器与弹药扩容、僚机与战术视角、船坞工具、性能与画质调优、配置表编辑器……
 > **不改游戏本体**，全部通过 BepInEx + Harmony 在运行时注入。
 
-- 当前版本：**V1.0-nevsis(34)** ｜ 适配 NavalArt 1.6.1（Build 1926，Unity 2021.3）+ BepInEx 5.4 x64
+- 当前版本：**V1.1-nevsis(35)** ｜ 适配 NavalArt 1.6.1（Build 1926，Unity 2021.3）+ BepInEx 5.4 x64
 - 打赏（自愿，不影响功能）：<https://ifdian.net/a/nevsis>
 - 问题反馈：<https://github.com/Nevsis-re/NavalSuite/issues> ｜ 3837544690@qq.com
 
@@ -20,7 +20,7 @@
 1. 到 [Releases](../../releases/latest) 下载 `NavalSuite_test_package_V*.zip`（一次装全）；想拆开装就下 `split_*.zip`，只要源码下 `NavalSuite_source_V*.zip`。
 2. 解压到任意位置（**不要**解压进游戏目录）。
 3. 双击 `安装.bat`，按提示输入游戏目录；或命令行 `安装.bat "<游戏目录>"`。
-4. 启动游戏，主菜单版本号后出现 `V1.0-nevsis(34)` 即安装成功。
+4. 启动游戏，主菜单版本号后出现 `V1.1-nevsis(35)` 即安装成功。
 5. 卸载：双击 `卸载.bat`（默认保留配置表，加 `-PurgeConfig` 连配置一起删）。
 
 > Release 附件用 ASCII 文件名（`NavalSuite_test_package_*`、`split_03_plugin_*` 等），避免 GitHub 把中文替换成点；解压后的内部目录仍是中文名。`n`n安装脚本**不预设盘符、不查 Steam 注册表**，游戏目录一律由使用者填入；安装前后

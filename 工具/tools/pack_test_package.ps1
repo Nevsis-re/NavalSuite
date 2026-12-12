@@ -9,7 +9,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if (-not $Root) { $Root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent }
 if (-not $Work) { $Work = Join-Path $Root '源码' }
-$ver = 'V1.0-nevsis(34)'
+$ver = 'V1.1-nevsis(35)'
 $name = "NavalSuite_测试包_$ver"
 $dist = Join-Path $Root '发行\dist'
 $out = Join-Path $dist $name

@@ -58,3 +58,11 @@ config/
 *.bak[0-9]*
 *.bak90
 *_backup*.md
+
+# 临时/备份/游戏与第三方原件
+.tmp_*/
+*.bak*
+Assembly-CSharp*.dll
+*.namod
+fa18finalconfig.xml
+_work/

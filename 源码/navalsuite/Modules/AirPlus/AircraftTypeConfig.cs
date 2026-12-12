@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using HarmonyLib;
 using UnityEngine;
@@ -122,6 +122,28 @@ namespace NavalSuite.Modules.AirPlus
             return string.IsNullOrEmpty(id) ? null : id;
         }
 
+        /// <summary>
+        /// 这架飞机是否归本插件管：原版零件 0..1578、插件生成 2992..3000，或 aircraft.txt 里有它的键。
+        /// 第三方插件（如航空工坊的 NavalArtCustomAircraft，id 900001 之类）一律返回 false，
+        /// 这样 type.* 公共数值不会去覆盖别人 aircraft.json 里的性能。
+        /// </summary>
+        internal static bool IsManaged(Aircraft_Rts ac)
+        {
+            if (ac == null) return false;
+            string id = IdOf(ac);
+            if (string.IsNullOrEmpty(id)) return false;
+
+            int num;
+            if (int.TryParse(id, out num))
+            {
+                if (num >= 0 && num <= 1578) return true;
+                if (num >= 2992 && num <= 3000) return true;
+            }
+
+            CfgTable cfg = AirPlusModule.Aircraft;
+            return cfg != null && cfg.ResolveId(id) != null;
+        }
+
         // ---------------- 机种前置（Prefix） ----------------
 
         /// <summary>
@@ -187,9 +209,9 @@ namespace NavalSuite.Modules.AirPlus
 
             string id = IdOf(ac);
 
-            // 1) 先按机种套一遍公共参数
+            // 1) 先按机种套一遍公共参数（只对归本插件管的飞机，避免覆盖第三方插件的机型数值）
             string key = KeyOf(ac.aircraftType);
-            if (key.Length > 0) ApplyScope(cfg, "type." + key, ac);
+            if (key.Length > 0 && IsManaged(ac)) ApplyScope(cfg, "type." + key, ac);
 
             // 2) 再用这个零件自己的键覆盖
             if (!string.IsNullOrEmpty(id)) ApplyScope(cfg, id, ac);
@@ -345,7 +367,8 @@ namespace NavalSuite.Modules.AirPlus
             {
                 // 兜底：克隆件的实例可能出生时是关闭状态（inactive 的 GameObject 不跑 Awake，
                 // thisAnimator 等缓存全是 null，原版 InitializeAircraft 第 346 行就会空引用）。
-                if (__instance != null)
+                // 只对我们管的机型做，第三方插件的机型交给它自己的初始化流程。
+                if (__instance != null && AircraftTypeConfig.IsManaged(__instance))
                 {
                     AircraftActivate.EnsureActive(__instance.gameObject, "Aircraft_Rts.InitializeAircraft");
                 }

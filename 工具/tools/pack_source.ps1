@@ -9,7 +9,7 @@
 # ============================================================
 param(
     [string]$Root = '',
-    [string]$Ver = 'V1.0-nevsis(34)'
+    [string]$Ver = 'V1.1-nevsis(35)'
 )
 
 $ErrorActionPreference = 'Stop'

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using HarmonyLib;
 using UnityEngine;
 
@@ -45,6 +45,11 @@ namespace NavalSuite.Modules.AirPlus
         {
             try
             {
+                if (__result == null) return;
+                Aircraft_Rts ac = __result.GetComponent<Aircraft_Rts>();
+                if (ac == null) return;
+                // 第三方插件（如航空工坊）的机型可能故意保持 inactive 当模板，原样保留不点亮
+                if (!AircraftTypeConfig.IsManaged(ac)) return;
                 AircraftActivate.EnsureActive(__result, "Mod_Manager.CustomInstantiate");
             }
             catch (Exception e)

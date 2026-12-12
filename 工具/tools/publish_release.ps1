@@ -1,8 +1,8 @@
 ﻿# 重新上传 Release 附件：全部用 ASCII 文件名，避免 GitHub 把中文替换成点
 param(
     [string]$Repo = 'Nevsis-re/NavalSuite',
-    [string]$Tag = 'V1.0-nevsis(34)',
-    [string]$Dist = 'E:\fuck\Navalart\发行\dist'
+    [string]$Tag = 'V1.1-nevsis(35)',
+    [string]$Dist = '<项目根>\发行\dist'
 )
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -22,23 +22,23 @@ foreach ($a in $rel.assets) {
 
 # 2) 重新上传（ASCII 名 -> 本地文件）
 $map = [ordered]@{
-    'NavalSuite_test_package_V1.0-nevsis34.zip'  = "$Dist\NavalSuite_测试包_V1.0-nevsis(34).zip"
-    'NavalSuite_source_V1.0-nevsis34.zip'        = "$Dist\分装\07_源码\NavalSuite_源码_V1.0-nevsis(34).zip"
+    'NavalSuite_test_package_V1.1-nevsis35.zip'  = "$Dist\NavalSuite_测试包_V1.1-nevsis(35).zip"
+    'NavalSuite_source_V1.1-nevsis35.zip'        = "$Dist\分装\07_源码\NavalSuite_源码_V1.1-nevsis(35).zip"
     'NaSFoundation_bundle_V1.2.0.zip'            = "$Dist\NaSFoundation_packages\NaSFoundation_套件_V1.2.0.zip"
     'NaSFoundation_framework_1.2.0.zip'          = "$Dist\NaSFoundation_packages\NaSFoundation_1.2.0.zip"
     'NaSLauncher_V1.0-nevsis10.zip'              = "$Dist\NaSFoundation_packages\NaSLauncher_V1.0-nevsis(10).zip"
     'split_01_launcher.zip'                      = "$Dist\分装\01_启动器\NaSLauncher_V1.0-nevsis(10).zip"
     'split_02_framework.zip'                     = "$Dist\分装\02_框架\NaSFoundation_框架_1.2.0.zip"
-    'split_03_plugin_navalsuite.base.zip'        = "$Dist\分装\03_插件\navalsuite.base_V1.0-nevsis(34).zip"
-    'split_03_plugin_navalsuite.entry.zip'       = "$Dist\分装\03_插件\navalsuite.entry_V1.0-nevsis(34).zip"
-    'split_03_plugin_navalsuite.radar.zip'       = "$Dist\分装\03_插件\navalsuite.radar_V1.0-nevsis(34).zip"
-    'split_03_plugin_navalsuite.weapons.zip'     = "$Dist\分装\03_插件\navalsuite.weapons_V1.0-nevsis(34).zip"
-    'split_03_plugin_navalsuite.air.zip'         = "$Dist\分装\03_插件\navalsuite.air_V1.0-nevsis(34).zip"
-    'split_03_plugin_navalsuite.builder.zip'     = "$Dist\分装\03_插件\navalsuite.builder_V1.0-nevsis(34).zip"
-    'split_03_plugin_navalsuite.perf.zip'        = "$Dist\分装\03_插件\navalsuite.perf_V1.0-nevsis(34).zip"
-    'split_03_plugin_navalsuite.tactics.zip'     = "$Dist\分装\03_插件\navalsuite.tactics_V1.0-nevsis(34).zip"
-    'split_03_plugin_rgblight.zip'               = "$Dist\分装\03_插件\rgblight_V1.0-nevsis(34).zip"
-    'split_04_configs.zip'                       = "$Dist\分装\04_配置表\NavalSuite_配置表_V1.0-nevsis(34).zip"
+    'split_03_plugin_navalsuite.base.zip'        = "$Dist\分装\03_插件\navalsuite.base_V1.1-nevsis(35).zip"
+    'split_03_plugin_navalsuite.entry.zip'       = "$Dist\分装\03_插件\navalsuite.entry_V1.1-nevsis(35).zip"
+    'split_03_plugin_navalsuite.radar.zip'       = "$Dist\分装\03_插件\navalsuite.radar_V1.1-nevsis(35).zip"
+    'split_03_plugin_navalsuite.weapons.zip'     = "$Dist\分装\03_插件\navalsuite.weapons_V1.1-nevsis(35).zip"
+    'split_03_plugin_navalsuite.air.zip'         = "$Dist\分装\03_插件\navalsuite.air_V1.1-nevsis(35).zip"
+    'split_03_plugin_navalsuite.builder.zip'     = "$Dist\分装\03_插件\navalsuite.builder_V1.1-nevsis(35).zip"
+    'split_03_plugin_navalsuite.perf.zip'        = "$Dist\分装\03_插件\navalsuite.perf_V1.1-nevsis(35).zip"
+    'split_03_plugin_navalsuite.tactics.zip'     = "$Dist\分装\03_插件\navalsuite.tactics_V1.1-nevsis(35).zip"
+    'split_03_plugin_rgblight.zip'               = "$Dist\分装\03_插件\rgblight_V1.1-nevsis(35).zip"
+    'split_04_configs.zip'                       = "$Dist\分装\04_配置表\NavalSuite_配置表_V1.1-nevsis(35).zip"
     'split_05_config_editor.zip'                 = "$Dist\分装\05_编辑器\配置表编辑器.zip"
     'split_06_fa18_demo.zip'                     = "$Dist\分装\06_可选_fa18\fa18_演示包.zip"
     'SHA256_all_dist.txt'                        = "$Dist\SHA256.txt"
@@ -69,10 +69,10 @@ NavalArt 单机增强套件首次公开发布（开源共创，MIT）。
 
 | 想做的事 | 下载附件 |
 | --- | --- |
-| 一次装全（推荐） | ``NavalSuite_test_package_V1.0-nevsis34.zip`` |
+| 一次装全（推荐） | ``NavalSuite_test_package_V1.1-nevsis35.zip`` |
 | 用启动器管理 | ``NaSFoundation_bundle_V1.2.0.zip`` |
 | 只要某一部分 | ``split_01_launcher.zip`` / ``split_02_framework.zip`` / ``split_03_plugin_*.zip`` / ``split_04_configs.zip`` / ``split_05_config_editor.zip`` / ``split_06_fa18_demo.zip`` |
-| 只想要源码快照 | ``NavalSuite_source_V1.0-nevsis34.zip`` |
+| 只想要源码快照 | ``NavalSuite_source_V1.1-nevsis35.zip`` |
 
 安装：解压到任意位置（**不要**解压进游戏目录）→ 双击 ``安装.bat`` → 按提示输入游戏目录。
 安装脚本不预设盘符、不查 Steam 注册表；安装前后 ``Assembly-CSharp.dll`` 哈希不变。
@@ -92,7 +92,7 @@ NavalArt 单机增强套件首次公开发布（开源共创，MIT）。
 ``SHA256_all_dist.txt`` / ``SHA256_split.txt`` / ``SHA256_NaSFoundation.txt`` 里是全部附件哈希：
 
 ``````powershell
-Get-FileHash .\NavalSuite_test_package_V1.0-nevsis34.zip -Algorithm SHA256
+Get-FileHash .\NavalSuite_test_package_V1.1-nevsis35.zip -Algorithm SHA256
 ``````
 
 ## 打赏与反馈

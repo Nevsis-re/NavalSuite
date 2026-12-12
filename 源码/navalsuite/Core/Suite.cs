@@ -23,7 +23,7 @@ namespace NavalSuite
         /// <summary>插件 GUID。</summary>
         internal const string Guid = "suilt.navalsuite";
         /// <summary>插件版本号。</summary>
-        internal const string Version = "1.0.34";
+        internal const string Version = "1.1.35";
 
         /// <summary>插件实例。</summary>
         internal static BaseUnityPlugin Instance;

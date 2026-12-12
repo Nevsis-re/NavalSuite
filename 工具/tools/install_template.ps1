@@ -575,7 +575,7 @@ Say ('  插件:     ' + $plugins + '\suilt.*.dll（' + $suiteSrcs.Count + ' 个�
 Say ('  配置目录: ' + $cfgDir)
 Say '  游戏程序集未改动（全部功能由插件在运行时注入）。'
 Say ''
-Say '启动游戏，主菜单版本号后面应出现 V1.0-nevsis(34)。'
+Say '启动游戏，主菜单版本号后面应出现 V1.1-nevsis(35)。'
 Say '如需反馈问题，请附上这两个日志：'
 Say ('  ' + (Join-Path $game 'BepInEx\LogOutput.log'))
 Say ('  ' + (Join-Path $env:USERPROFILE 'AppData\LocalLow\RZEntertainment\NavalArt\Player.log'))

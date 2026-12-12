@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Xml;
@@ -365,6 +365,7 @@ namespace NavalSuite.Modules.AirPlus
             try
             {
                 if (__instance == null) return;
+                if (!AircraftTypeConfig.IsManaged(__instance)) return;   // 第三方插件（如航空工坊）的机型不临时换机种
                 if (ExtraSave.EffectiveType(__instance) != Aircraft_Rts.AircraftType.Fighter) return;
                 AirWeapon[] weapons = __instance.airWeapons;
                 if (weapons == null) return;

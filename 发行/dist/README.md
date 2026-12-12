@@ -18,7 +18,7 @@
 ## 校验下载是否完整
 
 ```powershell
-Get-FileHash .\NavalSuite_测试包_V1.0-nevsis(34).zip -Algorithm SHA256
+Get-FileHash .\NavalSuite_测试包_V1.1-nevsis(35).zip -Algorithm SHA256
 # 与 SHA256.txt / Releases 页里写的哈希比对
 ```
 

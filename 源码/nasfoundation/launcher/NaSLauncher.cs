@@ -2168,7 +2168,7 @@ namespace NaSLauncher
             b.AppendLine("$game = '" + _cfg.GameDir.Replace("'", "''") + "'");
             b.AppendLine("$refs = Join-Path $game 'BepInEx\\NaSDev\\refs'");
             b.AppendLine("$managed = Join-Path $game 'NavalArt_Data\\Managed'");
-            b.AppendLine("$csc = '<系统目录>\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe'");
+            b.AppendLine("$csc = 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe'");
             b.AppendLine("$out = Join-Path $PSScriptRoot 'MyMod.dll'");
             b.AppendLine("$cscArgs = @('/target:library','/optimize+','/langversion:5',('/out:' + $out),");
             b.AppendLine("  ('/r:' + (Join-Path $refs 'NaSFoundation.dll')),");
@@ -2253,7 +2253,7 @@ namespace NaSLauncher
                     bb.AppendLine("$game = '" + _cfg.GameDir.Replace("'", "''") + "'");
                     bb.AppendLine("$refs = Join-Path $game 'BepInEx\\NaSDev\\refs'");
                     bb.AppendLine("$managed = Join-Path $game 'NavalArt_Data\\Managed'");
-                    bb.AppendLine("$csc = '<系统目录>\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe'");
+                    bb.AppendLine("$csc = 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe'");
                     bb.AppendLine("$out = Join-Path $PSScriptRoot 'MyMod.dll'");
                     bb.AppendLine("$cscArgs = @('/target:library','/optimize+','/langversion:5',('/out:' + $out),");
                     bb.AppendLine("  ('/r:' + (Join-Path $refs 'NaSFoundation.dll')),");

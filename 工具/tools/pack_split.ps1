@@ -2,7 +2,7 @@
 # 用法: powershell -NoProfile -ExecutionPolicy Bypass -File pack_split.ps1
 param(
     [string]$Root = '',
-    [string]$Ver = 'V1.0-nevsis(34)',
+    [string]$Ver = 'V1.1-nevsis(35)',
     [string]$SuiteVer = '1.2.0',
     [string]$LauncherVer = 'V1.0-nevsis(10)'
 )
