@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -115,7 +115,7 @@ namespace NaSLauncher
         // 启动器版本：命名规则与插件/mod 相同 —— V<版本号>-<作者>(<该作者第几次修改>)。
         // 启动器独立计数，与 NaSFoundation 框架版本、各 mod 版本互不牵连。
         /// <summary>启动器版本号。</summary>
-        internal const string LauncherVersion = "V1.0-nevsis(10)";
+        internal const string LauncherVersion = "V1.0-nevsis(11)";
 
         private readonly string _exeDir;
         private readonly string _configPath;
@@ -282,10 +282,12 @@ namespace NaSLauncher
             AddButton(bar, "卸载所选", delegate { UninstallSelectedMod(); }, 316, 6, 90);
             AddButton(bar, "打开 NaSMods", delegate { OpenFolder("BepInEx\\NaSMods"); }, 412, 6, 110);
             AddButton(bar, "打开 plugins", delegate { OpenFolder("BepInEx\\plugins"); }, 528, 6, 110);
+            AddButton(bar, "检查插件冲突", delegate { CheckPluginConflicts(); }, 644, 6, 110);
 
             Label tip = new Label();
             tip.SetBounds(8, 42, 900, 30);
-            tip.Text = "NaSMods 里的 mod 用自身的 mod.info 启停；plugins 里的 BepInEx 插件用改扩展名（.dll ↔ .dll.disabled）启停。每个 mod 的版本号各自独立计数。";
+            tip.Text = "NaSMods 里的 mod 用自身的 mod.info 启停；plugins 里的 BepInEx 插件（含子目录）用改扩展名（.dll ↔ .dll.disabled）启停。"
+                + "第三方插件会装进各自的子目录并写 plugin.info，不覆盖 NavalSuite。";
             tip.ForeColor = Color.DimGray;
             bar.Controls.Add(tip);
         }
@@ -585,12 +587,12 @@ namespace NaSLauncher
 
         private static string Pf()
         {
-            return Environment.GetEnvironmentVariable("ProgramFiles") ?? "<系统目录>";
+            return Environment.GetEnvironmentVariable("ProgramFiles") ?? "C:\\Program Files";
         }
 
         private static string Pf86()
         {
-            return Environment.GetEnvironmentVariable("ProgramFiles(x86)") ?? "<系统目录>";
+            return Environment.GetEnvironmentVariable("ProgramFiles(x86)") ?? "C:\\Program Files (x86)";
         }
 
         private static string LocalApp()
@@ -1446,6 +1448,8 @@ namespace NaSLauncher
                 {
                     string manifest = Path.Combine(d, "mod.info");
                     string folder = Path.GetFileName(d);
+                    if (folder.StartsWith("_")) continue; // _backup 等内部目录
+ 
                     ModRow row = new ModRow();
                     row.Kind = "NASMOD";
                     row.DirName = folder;
@@ -1489,6 +1493,48 @@ namespace NaSLauncher
                     row.Version = "?";
                     row.Enabled = !disabled;
                     if (check)
+                    {
+                        try
+                        {
+                            AssemblyName an = AssemblyName.GetAssemblyName(dllPath);
+                            row.Version = an.Version == null ? "?" : an.Version.ToString();
+                            row.Name = an.Name;
+                        }
+                        catch { row.Version = "（无法读取）"; }
+                    }
+                    AddRow(row);
+                }
+
+                // 第三方插件：装在 plugins 的子目录里（BepInEx 会递归扫描）。
+                HashSet<string> seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                foreach (ListViewItem it in _modList.Items)
+                {
+                    ModRow r = it.Tag as ModRow;
+                    if (r != null && r.Kind == "PLUGIN") seen.Add(Path.GetFullPath(r.Source));
+                }
+                foreach (string f in PluginInstaller.ListPluginDlls(_cfg.GameDir, true))
+                {
+                    if (seen.Contains(Path.GetFullPath(f))) continue;
+                    bool disabledSub = f.EndsWith(".disabled", StringComparison.OrdinalIgnoreCase);
+                    string dllPath = disabledSub ? f.Substring(0, f.Length - ".disabled".Length) : f;
+                    ModRow row = new ModRow();
+                    row.Kind = "PLUGIN";
+                    row.DirName = Path.GetFileName(f);
+                    row.Source = f;
+                    row.Id = Path.GetFileNameWithoutExtension(dllPath);
+                    row.Name = row.Id;
+                    row.Version = "?";
+                    row.Enabled = !disabledSub;
+                    string info = Path.Combine(Path.GetDirectoryName(f), "plugin.info");
+                    if (File.Exists(info))
+                    {
+                        Dictionary<string, string> ini = ReadIni(info);
+                        row.Id = Get(ini, "id", row.Id);
+                        row.Name = Get(ini, "name", row.Name);
+                        row.Version = Get(ini, "version", row.Version);
+                        row.Author = Get(ini, "author", "");
+                    }
+                    else
                     {
                         try
                         {
@@ -1604,11 +1650,24 @@ namespace NaSLauncher
             dlg.Filter = "zip 压缩包|*.zip";
             dlg.Title = "选择要安装的 mod / 插件 zip";
             if (dlg.ShowDialog() != DialogResult.OK) return;
+            if (PluginInstaller.ZipHasFileEndingWith(dlg.FileName, "NavalArtAircraftStudio.exe"))
+            {
+                Log("这个压缩包是「航空工坊」编辑器本身（Studio\\NavalArtAircraftStudio.exe），里面没有 BepInEx 插件。");
+                Log("工坊不用装进游戏目录：解压到任意位置，运行 NavalArtAircraftStudio.exe 即可；");
+                Log("它会把做好的机型写进 BepInEx\\plugins\\NavalArtCustomAircraft\\Aircraft\\。");
+                Log("前提是已装 NavalArtCustomAircraft 插件（全游戏只能有一份），那个插件请用「安装 ZIP…」单独装。");
+                return;
+            }
+            if (!PluginInstaller.ZipHasDll(dlg.FileName) && !PluginInstaller.ZipHasFileEndingWith(dlg.FileName, "mod.info"))
+            {
+                Log("压缩包里既没有 dll，也没有 mod.info，未安装。");
+                return;
+            }
             try
             {
                 string temp = Path.Combine(Path.GetTempPath(), "nas_install_" + Guid.NewGuid().ToString("N"));
                 Directory.CreateDirectory(temp);
-                ZipFile.ExtractToDirectory(dlg.FileName, temp);
+                PluginInstaller.SafeExtract(dlg.FileName, temp);
 
                 string manifest = FindDeepFile(temp, "mod.info");
                 if (manifest != null)
@@ -1624,21 +1683,26 @@ namespace NaSLauncher
                 }
                 else
                 {
-                    string plugins = GamePath("BepInEx\\plugins");
-                    Directory.CreateDirectory(plugins);
-                    string[] dlls = Directory.GetFiles(temp, "*.dll", SearchOption.AllDirectories);
-                    if (dlls.Length == 0) { Log("压缩包里既没有 mod.info，也没有 dll，未安装。"); return; }
-                    foreach (string d in dlls)
+                    // 第三方 BepInEx 插件：装进独立子目录，不覆盖 NavalSuite / 框架 / BepInEx 自身。
+                    bool ok = PluginInstaller.Install(temp, _cfg.GameDir, Path.GetFileName(dlg.FileName), Log);
+                    if (!ok)
                     {
-                        string dest = Path.Combine(plugins, Path.GetFileName(d));
-                        File.Copy(d, dest, true);
-                        Log("已安装插件：" + Path.GetFileName(d) + " → BepInEx\\plugins");
+                        Log("未安装。若这是「航空工坊」压缩包：里面只有 Studio 编辑器与它自己的运行库，");
+                        Log("不含 BepInEx 插件。编辑器解压到任意目录单独运行即可；它导出的机型会写进");
+                        Log("BepInEx\\plugins\\NavalArtCustomAircraft\\Aircraft\\，前提是已装 NavalArtCustomAircraft 插件（只能一份）。");
                     }
                 }
                 try { Directory.Delete(temp, true); } catch { }
                 ScanMods();
             }
             catch (Exception ex) { Log("安装失败：" + ex.Message); }
+        }
+
+        private void CheckPluginConflicts()
+        {
+            if (_cfg.GameDir.Length == 0) { Log("先选择游戏目录。"); return; }
+            PluginInstaller.Audit(_cfg.GameDir, Log);
+            ScanMods();
         }
 
         private static string FindDeepFile(string root, string name)
@@ -1665,7 +1729,19 @@ namespace NaSLauncher
             try
             {
                 if (row.Kind == "NASMOD") Directory.Delete(row.Source, true);
-                else File.Delete(row.Source);
+                else
+                {
+                    File.Delete(row.Source);
+                    string dir = Path.GetDirectoryName(row.Source);
+                    string plugins = GamePath("BepInEx\\plugins");
+                    if (!string.Equals(Path.GetFullPath(dir), Path.GetFullPath(plugins), StringComparison.OrdinalIgnoreCase))
+                    {
+                        string info = Path.Combine(dir, "plugin.info");
+                        if (File.Exists(info)) File.Delete(info);
+                        if (Directory.Exists(dir) && Directory.GetFiles(dir, "*", SearchOption.AllDirectories).Length == 0)
+                            Directory.Delete(dir, true);
+                    }
+                }
                 Log("已卸载：" + row.Name);
                 ScanMods();
             }

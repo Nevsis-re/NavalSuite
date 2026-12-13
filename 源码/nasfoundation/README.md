@@ -1,11 +1,11 @@
-﻿# NaSFoundation mod 框架 · 1.2.0
+﻿# NaSFoundation mod 框架 · 1.3.0
 
-> **发行声明（V1.2.0）**
+> **发行声明（V1.3.0）**
 >
 > | 项目 | 内容 |
 > | --- | --- |
 > | 套件名称 | NaSFoundation（mod 基础框架）+ NaSLauncher（启动器） |
-> | 版本 | 框架 1.2.0 · 启动器 V0.5-nevsis(5) · 各 mod 版本各自独立计数 |
+> | 版本 | 框架 1.3.0 · 启动器 V1.0-nevsis(11) · 各 mod 版本各自独立计数 |
 > | 作者 | nevsis |
 > | 基准环境 | NavalArt（Unity 2021.3.14f1c1）、BepInEx 5.4.23.6 x64、.NET Framework 4.8 |
 > | 用途 | 在运行时加载、隔离、启停多个 BepInEx 插件与 NaSMods 格式 mod，让修改同一处游戏逻辑的 mod 可以并存 |
@@ -131,7 +131,7 @@ public sealed class MyMod : NaSMod
 
 | 页 | 功能 |
 | --- | --- |
-| Mod / 插件 | 列出 `NaSMods` 与 `plugins` 的所有 mod、**各自版本号**、作者、启用状态；一键启用/禁用（改 `mod.info` 或 `.dll.disabled`）；**ZIP 安装**（含 `mod.info` 就装到 NaSMods，只有 dll 就装到 plugins）；卸载；打开目录 |
+| Mod / 插件 | 列出 `NaSMods` 与 `plugins` 的所有 mod、**各自版本号**、作者、启用状态；一键启用/禁用（改 `mod.info` 或 `.dll.disabled`）；**ZIP 安装**（含 `mod.info` 就装到 NaSMods；第三方 BepInEx 插件装进 `plugins\<插件名>\` 独立子目录，写 `plugin.info`，升级前把旧目录备份到 `NaSMods\_backup\plugins`，拒绝覆盖 NavalSuite / NaSFoundation / BepInEx 自身文件）；**检查插件冲突**（同名 dll 多份、航空工坊要求 `NavalArtCustomAircraft.dll` 恰好一份）；卸载；打开目录 |
 | 游戏 Mod 校验 | 检查 `NavalArt_Data\Mods\<文件夹>\<名>.namod`：缺 .namod / 多个 .namod / **文件夹名与 mod 名不一致**（游戏会找不到）；一键按 .namod 名修正文件夹 |
 | 创意工坊 | 填 NavalArt 的 Steam AppID → 浏览器打开工坊页；扫描本机 Steam 库 `steamapps\workshop\content\<AppID>` 列出已订阅条目与其中的 `.namod` |
 | 工具 / 设置 | BepInEx 版本/路径检测、**自动下载并安装 BepInEx**（地址可配置，默认 5.4.23.6 x64）、打开 ModTool、打开日志/配置目录、**校验游戏程序集**（大小+SHA256，被替换时红色提示）、从备份还原原版程序集、启动游戏 |
@@ -144,10 +144,10 @@ public sealed class MyMod : NaSMod
 
 | 包 | 内容 |
 | --- | --- |
-| `NaSFoundation_1.2.0.zip` | `BepInEx\plugins\NaSFoundation.dll` + README/声明 + SHA256 |
+| `NaSFoundation_1.3.0.zip` | `BepInEx\plugins\NaSFoundation.dll` + README/声明 + SHA256 |
 | `mods\<id>_<version>.zip` | 单个 mod 的文件夹（`mod.info` + dll），逐个版本独立打包 |
-| `NaSLauncher_1.2.0.zip` | `NaSLauncher.exe` + 启动器说明 |
-| `NaSFoundation_套件_V1.2.0.zip` | 以上全部（框架 + 9 个 mod + 启动器 + 文档） |
+| `NaSLauncher_V1.0-nevsis(11).zip` | `NaSLauncher.exe` + 启动器说明 |
+| `NaSFoundation_套件_V1.3.0.zip` | 以上全部（框架 + 9 个 mod + 启动器 + 文档） |
 
 安装：解压到游戏根目录（大包可以直接解压覆盖）；或把各 mod 的 zip 拖进启动器"安装 ZIP"。
 
@@ -172,14 +172,19 @@ public sealed class MyMod : NaSMod
 - **自动下载 BepInEx 需要外网**：本机离线时下载会失败并提示手动解压；下载地址可在启动器里改。
 - **创意工坊**需要 Steam 与 NavalArt 的 AppID；未识别到 Steam 库时只提供"浏览器打开页面"，本地扫描为空。
 - 补丁冲突只做**登记与提示**，不做自动裁决；两个 mod 改同一方法时仍按加载顺序叠加（先加载的在外层），需要人工确认。
+- **第三方插件（如航空工坊 NavalArtCustomAircraft）不由本套件提供**：启动器只做「隔离安装 + 冲突检查」（独立子目录、plugin.info、升级备份、拒绝覆盖本套件文件），不谈授权、不分发对方文件；航空工坊要求 NavalArtCustomAircraft.dll 全游戏恰好一份，多份时会拒绝导出，启动器「检查插件冲突」会指出具体路径。
 - 启动器只能在 Windows（.NET Framework 4.8）下运行；游戏内没有 UI 入口。
 - 架构隔离是**托管层隔离**（`Assembly.Load` + 各自 Harmony），不是进程隔离；某个 mod 直接改游戏静态字段仍然会全局可见。
 
-## 10. 版本号规则`r`n`r`n- 统一为 `V<版本号>-<作者>(<该作者第几次修改>)`；启动器独立计数，当前 **V0.2-nevsis(2)**（框架 1.2.0，各 mod 1.0 / 1.0.0）。
+## 10. 版本号规则
+
+- 统一为 `V<版本号>-<作者>(<该作者第几次修改>)`；启动器独立计数，当前 **V1.0-nevsis(11)**（框架 1.3.0，各 mod 1.0 / 1.0.0）。
 
 - 框架 `NaSFoundation` 用 `主.次.修订`；启动器与框架同版本号；**每个 mod 的 `version` 独立计数**，启动器里逐行显示。
 - 修改 mod 时只递增该 mod 的 `version`；依赖它的 mod 不需要跟着改。
-- `NaSApi.GlobalVersion` 表示 API 兼容版本：只要向后兼容就不变，破坏性改动才 +1。## 11. 开发库（NaSDev）
+- `NaSApi.GlobalVersion` 表示 API 兼容版本：只要向后兼容就不变，破坏性改动才 +1。
+
+## 11. 开发库（NaSDev）
 
 启动器「开发库」页把写 mod 需要的引用库统一装到 `BepInEx\NaSDev\refs`，只供编译引用，**不影响游戏运行**（游戏仍然只从 `BepInEx\core` 与 `NavalArt_Data\Managed` 加载自己的程序集）。
 

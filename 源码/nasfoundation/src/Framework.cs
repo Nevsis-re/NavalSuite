@@ -11,9 +11,9 @@ using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
-[assembly: AssemblyInformationalVersion("NaSFoundation 1.2.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyInformationalVersion("NaSFoundation 1.3.0")]
 namespace NaSFoundation
 {
     // ------------------------------------------------------------------
@@ -953,7 +953,7 @@ namespace NaSFoundation
         /// <summary>插件 GUID。</summary>
         public const string Guid = "nas.foundation";
         /// <summary>插件版本。</summary>
-        public const string Version = "1.2.0";
+        public const string Version = "1.3.0";
 
         private ModLoader _loader;
         private bool _warned;

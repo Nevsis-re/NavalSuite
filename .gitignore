@@ -66,3 +66,7 @@ Assembly-CSharp*.dll
 *.namod
 fa18finalconfig.xml
 _work/
+发行/dist/
+
+# dist 清单每次本地生成，不提交
+发行/dist/**/SHA256.txt

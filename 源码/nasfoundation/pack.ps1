@@ -1,7 +1,7 @@
 ﻿param(
     [string]$OutRoot = '',
-    [string]$Version = '1.2.0',
-[string]$LauncherVersion = 'V1.0-nevsis(10)'
+    [string]$Version = '1.3.0',
+[string]$LauncherVersion = 'V1.0-nevsis(11)'
 )
 
 $ErrorActionPreference = 'Stop'
