@@ -2,7 +2,7 @@
 param(
     [string]$Repo = 'Nevsis-re/NavalSuite',
     [string]$Tag = 'V1.1-nevsis(35)',
-    [string]$Dist = '<项目根>\发行\dist'
+    [string]$Dist = 'E:\fuck\Navalart\发行\dist'
 )
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -24,11 +24,11 @@ foreach ($a in $rel.assets) {
 $map = [ordered]@{
     'NavalSuite_test_package_V1.1-nevsis35.zip'  = "$Dist\NavalSuite_测试包_V1.1-nevsis(35).zip"
     'NavalSuite_source_V1.1-nevsis35.zip'        = "$Dist\分装\07_源码\NavalSuite_源码_V1.1-nevsis(35).zip"
-    'NaSFoundation_bundle_V1.2.0.zip'            = "$Dist\NaSFoundation_packages\NaSFoundation_套件_V1.2.0.zip"
-    'NaSFoundation_framework_1.2.0.zip'          = "$Dist\NaSFoundation_packages\NaSFoundation_1.2.0.zip"
-    'NaSLauncher_V1.0-nevsis10.zip'              = "$Dist\NaSFoundation_packages\NaSLauncher_V1.0-nevsis(10).zip"
-    'split_01_launcher.zip'                      = "$Dist\分装\01_启动器\NaSLauncher_V1.0-nevsis(10).zip"
-    'split_02_framework.zip'                     = "$Dist\分装\02_框架\NaSFoundation_框架_1.2.0.zip"
+    'NaSFoundation_bundle_1.3.0.zip'            = "$Dist\NaSFoundation_packages\NaSFoundation_套件_V1.3.0.zip"
+    'NaSFoundation_framework_1.3.0.zip'          = "$Dist\NaSFoundation_packages\NaSFoundation_1.3.0.zip"
+    'NaSLauncher_V1.0-nevsis11.zip'              = "$Dist\NaSFoundation_packages\NaSLauncher_V1.0-nevsis(11).zip"
+    'split_01_launcher.zip'                      = "$Dist\分装\01_启动器\NaSLauncher_V1.0-nevsis(11).zip"
+    'split_02_framework.zip'                     = "$Dist\分装\02_框架\NaSFoundation_框架_1.3.0.zip"
     'split_03_plugin_navalsuite.base.zip'        = "$Dist\分装\03_插件\navalsuite.base_V1.1-nevsis(35).zip"
     'split_03_plugin_navalsuite.entry.zip'       = "$Dist\分装\03_插件\navalsuite.entry_V1.1-nevsis(35).zip"
     'split_03_plugin_navalsuite.radar.zip'       = "$Dist\分装\03_插件\navalsuite.radar_V1.1-nevsis(35).zip"
@@ -70,7 +70,7 @@ NavalArt 单机增强套件首次公开发布（开源共创，MIT）。
 | 想做的事 | 下载附件 |
 | --- | --- |
 | 一次装全（推荐） | ``NavalSuite_test_package_V1.1-nevsis35.zip`` |
-| 用启动器管理 | ``NaSFoundation_bundle_V1.2.0.zip`` |
+| 用启动器管理 | ``NaSFoundation_bundle_1.3.0.zip`` |
 | 只要某一部分 | ``split_01_launcher.zip`` / ``split_02_framework.zip`` / ``split_03_plugin_*.zip`` / ``split_04_configs.zip`` / ``split_05_config_editor.zip`` / ``split_06_fa18_demo.zip`` |
 | 只想要源码快照 | ``NavalSuite_source_V1.1-nevsis35.zip`` |
 
@@ -86,6 +86,8 @@ NavalArt 单机增强套件首次公开发布（开源共创，MIT）。
 - 僚机与战术视角、船坞工具、帧分解与性能调优、配置表编辑器
 - 安装脚本全部相对路径；源码已脱敏（无本机盘符、无用户目录）
 - 源码注释补全 1,257 条（覆盖 174 个 ``.cs`` 文件）
+- 启动器 / 框架 1.3.0：第三方插件隔离安装、拒绝覆盖名单、旧版自动备份、插件冲突检查
+- 针对未授权第三方插件 NavalArtAircraftStudio 做沙盒式规避（仅检测，不集成、不修改）
 
 ## 校验
 
